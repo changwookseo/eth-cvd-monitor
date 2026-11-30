@@ -111,7 +111,34 @@
     ]
   },
   "binance_funding_recent_events.csv": {
-    "status": "FAILED",
-    "error": "HTTP Error 451: "
+    "status": "VERIFIED",
+    "rows_added": 18,
+    "sha256": "bf54924db2de84ef94f5ab8b6e569c445bbb9b191b60ca546aa12d1968177836",
+    "provenance": {
+      "status": "VERIFIED",
+      "source": "https://fapi.binance.com/fapi/v1/fundingRate",
+      "start": "2026-11-24T00:00:00+00:00",
+      "end_exclusive": "2026-11-30T00:00:00+00:00",
+      "rows": 18,
+      "expected": 18,
+      "missing": [],
+      "duplicates": 0,
+      "invalid": 0,
+      "errors": [],
+      "rate_min": "-0.00004447",
+      "rate_max": "0.00009563",
+      "rate_abs_sanity_limit": "0.01",
+      "max_slot_offset_ms": 3,
+      "csv_sha256": "e4cd6797b0310d18ed4d63c6b429cb22f15a2566cc788aaed28cdad857faa9da",
+      "requests": [
+        {
+          "source": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1795478400000&endTime=1795996799999&limit=1000",
+          "transport": "cron-job.org saved response",
+          "cron_job_id": 8975887,
+          "cron_execution_id": "8975887-30-10-1",
+          "cron_executed_at_epoch": 1796033700
+        }
+      ]
+    }
   }
 }
