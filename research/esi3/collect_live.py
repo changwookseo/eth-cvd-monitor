@@ -25,9 +25,32 @@ def collect():
     oi, oi_source = read_market_data("oi", SYMBOL, cron_job_id=int(job_id) if job_id else None)
     funding_job = os.environ.get("ESI3_FUNDING_CRON_JOB_ID")
     bars_job = os.environ.get("ESI3_FUTURES_BARS_CRON_JOB_ID")
-    rates, rate_source = read_market_data(
-        "funding", {**SYMBOL, "limit": 3}, cron_job_id=int(funding_job) if funding_job else None
-    )
+    # Reuse only a previously validated settlement within the same UTC hour.
+    # Refresh at every UTC hour boundary (including normal 8h settlements).
+    # Never extend the original settlement freshness limit.
+    cached = None
+    try:
+        previous = json.loads(OUT.read_text(encoding="utf-8"))
+        candidate = previous["funding"]
+        now_ms = time.time_ns() // 1_000_000
+        checked = candidate.get("funding_checked_epoch_ms", 0)
+        if (previous["symbol"] == SYMBOL["symbol"]
+                and 0 <= now_ms - checked < 3_600_000
+                and now_ms // 3_600_000 == checked // 3_600_000
+                and 0 <= now_ms - candidate["epoch_ms"] <= 28_860_000):
+            cached = candidate
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    if cached is None:
+        rates, rate_source = read_market_data(
+            "funding", {**SYMBOL, "limit": 3}, cron_job_id=int(funding_job) if funding_job else None
+        )
+        rate_source["funding_checked_epoch_ms"] = time.time_ns() // 1_000_000
+    else:
+        rates = [{"symbol": SYMBOL["symbol"], "fundingTime": cached["epoch_ms"],
+                  "fundingRate": cached["rate"]}]
+        rate_source = {k: v for k, v in cached.items() if k not in ("epoch_ms", "rate")}
+        rate_source["funding_cache_reused"] = True
     bars, bar_source = read_market_data(
         "futures_bars", {**SYMBOL, "interval": "5m", "limit": 3},
         cron_job_id=int(bars_job) if bars_job else None,
@@ -42,7 +65,7 @@ def collect():
             or abs(funding_rate) > Decimal("0.01")
             or not -1000 <= now - rate["fundingTime"] <= 28_860_000):
         raise ValueError("Invalid or stale funding")
-    for provenance in (oi_source, rate_source, bar_source):
+    for provenance in (oi_source, bar_source, *([] if cached is not None else [rate_source])):
         execution = provenance.get("cron_executed_at_epoch")
         if execution is not None and not -30_000 <= now - execution * 1000 <= 2 * BAR_MS:
             raise ValueError("Stale or future Cron response")
