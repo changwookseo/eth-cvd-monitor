@@ -27,6 +27,10 @@ def read_market_data(metric, params, *, cron_job_id=None):
         if cron_job_id is None:
             raise
 
+    # History polling cannot sustain five-minute collection on the free quota.
+    # Explicit opt-in only for controlled diagnostic runs; normal collection uses direct REST.
+    if os.environ.get("ESI3_ENABLE_CRON_HISTORY") != "1":
+        raise RuntimeError("Direct Binance unavailable; Cron history polling disabled to preserve shared quota")
     key = os.environ.get("CRONJOB_API_KEY")
     if not key:
         raise ValueError("CRONJOB_API_KEY is not configured")
