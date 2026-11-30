@@ -4,6 +4,7 @@ import os
 import re
 from urllib.parse import urlencode
 from urllib.request import urlopen
+from urllib.error import HTTPError, URLError
 
 from eth_oi_cron_import import get as cron_get
 
@@ -17,9 +18,14 @@ PATHS = {
 
 def read_market_data(metric, params, *, cron_job_id=None):
     source = "https://fapi.binance.com" + PATHS[metric] + "?" + urlencode(params)
-    if cron_job_id is None:
+    # Prefer the public source to conserve the shared Cron API quota.
+    # Fall back only when direct access is unavailable; never retry a Cron 429.
+    try:
         with urlopen(source, timeout=25) as response:
             return json.load(response), {"source": source, "transport": "Binance REST"}
+    except (HTTPError, URLError, TimeoutError):
+        if cron_job_id is None:
+            raise
 
     key = os.environ.get("CRONJOB_API_KEY")
     if not key:
