@@ -1,0 +1,29 @@
+name: ESI3 six-day archive recovery
+on:
+  push:
+    branches: [research/eth-esi-3]
+    paths: [.github/workflows/esi3-backfill-20261124-29.yml, research/esi3/backfill_20261124_29.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  recover:
+    if: github.ref == 'refs/heads/research/eth-esi-3'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m research.esi3.backfill_20261124_29
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/esi3/data/binance_spot_daily.csv research/esi3/data/binance_futures_daily.csv research/esi3/data/binance_oi_daily.csv research/esi3/data/binance_funding_recent_events.csv research/esi3/data/backfill_20261124_29_audit.json
+          git commit -m "ESI3 append verified missing archive data" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin research/eth-esi-3 && git push origin HEAD:research/eth-esi-3 && exit 0
+            sleep 3
+          done
+          exit 1
+      - run: python -c 'import json; a=json.load(open("research/esi3/data/backfill_20261124_29_audit.json")); assert all(v["status"]=="VERIFIED" for v in a.values()), a'
