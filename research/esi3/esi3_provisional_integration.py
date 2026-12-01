@@ -153,12 +153,12 @@ def integrate(date):
     for w in (1,7,30):
         tabs=[{} for _ in range(4)];pending=defaultdict(list);scores=[[0,0,0.0,0,0.0] for _ in range(8)];weights=[[0.0]*n for n in (4,6,10,10)];steps=[0]*4
         for j in range(30,i+1):
-            for kk,xx,pp,y,origin in pending.pop(j,[]):
+            for kk,xx,pp,y,origin in reversed(pending.pop(j,[])):
                 for t,key in zip(tabs,kk):
                     a=t.setdefault(key,[0,0]);a[0]+=1;a[1]+=y
                 if origin<45 or not all(math.isfinite(v) for x in xx for v in x):continue
                 for m,(x,p,b) in enumerate(zip(xx,pp,weights)):
-                    pred=predict(p,x,b);lr=.05/math.sqrt(1+steps[m]/200)
+                    pred=predict(p,x,b);lr=.05/math.sqrt(1+(steps[m]+1)/200)
                     weights[m]=[v+lr*((y-pred)*t-.02*v) for v,t in zip(b,x)];steps[m]+=1
             aj=sum(tr[j-14:j])/14;z=spatial_features(h,l,c,j,aj)
             for k,key in ((-1,"support"),(1,"resistance")):
