@@ -10,3 +10,6 @@ Latest commit adds original_pivots and equal_price_pivots raw +/-5 windows to da
 
 ## Resume update
 Run 46710579068 confirms original low pivots 2022-04-11 and 2022-04-12 both 2950, both equal minima in +/-5 windows. Candidate uniqueness guard wrongly excluded both. Commit 6f7f7e8d9868d72091ddf9c3b09b391de772cf56 removes uniqueness guards from PART6 local spatial function only (both high and low extrema); no date overrides. Full replay pending; check this commit's workflow before further edits. Do not claim exact restoration until daily target and historical metrics agree.
+
+## Confirmed restoration
+Run 46774164317 on 6f7f7e8d9868d72091ddf9c3b09b391de772cf56 succeeded. 2495 dates, zero nearest target or ATR mismatches; 1/7/30 hit counts 1838/2552/2859 exact, zero changed labels. A-D all 12 accuracy/Brier/bias match within floating precision. E-H all 12 accuracies match; max weight differences by horizon 0.00009466624766460777,0.000231349999540182,0.00011118525341209662. E-H Brier/bias not exact. Next isolate learning initialization/update convention now that baseline exact, preserve current successful commit. PART7 not complete.
