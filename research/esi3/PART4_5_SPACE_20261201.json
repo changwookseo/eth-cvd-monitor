@@ -1,0 +1,107 @@
+{
+  "method": "Causal confirmed +/-5 day high/low pivots, previous 180 days, pivot+5 strictly before signal. Nearest price level ahead/behind, prior ATR14, touch tolerance 0.25 ATR; 7-day future touch and adverse 1 ATR, same-day ties not counted as first. Contact position is current close near any pivot, not original post-touch breakout event. Same Part4-4 split and Laplace smoothing; overlapping reused evaluation. No future touch data used in predictions.",
+  "train": 1790,
+  "test": 691,
+  "results": [
+    {
+      "name": "constant",
+      "hits": 310,
+      "brier": 0.25023406754205124
+    },
+    {
+      "name": "age_dist",
+      "hits": 346,
+      "brier": 0.2516856834122464
+    },
+    {
+      "name": "flow_change",
+      "hits": 369,
+      "brier": 0.25223677087389107
+    },
+    {
+      "name": "forward_distance",
+      "hits": 335,
+      "brier": 0.2632454636878451
+    },
+    {
+      "name": "reverse_distance",
+      "hits": 337,
+      "brier": 0.2538205164971808
+    },
+    {
+      "name": "both_distances",
+      "hits": 359,
+      "brier": 0.25926978070427037
+    },
+    {
+      "name": "flow_forward",
+      "hits": 327,
+      "brier": 0.2638810163524281
+    },
+    {
+      "name": "contact_position",
+      "hits": 330,
+      "brier": 0.25703841958530615
+    },
+    {
+      "name": "forward_acc",
+      "hits": 338,
+      "brier": 0.26181233629786027
+    }
+  ],
+  "groups": [
+    {
+      "k": 0,
+      "n": 413,
+      "h": 228,
+      "touch": 364,
+      "avg": 1.401098901098901,
+      "first": 330,
+      "ties": 18
+    },
+    {
+      "k": 1,
+      "n": 149,
+      "h": 77,
+      "touch": 61,
+      "avg": 3.278688524590164,
+      "first": 53,
+      "ties": 0
+    },
+    {
+      "k": 2,
+      "n": 68,
+      "h": 49,
+      "touch": 19,
+      "avg": 4.368421052631579,
+      "first": 16,
+      "ties": 0
+    },
+    {
+      "k": "missing",
+      "n": 61,
+      "h": 27,
+      "touch": 0,
+      "avg": null,
+      "first": 0,
+      "ties": 0
+    }
+  ],
+  "contact": [
+    {
+      "k": "outside",
+      "n": 151,
+      "h": 90
+    },
+    {
+      "k": "inside",
+      "n": 122,
+      "h": 74
+    },
+    {
+      "k": "none",
+      "n": 418,
+      "h": 217
+    }
+  ]
+}
