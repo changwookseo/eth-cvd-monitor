@@ -1,0 +1,246 @@
+{
+  "method": "Exploratory fixed state rules: age<=3 initial; otherwise m7>0 and spot net7 change>0 strengthening; otherwise m7<=0 and change<=0 and spot15 imbalance<=0 exhaustion candidate; remainder mixed/slowing candidate. Price m7 ATR normalized direction adjusted. Space and cumulative displacement separate descriptors, futures15 sign ablation. Same split as Part4-5, 7-day outcome, overlapping reused sample; labels not validated ground truth.",
+  "train": 1790,
+  "test": 691,
+  "groups": [
+    {
+      "state": "initial",
+      "train": {
+        "n": 498,
+        "h": 236,
+        "mean": 0.12141544717065181,
+        "adverse": 268,
+        "spaceN": 476,
+        "touch": 344
+      },
+      "test": {
+        "n": 172,
+        "h": 90,
+        "mean": 0.29658682424332544,
+        "adverse": 88,
+        "spaceN": 169,
+        "touch": 118
+      },
+      "space": [
+        {
+          "n": 108,
+          "h": 56,
+          "mean": 0.4364564071551233,
+          "adverse": 57,
+          "spaceN": 108,
+          "touch": 95
+        },
+        {
+          "n": 40,
+          "h": 21,
+          "mean": 0.217574248526893,
+          "adverse": 20,
+          "spaceN": 40,
+          "touch": 18
+        },
+        {
+          "n": 21,
+          "h": 11,
+          "mean": -0.31170339938018204,
+          "adverse": 10,
+          "spaceN": 21,
+          "touch": 5
+        },
+        {
+          "n": 3,
+          "h": 2,
+          "mean": 0.57281441433559,
+          "adverse": 1,
+          "spaceN": 0,
+          "touch": 0
+        }
+      ]
+    },
+    {
+      "state": "strengthening",
+      "train": {
+        "n": 637,
+        "h": 297,
+        "mean": 0.12312732234643474,
+        "adverse": 351,
+        "spaceN": 502,
+        "touch": 361
+      },
+      "test": {
+        "n": 226,
+        "h": 129,
+        "mean": 0.18038284231145785,
+        "adverse": 102,
+        "spaceN": 198,
+        "touch": 152
+      },
+      "space": [
+        {
+          "n": 137,
+          "h": 80,
+          "mean": 0.15671317571077265,
+          "adverse": 61,
+          "spaceN": 137,
+          "touch": 124
+        },
+        {
+          "n": 40,
+          "h": 24,
+          "mean": 0.3506080134760298,
+          "adverse": 18,
+          "spaceN": 40,
+          "touch": 22
+        },
+        {
+          "n": 21,
+          "h": 14,
+          "mean": 0.5812993181577432,
+          "adverse": 8,
+          "spaceN": 21,
+          "touch": 6
+        },
+        {
+          "n": 28,
+          "h": 11,
+          "mean": -0.24767103322643336,
+          "adverse": 15,
+          "spaceN": 0,
+          "touch": 0
+        }
+      ]
+    },
+    {
+      "state": "slowing",
+      "train": {
+        "n": 566,
+        "h": 314,
+        "mean": 0.2827335740934395,
+        "adverse": 281,
+        "spaceN": 462,
+        "touch": 352
+      },
+      "test": {
+        "n": 263,
+        "h": 152,
+        "mean": 0.30771905080484035,
+        "adverse": 113,
+        "spaceN": 233,
+        "touch": 151
+      },
+      "space": [
+        {
+          "n": 147,
+          "h": 85,
+          "mean": 0.22946722185467766,
+          "adverse": 58,
+          "spaceN": 147,
+          "touch": 124
+        },
+        {
+          "n": 61,
+          "h": 29,
+          "mean": -0.26385837967964926,
+          "adverse": 35,
+          "spaceN": 61,
+          "touch": 19
+        },
+        {
+          "n": 25,
+          "h": 24,
+          "mean": 2.501812808716859,
+          "adverse": 9,
+          "spaceN": 25,
+          "touch": 8
+        },
+        {
+          "n": 30,
+          "h": 14,
+          "mean": 0.024948989719086063,
+          "adverse": 11,
+          "spaceN": 0,
+          "touch": 0
+        }
+      ]
+    },
+    {
+      "state": "exhaustion",
+      "train": {
+        "n": 89,
+        "h": 44,
+        "mean": 0.2988971520119247,
+        "adverse": 42,
+        "spaceN": 82,
+        "touch": 57
+      },
+      "test": {
+        "n": 30,
+        "h": 10,
+        "mean": 0.028133914370476854,
+        "adverse": 16,
+        "spaceN": 30,
+        "touch": 23
+      },
+      "space": [
+        {
+          "n": 21,
+          "h": 7,
+          "mean": 0.28419463887809515,
+          "adverse": 11,
+          "spaceN": 21,
+          "touch": 21
+        },
+        {
+          "n": 8,
+          "h": 3,
+          "mean": -0.6376594742860826,
+          "adverse": 5,
+          "spaceN": 8,
+          "touch": 2
+        },
+        {
+          "n": 1,
+          "h": 0,
+          "mean": -0.02279419103703076,
+          "adverse": 0,
+          "spaceN": 1,
+          "touch": 0
+        },
+        {
+          "n": 0,
+          "h": 0,
+          "mean": null,
+          "adverse": 0,
+          "spaceN": 0,
+          "touch": 0
+        }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "name": "constant",
+      "hits": 310,
+      "brier": 0.25023406754205124
+    },
+    {
+      "name": "state",
+      "hits": 351,
+      "brier": 0.25021025438622485
+    },
+    {
+      "name": "state_space",
+      "hits": 352,
+      "brier": 0.25047117045091827
+    },
+    {
+      "name": "state_dist",
+      "hits": 353,
+      "brier": 0.25194232334433136
+    },
+    {
+      "name": "state_futures",
+      "hits": 331,
+      "brier": 0.2525814354339772
+    }
+  ]
+}
