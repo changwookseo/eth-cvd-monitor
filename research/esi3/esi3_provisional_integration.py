@@ -156,7 +156,7 @@ def integrate(date):
             for kk,xx,pp,y,origin in pending.pop(j,[]):
                 for t,key in zip(tabs,kk):
                     a=t.setdefault(key,[0,0]);a[0]+=1;a[1]+=y
-                if origin<44 or not all(math.isfinite(v) for x in xx for v in x):continue
+                if origin<45 or not all(math.isfinite(v) for x in xx for v in x):continue
                 for m,(x,p,b) in enumerate(zip(xx,pp,weights)):
                     pred=predict(p,x,b);lr=.05/math.sqrt(1+steps[m]/200)
                     weights[m]=[v+lr*((y-pred)*t-.02*v) for v,t in zip(b,x)];steps[m]+=1
