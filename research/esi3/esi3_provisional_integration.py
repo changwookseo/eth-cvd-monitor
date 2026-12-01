@@ -184,6 +184,14 @@ def integrate(date):
     if date=="2026-11-29":
         original=json.loads((ROOT/"PART6_4_2_2_CONDITIONAL_TOUCH_20261202.json").read_text())["result"]
         audit={}
+        full_audit={}
+        for w,record in original.items():
+            full_audit[w]=[]
+            for row in record["latest"]:
+                key="support" if row["dir"]==-1 else "resistance"
+                for m,(orig,got) in enumerate(zip(row["probs"],candidate[w][key])):
+                    full_audit[w].append({"side":key,"model":"ABCD"[m],"original":orig,"candidate":got,"n_delta":got["n"]-orig["n"],"p_delta":got["p"]-orig["p"]})
+        base["part6"]["original_ABCD_audit"]=full_audit
         for w,record in original.items():
             audit[w]=[]
             for row in record["latest"]:
