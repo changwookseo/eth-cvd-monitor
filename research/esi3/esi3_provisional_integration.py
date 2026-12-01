@@ -133,13 +133,14 @@ def integrate(date):
     base["part6"]["conditional_candidate_warning"]="Research reconstruction only: alignment is target versus observed trend, not certified original flow alignment; no operational selection."
     # Provisional online offset replay, using the candidate A/D keys above.
     def strength(rows,j,k,windows):
-        prior=sum(num(r,"volume_eth") for r in rows[j-30:j])/30
         out=[]
         for w in windows:
+            prior_rows=rows[max(0,j-w-29):j-w+1]
+            prior=sum(num(r,"volume_eth") for r in prior_rows)/len(prior_rows)
             zz=rows[j-w+1:j+1]
             net=sum(num(r,"cvd_eth") for r in zz)
             vol=sum(num(r,"volume_eth") for r in zz)
-            out.extend(max(-5,min(5,x)) for x in (10*k*net/vol,10*k*net/prior))
+            out.extend(max(-5,min(5,x)) for x in (10*k*net/vol,10*k*net/w/prior))
         return out
     def vectors(j,k):
         a=strength(s,j,k,(7,15));b=strength(f,j,k,(1,3,7))
@@ -192,6 +193,8 @@ def integrate(date):
                 for m,(orig,got) in enumerate(zip(row["probs"],candidate[w][key])):
                     full_audit[w].append({"side":key,"model":"ABCD"[m],"original":orig,"candidate":got,"n_delta":got["n"]-orig["n"],"p_delta":got["p"]-orig["p"]})
         base["part6"]["original_ABCD_audit"]=full_audit
+        flow_original=json.loads((ROOT/"PART6_4_2_3_FLOW_STRENGTH_20261202.json").read_text())["result"]
+        base["part6"]["original_EFGH_audit"]={w:[{"side":key,"model":m,"original":p,"candidate":got["p"],"delta":got["p"]-p} for row in rec["latest"] for key in ["support" if row["dir"]==-1 else "resistance"] for m,p,got in zip("EFGH",row["probs"][4:],extra[w][key])] for w,rec in flow_original.items()}
         for w,record in original.items():
             audit[w]=[]
             for row in record["latest"]:
