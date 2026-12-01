@@ -49,7 +49,18 @@ def integrate(date):
     checkpoint=json.loads((ROOT/"PART5_3_PROBABILITY_CHECKPOINT_20261201.json").read_text())
     base["part5"]["historical_reference"]={"asof_eligible":False,"reason":"Full-period retrospective aggregates; not date-specific probabilities","part4_validation":validation["aggregate"],"part5_endpoints":checkpoint["part4"],"invalidation":checkpoint["invalidation"],"breakout":checkpoint["breakout"]}
     base["part5"]["current_flow_alignment"]={k:("aligned" if d*base["part4_observed"][k]["7"]["cvd"]>0 else "nonaligned") for k in ("spot","futures")}
-    from recovered_space_lead_candidates import spatial_features
+    # PART6 candidate: both confirmed pivot types can act as either level.
+    def spatial_features(h,l,c,i,atr):
+        levels=[]
+        for j in range(max(5,i-180),i-5):
+            a=l[j-5:j+6];b=h[j-5:j+6]
+            if l[j]==min(a) and a.count(l[j])==1:levels.append(l[j])
+            if h[j]==max(b) and b.count(h[j])==1:levels.append(h[j])
+        below=[v for v in levels if v<c[i]];above=[v for v in levels if v>c[i]]
+        s=(c[i]-max(below))/atr if below else None
+        r=(min(above)-c[i])/atr if above else None
+        w=s+r if s is not None and r is not None else None
+        return dict(support=s,resistance=r,width=w,position=s/w if w else None)
     space=spatial_features(h,l,c,i,atr)
     targets={"support":c[i]-space["support"]*atr if space["support"] is not None else None,"resistance":c[i]+space["resistance"]*atr if space["resistance"] is not None else None}
     refs={}
