@@ -157,7 +157,7 @@ def integrate(date):
                     a=t.setdefault(key,[0,0]);a[0]+=1;a[1]+=y
                 if origin<45:continue
                 for m,(x,p,b) in enumerate(zip(xx,pp,weights)):
-                    pred=predict(p,x,b);lr=.05/math.sqrt(1+steps[m]/200)
+                    pred=predict(p,x,b);lr=.05/math.sqrt(1+(steps[m]+1)/200)
                     weights[m]=[v+lr*((y-pred)*t-.02*v) for v,t in zip(b,x)];steps[m]+=1
             aj=sum(tr[j-14:j])/14;z=spatial_features(h,l,c,j,aj)
             for k,key in ((-1,"support"),(1,"resistance")):
