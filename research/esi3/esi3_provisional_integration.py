@@ -148,7 +148,7 @@ def integrate(date):
     def sigmoid(x):return 1/(1+math.exp(-max(-40,min(40,x))))
     def predict(p,x,b):return sigmoid(math.log(p/(1-p))+sum(v*t for v,t in zip(x,b)))
     from collections import defaultdict
-    extra={}; replay_metrics={}
+    extra={}; replay_metrics={}; replay_weights={}
     for w in (1,7,30):
         tabs=[{} for _ in range(4)];pending=defaultdict(list);scores=[[0,0,0.0] for _ in range(8)];weights=[[0.0]*n for n in (4,6,10,10)];steps=[0]*4
         for j in range(30,i+1):
@@ -177,6 +177,7 @@ def integrate(date):
                         preds=p+[predict(p0,x,b) for p0,x,b in zip(pp,xx,weights)]
                         for a,pred in zip(scores,preds):
                             a[0]+=1;a[1]+=int((pred>=.5)==bool(y));a[2]+=(pred-y)**2
+        replay_weights[str(w)]=weights
         replay_metrics[str(w)]={m:{"n":a[0],"accuracy":a[1]/a[0] if a[0] else None,"brier":a[2]/a[0] if a[0] else None} for m,a in zip("ABCDEFGH",scores)}
     base["part6"]["conditional_candidate_EFGH"]=extra
     base["part6"]["candidate_replay_metrics"]=replay_metrics
@@ -194,6 +195,7 @@ def integrate(date):
                     full_audit[w].append({"side":key,"model":"ABCD"[m],"original":orig,"candidate":got,"n_delta":got["n"]-orig["n"],"p_delta":got["p"]-orig["p"]})
         base["part6"]["original_ABCD_audit"]=full_audit
         flow_original=json.loads((ROOT/"PART6_4_2_3_FLOW_STRENGTH_20261202.json").read_text())["result"]
+        base["part6"]["weight_audit"]={w:[{"model":m,"original":a,"candidate":b,"delta":[y-x for x,y in zip(a,b)]} for m,a,b in zip("EFGH",rec["weights"],replay_weights[w])] for w,rec in flow_original.items()}
         base["part6"]["original_EFGH_audit"]={w:[{"side":key,"model":m,"original":p,"candidate":got["p"],"delta":got["p"]-p} for row in rec["latest"] for key in ["support" if row["dir"]==-1 else "resistance"] for m,p,got in zip("EFGH",row["probs"][4:],extra[w][key])] for w,rec in flow_original.items()}
         for w,record in original.items():
             audit[w]=[]
