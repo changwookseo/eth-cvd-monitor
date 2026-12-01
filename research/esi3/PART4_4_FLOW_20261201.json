@@ -1,0 +1,199 @@
+{
+  "method": "Same causal ATR trend and 7-day outcome. Volume weighted CVD imbalance 7/15 days, futures acceleration second backward difference of 3-day imbalance /2, daily imbalance differences, recent7 minus prior7 net ETH (absolute change, not relative strength). Direction adjusted. Fixed sign bins, Laplace +2/+4. Train before 2024-12-25, test 2025 onward. Reused overlapping evaluation. Relative cumulative strength ratio not tested here.",
+  "train": 1790,
+  "test": 691,
+  "results": [
+    {
+      "name": "constant",
+      "hits": 310,
+      "brier": 0.25023406754205124
+    },
+    {
+      "name": "age_dist",
+      "hits": 346,
+      "brier": 0.2516856834122464
+    },
+    {
+      "name": "spot7",
+      "hits": 328,
+      "brier": 0.25414213955527376
+    },
+    {
+      "name": "spot15",
+      "hits": 353,
+      "brier": 0.25964520012581166
+    },
+    {
+      "name": "fut7",
+      "hits": 319,
+      "brier": 0.25751535237703427
+    },
+    {
+      "name": "fut15",
+      "hits": 334,
+      "brier": 0.2611402447157234
+    },
+    {
+      "name": "spot7_fut7",
+      "hits": 325,
+      "brier": 0.2609684984638612
+    },
+    {
+      "name": "fut_acc",
+      "hits": 341,
+      "brier": 0.2525687604146
+    },
+    {
+      "name": "spot_change",
+      "hits": 369,
+      "brier": 0.25223677087389107
+    },
+    {
+      "name": "price_spot_derivative",
+      "hits": 347,
+      "brier": 0.2524209395397631
+    },
+    {
+      "name": "price_fut_derivative",
+      "hits": 344,
+      "brier": 0.2512936967110969
+    },
+    {
+      "name": "price5_spot7",
+      "hits": 324,
+      "brier": 0.25541299199718853
+    }
+  ],
+  "groups": [
+    {
+      "k": "spot7",
+      "counts": [
+        [
+          251,
+          127
+        ],
+        [
+          440,
+          254
+        ]
+      ]
+    },
+    {
+      "k": "spot15",
+      "counts": [
+        [
+          255,
+          123
+        ],
+        [
+          436,
+          258
+        ]
+      ]
+    },
+    {
+      "k": "fut7",
+      "counts": [
+        [
+          258,
+          129
+        ],
+        [
+          433,
+          252
+        ]
+      ]
+    },
+    {
+      "k": "fut15",
+      "counts": [
+        [
+          252,
+          118
+        ],
+        [
+          439,
+          263
+        ]
+      ]
+    },
+    {
+      "k": "fa",
+      "counts": [
+        [
+          363,
+          204
+        ],
+        [
+          328,
+          177
+        ]
+      ]
+    },
+    {
+      "k": "change",
+      "counts": [
+        [
+          325,
+          170
+        ],
+        [
+          366,
+          211
+        ]
+      ]
+    },
+    {
+      "k": "sd",
+      "counts": [
+        [
+          355,
+          202
+        ],
+        [
+          336,
+          179
+        ]
+      ]
+    },
+    {
+      "k": "fd",
+      "counts": [
+        [
+          358,
+          202
+        ],
+        [
+          333,
+          179
+        ]
+      ]
+    }
+  ],
+  "cross": [
+    {
+      "s": false,
+      "f": false,
+      "n": 146,
+      "h": 68
+    },
+    {
+      "s": false,
+      "f": true,
+      "n": 105,
+      "h": 59
+    },
+    {
+      "s": true,
+      "f": false,
+      "n": 112,
+      "h": 61
+    },
+    {
+      "s": true,
+      "f": true,
+      "n": 328,
+      "h": 193
+    }
+  ]
+}
