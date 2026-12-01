@@ -54,8 +54,8 @@ def integrate(date):
         levels=[]
         for j in range(max(5,i-180),i-5):
             a=l[j-5:j+6];b=h[j-5:j+6]
-            if l[j]==min(a) and a.count(l[j])==1:levels.append(l[j])
-            if h[j]==max(b) and b.count(h[j])==1:levels.append(h[j])
+            if l[j]==min(a):levels.append(l[j])
+            if h[j]==max(b):levels.append(h[j])
         below=[v for v in levels if v<c[i]];above=[v for v in levels if v>c[i]]
         s=(c[i]-max(below))/atr if below else None
         r=(min(above)-c[i])/atr if above else None
