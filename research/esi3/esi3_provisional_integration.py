@@ -229,7 +229,7 @@ def integrate(date):
             a=orig[side][0]["level"] if orig[side] else None
             b=c[j]+k*z[key]*aj if z[key] is not None else None
             if (a is None)!=(b is None) or (a is not None and b is not None and abs(a-b)>1e-8):
-                counts["level_mismatch"]+=1;diff.append({"date":dt,"direction":k,"original":a,"candidate":b,"original_atr":orig["atr"],"candidate_atr":aj})
+                counts["level_mismatch"]+=1;diff.append({"date":dt,"direction":k,"original":a,"candidate":b,"original_atr":orig["atr"],"candidate_atr":aj,"original_pivots":orig[side][0]["pivots"] if orig[side] else [],"equal_price_pivots":[{"date":s[t]["open_utc"][:10],"high":h[t],"low":l[t],"high_window":h[t-5:t+6],"low_window":l[t-5:t+6]} for t in range(max(5,j-180),j-5) if a is not None and (h[t]==a or l[t]==a)]})
             if a is None or b is None or dt<"2022-01-01":continue
             for w in (1,7,30):
                 if j+w>i:continue
