@@ -3,7 +3,7 @@ import argparse,json
 from pathlib import Path
 from stage3_features import load,features
 from stage3_extended import inputs,extend
-from recovered_reaction_rule_runner import combined_evaluate
+from esi3_rule_adapter import run as evaluate_rules
 ROOT=Path(__file__).parent
 def run(date):
     s,_=load("binance_spot_daily.csv");f,_=load("binance_futures_daily.csv")
@@ -12,10 +12,12 @@ def run(date):
     if not s or s[-1]["open_utc"][:10]!=date:raise ValueError("Date unavailable")
     oi,fund,_=inputs()
     rows=list(extend(features(s,f),oi,fund))
+    # Only identically named existing inputs are passed; no proxy substitutions.
+    rule_result=evaluate_rules(rows[-1],rows[-1])
     return {"date":date,"available_utc":rows[-1]["available_utc"],
             "existing_features":rows[-1],
-            "rule_entrypoint":combined_evaluate.__module__+".combined_evaluate",
-            "status":"FEATURES_CONNECTED_ONLY",
+            "rule_result":rule_result,
+            "status":"RULE_CALL_CONNECTED_PARTIAL_INPUTS",
             "final_prediction":None,
             "blocker":"Canonical PART2-6 rule input adapters and probability execution not connected"}
 if __name__=="__main__":
