@@ -120,6 +120,49 @@ def integrate(date):
                 candidate[str(w)][key].append({"n":n,"hits":hits,"p":(hits+2)/(n+4) if n else None})
     base["part6"]["conditional_candidate_ABCD"]=candidate
     base["part6"]["conditional_candidate_warning"]="Research reconstruction only: alignment is target versus observed trend, not certified original flow alignment; no operational selection."
+    # Provisional online offset replay, using the candidate A/D keys above.
+    def strength(rows,j,k,windows):
+        prior=sum(num(r,"volume_eth") for r in rows[j-30:j])/30
+        out=[]
+        for w in windows:
+            zz=rows[j-w+1:j+1]
+            net=sum(num(r,"cvd_eth") for r in zz)
+            vol=sum(num(r,"volume_eth") for r in zz)
+            out.extend(max(-5,min(5,x)) for x in (10*k*net/vol,10*k*net/prior))
+        return out
+    def vectors(j,k):
+        a=strength(s,j,k,(7,15));b=strength(f,j,k,(1,3,7))
+        return [a,b,a+b,a+b]
+    def sigmoid(x):return 1/(1+math.exp(-max(-40,min(40,x))))
+    def predict(p,x,b):return sigmoid(math.log(p/(1-p))+sum(v*t for v,t in zip(x,b)))
+    from collections import defaultdict
+    extra={}
+    for w in (1,7,30):
+        tabs=[{},{}];pending=defaultdict(list);weights=[[0.0]*n for n in (4,6,10,10)];steps=[0]*4
+        for j in range(180,i+1):
+            for kk,xx,pp,y in pending.pop(j,[]):
+                for t,key in zip(tabs,kk):
+                    a=t.setdefault(key,[0,0]);a[0]+=1;a[1]+=y
+                for m,(x,p,b) in enumerate(zip(xx,pp,weights)):
+                    pred=predict(p,x,b);lr=.05/math.sqrt(1+steps[m]/200)
+                    weights[m]=[v+lr*((y-pred)*t-.02*v) for v,t in zip(b,x)];steps[m]+=1
+            aj=sum(tr[j-14:j])/14;z=spatial_features(h,l,c,j,aj)
+            for k,key in ((-1,"support"),(1,"resistance")):
+                if z[key] is None:continue
+                ks=keys(j,k,z[key]);kk=[ks[0],ks[3]]
+                p=[]
+                for t,kv in zip(tabs,kk):
+                    n,hit=t.get(kv,(0,0));p.append((hit+2)/(n+4))
+                pp=[p[1],p[1],p[1],p[0]]
+                xx=vectors(j,k)
+                if j==i:
+                    extra.setdefault(str(w),{})[key]=[{"model":m,"p":predict(p0,x,b),"updates":n} for m,p0,x,b,n in zip("EFGH",pp,xx,weights,steps)]
+                elif j+w<=i:
+                    level=c[j]+k*z[key]*aj
+                    y=int(min(l[j+1:j+w+1])<=level+.25*aj if k==-1 else max(h[j+1:j+w+1])>=level-.25*aj)
+                    pending[j+w].append((kk,xx,pp,y))
+    base["part6"]["conditional_candidate_EFGH"]=extra
+    base["part6"]["flow_model_warning"]="Provisional A/D alignment, strength normalization and online update order require original replay comparison; no operational selection."
     base["status"]="PROVISIONAL_INTEGRATION_NOT_CANONICAL"
     return base
 if __name__=="__main__":
