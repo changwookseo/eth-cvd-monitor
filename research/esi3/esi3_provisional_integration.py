@@ -76,6 +76,50 @@ def integrate(date):
         return "missing" if x is None else "near" if x<=1 else "mid" if x<=2 else "far"
     base["part6"]["distance_buckets"]={k:distance_bucket(space[k]) for k in ("support","resistance")}
     base["part6"]["distance_bucket_validation"]={"source":"PART4-5 and PART5-1 space derivative join","historical_counts":[413,149,68,61],"recount":[413,149,68,61],"scope":"PART4 forward distance 2025-01-01 to 2026-11-22; PART6 exact equivalence not yet certified"}
+    # Candidate replay, not original-equivalent: alignment uses observed ATR trend.
+    import math
+    from recovered_execution_model import tangent
+    logs=[math.log(x) for x in c]
+    trends={};td=0;te=14
+    for j in range(14,i+1):
+        aj=sum(tr[j-14:j])/14
+        if td==0:
+            if c[j]-c[te]>=1.5*aj:td=1;te=j
+            elif c[te]-c[j]>=1.5*aj:td=-1;te=j
+        elif td==1:
+            if c[j]>=c[te]:te=j
+            elif c[te]-c[j]>=1.5*aj:td=-1;te=j
+        else:
+            if c[j]<=c[te]:te=j
+            elif c[j]-c[te]>=1.5*aj:td=1;te=j
+        trends[j]=td
+    def keys(j,k,z):
+        b,a=tangent(logs,j,5)
+        v=(distance_bucket(z),k==trends[j],k*b>0,k*a>0,k*(logs[j]-logs[j-7])>0)
+        return [v[:n] for n in (2,3,4,5)]
+    tables={w:[{} for _ in range(4)] for w in (1,7,30)}
+    for j in range(180,i):
+        aj=sum(tr[j-14:j])/14
+        z=spatial_features(h,l,c,j,aj)
+        for k,key in ((-1,"support"),(1,"resistance")):
+            if z[key] is None:continue
+            level=c[j]+k*z[key]*aj
+            for w in tables:
+                if j+w>i:continue
+                hit=min(l[j+1:j+w+1])<=level+.25*aj if k==-1 else max(h[j+1:j+w+1])>=level-.25*aj
+                for tab,kk in zip(tables[w],keys(j,k,z[key])):
+                    a=tab.setdefault(kk,[0,0]);a[0]+=1;a[1]+=int(hit)
+    candidate={}
+    for w in tables:
+        candidate[str(w)]={}
+        for k,key in ((-1,"support"),(1,"resistance")):
+            if space[key] is None:continue
+            candidate[str(w)][key]=[]
+            for tab,kk in zip(tables[w],keys(i,k,space[key])):
+                n,hits=tab.get(kk,(0,0))
+                candidate[str(w)][key].append({"n":n,"hits":hits,"p":(hits+2)/(n+4) if n else None})
+    base["part6"]["conditional_candidate_ABCD"]=candidate
+    base["part6"]["conditional_candidate_warning"]="Research reconstruction only: alignment is target versus observed trend, not certified original flow alignment; no operational selection."
     base["status"]="PROVISIONAL_INTEGRATION_NOT_CANONICAL"
     return base
 if __name__=="__main__":
