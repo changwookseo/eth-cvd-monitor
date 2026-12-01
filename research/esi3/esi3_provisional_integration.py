@@ -136,6 +136,7 @@ def integrate(date):
         out=[]
         for w in windows:
             prior_rows=rows[max(0,j-w-29):j-w+1]
+            if len(prior_rows)<30:return [math.nan]*(2*len(windows))
             prior=sum(num(r,"volume_eth") for r in prior_rows)/len(prior_rows)
             zz=rows[j-w+1:j+1]
             net=sum(num(r,"cvd_eth") for r in zz)
@@ -155,7 +156,7 @@ def integrate(date):
             for kk,xx,pp,y,origin in pending.pop(j,[]):
                 for t,key in zip(tabs,kk):
                     a=t.setdefault(key,[0,0]);a[0]+=1;a[1]+=y
-                if origin<45:continue
+                if origin<44 or not all(math.isfinite(v) for x in xx for v in x):continue
                 for m,(x,p,b) in enumerate(zip(xx,pp,weights)):
                     pred=predict(p,x,b);lr=.05/math.sqrt(1+(steps[m]+1)/200)
                     weights[m]=[v+lr*((y-pred)*t-.02*v) for v,t in zip(b,x)];steps[m]+=1
