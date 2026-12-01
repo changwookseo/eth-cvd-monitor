@@ -212,6 +212,12 @@ def integrate(date):
                 got=candidate.get(w,{}).get(key,[])
                 audit[w].append({"side":key,"original_level":row["level"],"candidate_level":targets[key],"original_A":row["probs"][0],"candidate_A":got[0] if got else None})
         base["part6"]["original_latest_A_audit"]=audit
+    raw=json.loads((ROOT/"PART6_1_TARGET_LEVELS_20261201.json").read_text())
+    def shape(v):
+        if isinstance(v,list):return {"length":len(v),"first":v[:2],"last":v[-1:]}
+        if isinstance(v,dict):return {k:({"length":len(x),"first":x[:2],"last":x[-1:]} if isinstance(x,list) else str(x)[:1500]) for k,x in v.items()}
+        return str(v)[:1500]
+    base["part6"]["original_target_file_schema"]=shape(raw)
     base["status"]="PROVISIONAL_INTEGRATION_NOT_CANONICAL"
     return base
 if __name__=="__main__":
