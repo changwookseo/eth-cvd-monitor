@@ -152,12 +152,12 @@ def integrate(date):
     for w in (1,7,30):
         tabs=[{} for _ in range(4)];pending=defaultdict(list);scores=[[0,0,0.0] for _ in range(8)];weights=[[0.0]*n for n in (4,6,10,10)];steps=[0]*4
         for j in range(30,i+1):
-            for kk,xx,pp,y,origin in pending.pop(j,[]):
+            for kk,xx,pp,y,origin,origin_preds in pending.pop(j,[]):
                 for t,key in zip(tabs,kk):
                     a=t.setdefault(key,[0,0]);a[0]+=1;a[1]+=y
                 if origin<44:continue
                 for m,(x,p,b) in enumerate(zip(xx,pp,weights)):
-                    pred=predict(p,x,b);lr=.05/math.sqrt(1+steps[m]/200)
+                    pred=origin_preds[m];lr=.05/math.sqrt(1+steps[m]/200)
                     weights[m]=[v+lr*((y-pred)*t-.02*v) for v,t in zip(b,x)];steps[m]+=1
             aj=sum(tr[j-14:j])/14;z=spatial_features(h,l,c,j,aj)
             for k,key in ((-1,"support"),(1,"resistance")):
@@ -173,7 +173,7 @@ def integrate(date):
                 elif j+w<=i:
                     level=c[j]+k*z[key]*aj
                     y=int(min(l[j+1:j+w+1])<=level+.25*aj if k==-1 else max(h[j+1:j+w+1])>=level-.25*aj)
-                    pending[j+w].append((kk,xx,pp,y,j))
+                    pending[j+w].append((kk,xx,pp,y,j,[predict(p0,x,b) for p0,x,b in zip(pp,xx,weights)]))
                     if s[j]["open_utc"][:10]>="2022-01-01":
                         preds=p+[predict(p0,x,b) for p0,x,b in zip(pp,xx,weights)]
                         for a,pred in zip(scores,preds):
