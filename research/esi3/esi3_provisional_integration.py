@@ -149,7 +149,7 @@ def integrate(date):
     def sigmoid(x):return 1/(1+math.exp(-max(-40,min(40,x))))
     def predict(p,x,b):return sigmoid(math.log(p/(1-p))+sum(v*t for v,t in zip(x,b)))
     from collections import defaultdict
-    extra={}; replay_metrics={}; replay_weights={}
+    extra={}; replay_metrics={}; replay_weights={}; boundary_audit={}
     for w in (1,7,30):
         tabs=[{} for _ in range(4)];pending=defaultdict(list);scores=[[0,0,0.0,0,0.0] for _ in range(8)];weights=[[0.0]*n for n in (4,6,10,10)];steps=[0]*4
         for j in range(30,i+1):
@@ -175,6 +175,10 @@ def integrate(date):
                     level=c[j]+k*z[key]*aj
                     y=int(min(l[j+1:j+w+1])<=level+.25*aj if k==-1 else max(h[j+1:j+w+1])>=level-.25*aj)
                     pending[j+w].append((kk,xx,pp,y,j))
+                    extreme=min(l[j+1:j+w+1]) if k==-1 else max(h[j+1:j+w+1])
+                    margin=k*(extreme-level)+.25*aj
+                    if abs(margin)<1e-7 and s[j]["open_utc"][:10]>="2022-01-01":
+                        boundary_audit.setdefault(str(w),[]).append({"date":s[j]["open_utc"][:10],"direction":k,"level":level,"extreme":extreme,"atr":aj,"margin":margin,"hit":y})
                     if s[j]["open_utc"][:10]>="2022-01-01":
                         preds=p+[predict(p0,x,b) for p0,x,b in zip(pp,xx,weights)]
                         for a,pred in zip(scores,preds):
@@ -183,6 +187,7 @@ def integrate(date):
         replay_metrics[str(w)]={m:{"n":a[0],"accuracy":a[1]/a[0] if a[0] else None,"brier":a[2]/a[0] if a[0] else None,"yes":a[3],"bias":a[4]/a[0] if a[0] else None} for m,a in zip("ABCDEFGH",scores)}
     base["part6"]["conditional_candidate_EFGH"]=extra
     base["part6"]["candidate_replay_metrics"]=replay_metrics
+    base["part6"]["boundary_audit"]=boundary_audit
     base["part6"]["flow_model_warning"]="Provisional A/D alignment, strength normalization and online update order require original replay comparison; no operational selection."
     # Compare saved original latest predictions only on their matching origin.
     if date=="2026-11-29":
