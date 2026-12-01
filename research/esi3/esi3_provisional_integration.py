@@ -169,6 +169,17 @@ def integrate(date):
     base["part6"]["conditional_candidate_EFGH"]=extra
     base["part6"]["candidate_replay_metrics"]=replay_metrics
     base["part6"]["flow_model_warning"]="Provisional A/D alignment, strength normalization and online update order require original replay comparison; no operational selection."
+    # Compare saved original latest predictions only on their matching origin.
+    if date=="2026-11-29":
+        original=json.loads((ROOT/"PART6_4_2_2_CONDITIONAL_TOUCH_20261202.json").read_text())["result"]
+        audit={}
+        for w,record in original.items():
+            audit[w]=[]
+            for row in record["latest"]:
+                key="support" if row["dir"]==-1 else "resistance"
+                got=candidate.get(w,{}).get(key,[])
+                audit[w].append({"side":key,"original_level":row["level"],"candidate_level":targets[key],"original_A":row["probs"][0],"candidate_A":got[0] if got else None})
+        base["part6"]["original_latest_A_audit"]=audit
     base["status"]="PROVISIONAL_INTEGRATION_NOT_CANONICAL"
     return base
 if __name__=="__main__":
