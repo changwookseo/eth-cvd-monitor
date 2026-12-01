@@ -57,6 +57,21 @@ def integrate(date):
         obj=json.loads((ROOT/name).read_text())
         refs[name]={"method":obj["method"],"metrics":{k:{"n":v["n"],"metrics":v["metrics"]} for k,v in obj["result"].items()}}
     base["part6"]={"status":"provisional_targets_connected","targets":targets,"distance_atr":space,"probabilities":None,"historical_reference":refs,"reference_asof_eligible":False,"blocker":"Exact original conditional feature buckets and mature probability replay not connected"}
+    # Mature-only diagnostic baseline; not the original conditional model.
+    # No distance bucket assumptions or future observations beyond the origin.
+    counts={str(w):{str(k):[0,0] for k in (-1,1)} for w in (1,7,30)}
+    for j in range(180,i):
+        aj=sum(tr[j-14:j])/14
+        z=spatial_features(h,l,c,j,aj)
+        for k,key in ((-1,"support"),(1,"resistance")):
+            if z[key] is None:continue
+            level=c[j]+k*z[key]*aj
+            for w in (1,7,30):
+                if j+w>i:continue
+                hit=min(l[j+1:j+w+1])<=level if k==-1 else max(h[j+1:j+w+1])>=level
+                a=counts[str(w)][str(k)];a[0]+=1;a[1]+=int(hit)
+    base["part6"]["diagnostic_unconditional_touch"]={w:{k:{"n":a[0],"hits":a[1],"p":(a[1]+2)/(a[0]+4)} for k,a in v.items()} for w,v in counts.items()}
+    base["part6"]["diagnostic_warning"]="Unconditional nearest-level historical reference only; not original conditional probability or current target forecast."
     base["status"]="PROVISIONAL_INTEGRATION_NOT_CANONICAL"
     return base
 if __name__=="__main__":
