@@ -49,7 +49,14 @@ def integrate(date):
     checkpoint=json.loads((ROOT/"PART5_3_PROBABILITY_CHECKPOINT_20261201.json").read_text())
     base["part5"]["historical_reference"]={"asof_eligible":False,"reason":"Full-period retrospective aggregates; not date-specific probabilities","part4_validation":validation["aggregate"],"part5_endpoints":checkpoint["part4"],"invalidation":checkpoint["invalidation"],"breakout":checkpoint["breakout"]}
     base["part5"]["current_flow_alignment"]={k:("aligned" if d*base["part4_observed"][k]["7"]["cvd"]>0 else "nonaligned") for k in ("spot","futures")}
-    base["part6"]={"status":"not_integrated","probabilities":None}
+    from recovered_space_lead_candidates import spatial_features
+    space=spatial_features(h,l,c,i,atr)
+    targets={"support":c[i]-space["support"]*atr if space["support"] is not None else None,"resistance":c[i]+space["resistance"]*atr if space["resistance"] is not None else None}
+    refs={}
+    for name in ("PART6_4_2_2_CONDITIONAL_TOUCH_20261202.json","PART6_4_2_3_FLOW_STRENGTH_20261202.json"):
+        obj=json.loads((ROOT/name).read_text())
+        refs[name]={"method":obj["method"],"metrics":{k:{"n":v["n"],"metrics":v["metrics"]} for k,v in obj["result"].items()}}
+    base["part6"]={"status":"provisional_targets_connected","targets":targets,"distance_atr":space,"probabilities":None,"historical_reference":refs,"reference_asof_eligible":False,"blocker":"Exact original conditional feature buckets and mature probability replay not connected"}
     base["status"]="PROVISIONAL_INTEGRATION_NOT_CANONICAL"
     return base
 if __name__=="__main__":
