@@ -1,0 +1,35 @@
+name: ESI3 date replay
+on:
+  push:
+    branches: [research/eth-esi-3]
+    paths:
+      - '.github/workflows/esi3-date-replay.yml'
+      - 'research/esi3/esi3_asof.py'
+      - 'research/esi3/esi3_rule_adapter.py'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: UTC origin date
+        required: true
+        default: '2026-10-30'
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.ref == 'refs/heads/research/eth-esi-3'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Execute existing model entrypoint
+        env:
+          ORIGIN: ${{ inputs.date || '2026-10-30' }}
+        run: python research/esi3/esi3_asof.py --date "$ORIGIN"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: esi3-date-replay
+          path: research/esi3/ESI3_ASOF_*.json
+          if-no-files-found: warn
