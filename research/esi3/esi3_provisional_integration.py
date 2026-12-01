@@ -30,6 +30,18 @@ def integrate(date):
     def flow(rows):
         return {str(w):{"buy":sum(num(r,"buy_eth") for r in rows[-w:]),"sell":sum(num(r,"sell_eth") for r in rows[-w:]),"cvd":sum(num(r,"cvd_eth") for r in rows[-w:])} for w in (1,3,7,15)}
     base["part4_observed"]={"direction":d,"confirmation_date":s[start]["open_utc"][:10] if start is not None else None,"extreme_date":s[ext]["open_utc"][:10],"prior_atr14":atr,"spot":flow(s),"futures":flow(f)}
+    # Candidate state implementation: saved PART4-6 sign rules.
+    # Exact m7 and change normalization not certified.
+    i=len(c)-1
+    m7=d*(c[i]-c[i-7])/atr
+    recent=sum(num(r,"cvd_eth") for r in s[-7:])
+    previous=sum(num(r,"cvd_eth") for r in s[-14:-7])
+    change=d*(recent-previous)
+    vol15=sum(num(r,"volume_eth") for r in s[-15:])
+    imbalance15=d*sum(num(r,"cvd_eth") for r in s[-15:])/vol15
+    age=i-start if start is not None else None
+    state=None if age is None else ("initial" if age<=3 else "strengthening" if m7>0 and change>0 else "exhaustion_candidate" if m7<=0 and change<=0 and imbalance15<=0 else "slowing")
+    base["part4_observed"]["state_candidate"]={"state":state,"age":age,"m7_candidate":m7,"spot_net7_change_candidate":change,"spot15_imbalance":imbalance15,"certified":False}
     base["part5"]={"status":"partial","rule_diagnostics":base["rule_result"],"selected_signal":None}
     base["part6"]={"status":"not_integrated","probabilities":None}
     base["status"]="PROVISIONAL_INTEGRATION_NOT_CANONICAL"
