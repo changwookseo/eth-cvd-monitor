@@ -1,0 +1,42 @@
+"""Research-only integration of existing saved PART4-6 definitions.
+No operational prediction; historical statistics are not current probabilities.
+"""
+import json,argparse
+from pathlib import Path
+from esi3_asof import run
+from stage3_features import load
+from recovered_execution_model import num
+ROOT=Path(__file__).parent
+def integrate(date):
+    base=run(date)
+    s,_=load("binance_spot_daily.csv")
+    s=[r for r in s if r["open_utc"][:10]<=date]
+    f,_=load("binance_futures_daily.csv")
+    f=[r for r in f if r["open_utc"][:10]<=date]
+    c=[num(r,"close") for r in s];h=[num(r,"high") for r in s];l=[num(r,"low") for r in s]
+    tr=[max(h[i]-l[i],abs(h[i]-c[i-1]),abs(l[i]-c[i-1])) if i else h[i]-l[i] for i in range(len(c))]
+    d=0;ext=14;start=None
+    for i in range(14,len(c)):
+        atr=sum(tr[i-14:i])/14
+        if not d:
+            if c[i]-c[ext]>=1.5*atr:d=1;ext=i;start=i
+            elif c[ext]-c[i]>=1.5*atr:d=-1;ext=i;start=i
+        elif d==1:
+            if c[i]>=c[ext]:ext=i
+            elif c[ext]-c[i]>=1.5*atr:d=-1;ext=i;start=i
+        else:
+            if c[i]<=c[ext]:ext=i
+            elif c[i]-c[ext]>=1.5*atr:d=1;ext=i;start=i
+    def flow(rows):
+        return {str(w):{"buy":sum(num(r,"buy_eth") for r in rows[-w:]),"sell":sum(num(r,"sell_eth") for r in rows[-w:]),"cvd":sum(num(r,"cvd_eth") for r in rows[-w:])} for w in (1,3,7,15)}
+    base["part4_observed"]={"direction":d,"confirmation_date":s[start]["open_utc"][:10] if start is not None else None,"extreme_date":s[ext]["open_utc"][:10],"prior_atr14":atr,"spot":flow(s),"futures":flow(f)}
+    base["part5"]={"status":"partial","rule_diagnostics":base["rule_result"],"selected_signal":None}
+    base["part6"]={"status":"not_integrated","probabilities":None}
+    base["status"]="PROVISIONAL_INTEGRATION_NOT_CANONICAL"
+    return base
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("--date",required=True);a=p.parse_args()
+    result=integrate(a.date)
+    out=ROOT/("ESI3_ASOF_PROVISIONAL_"+a.date+".json")
+    out.write_text(json.dumps(result,indent=2,allow_nan=False))
+    print(json.dumps(result,indent=2,allow_nan=False))
