@@ -43,6 +43,12 @@ def integrate(date):
     state=None if age is None else ("initial" if age<=3 else "strengthening" if m7>0 and change>0 else "exhaustion_candidate" if m7<=0 and change<=0 and imbalance15<=0 else "slowing")
     base["part4_observed"]["state_candidate"]={"state":state,"age":age,"m7_candidate":m7,"spot_net7_change_candidate":change,"spot15_imbalance":imbalance15,"certified":False}
     base["part5"]={"status":"partial","rule_diagnostics":base["rule_result"],"selected_signal":None}
+    # Preserve retrospective endpoint statistics separately; never use full-period
+    # aggregates as an as-of forecast (they include dates after the origin).
+    validation=json.loads((ROOT/"PART4_7_FINAL_VALIDATION_20261201.json").read_text())
+    checkpoint=json.loads((ROOT/"PART5_3_PROBABILITY_CHECKPOINT_20261201.json").read_text())
+    base["part5"]["historical_reference"]={"asof_eligible":False,"reason":"Full-period retrospective aggregates; not date-specific probabilities","part4_validation":validation["aggregate"],"part5_endpoints":checkpoint["part4"],"invalidation":checkpoint["invalidation"],"breakout":checkpoint["breakout"]}
+    base["part5"]["current_flow_alignment"]={k:("aligned" if d*base["part4_observed"][k]["7"]["cvd"]>0 else "nonaligned") for k in ("spot","futures")}
     base["part6"]={"status":"not_integrated","probabilities":None}
     base["status"]="PROVISIONAL_INTEGRATION_NOT_CANONICAL"
     return base
