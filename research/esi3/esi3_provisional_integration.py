@@ -71,7 +71,7 @@ def integrate(date):
     # Mature-only diagnostic baseline; not the original conditional model.
     # No distance bucket assumptions or future observations beyond the origin.
     counts={str(w):{str(k):[0,0] for k in (-1,1)} for w in (1,7,30)}
-    for j in range(180,i):
+    for j in range(30,i):
         aj=sum(tr[j-14:j])/14
         z=spatial_features(h,l,c,j,aj)
         for k,key in ((-1,"support"),(1,"resistance")):
@@ -109,7 +109,7 @@ def integrate(date):
         v=(distance_bucket(z),k==trends[j],k*b>0,k*a>0,k*(logs[j]-logs[j-7])>0)
         return [v[:n] for n in (2,3,4,5)]
     tables={w:[{} for _ in range(4)] for w in (1,7,30)}
-    for j in range(180,i):
+    for j in range(30,i):
         aj=sum(tr[j-14:j])/14
         z=spatial_features(h,l,c,j,aj)
         for k,key in ((-1,"support"),(1,"resistance")):
@@ -150,7 +150,7 @@ def integrate(date):
     extra={}; replay_metrics={}
     for w in (1,7,30):
         tabs=[{} for _ in range(4)];pending=defaultdict(list);scores=[[0,0,0.0] for _ in range(8)];weights=[[0.0]*n for n in (4,6,10,10)];steps=[0]*4
-        for j in range(180,i+1):
+        for j in range(30,i+1):
             for kk,xx,pp,y in pending.pop(j,[]):
                 for t,key in zip(tabs,kk):
                     a=t.setdefault(key,[0,0]);a[0]+=1;a[1]+=y
