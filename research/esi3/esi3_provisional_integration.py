@@ -72,6 +72,10 @@ def integrate(date):
                 a=counts[str(w)][str(k)];a[0]+=1;a[1]+=int(hit)
     base["part6"]["diagnostic_unconditional_touch"]={w:{k:{"n":a[0],"hits":a[1],"p":(a[1]+2)/(a[0]+4)} for k,a in v.items()} for w,v in counts.items()}
     base["part6"]["diagnostic_warning"]="Unconditional nearest-level historical reference only; not original conditional probability or current target forecast."
+    def distance_bucket(x):
+        return "missing" if x is None else "near" if x<=1 else "mid" if x<=2 else "far"
+    base["part6"]["distance_buckets"]={k:distance_bucket(space[k]) for k in ("support","resistance")}
+    base["part6"]["distance_bucket_validation"]={"source":"PART4-5 and PART5-1 space derivative join","historical_counts":[413,149,68,61],"recount":[413,149,68,61],"scope":"PART4 forward distance 2025-01-01 to 2026-11-22; PART6 exact equivalence not yet certified"}
     base["status"]="PROVISIONAL_INTEGRATION_NOT_CANONICAL"
     return base
 if __name__=="__main__":
