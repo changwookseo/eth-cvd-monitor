@@ -13,3 +13,6 @@ Run 46710579068 confirms original low pivots 2022-04-11 and 2022-04-12 both 2950
 
 ## Confirmed restoration
 Run 46774164317 on 6f7f7e8d9868d72091ddf9c3b09b391de772cf56 succeeded. 2495 dates, zero nearest target or ATR mismatches; 1/7/30 hit counts 1838/2552/2859 exact, zero changed labels. A-D all 12 accuracy/Brier/bias match within floating precision. E-H all 12 accuracies match; max weight differences by horizon 0.00009466624766460777,0.000231349999540182,0.00011118525341209662. E-H Brier/bias not exact. Next isolate learning initialization/update convention now that baseline exact, preserve current successful commit. PART7 not complete.
+
+## Learning convention audit
+Runs 46774426754 (origin44 zero counter), 46774537002 (origin45 zero counter), 46774635179 (reverse maturity order) do not reproduce original weights. Restore verified baseline origin45 one-based chronological order. Stop blind parameter changes; recover original training source or exact saved convention before further modification. PART7 remains incomplete.
