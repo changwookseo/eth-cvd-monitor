@@ -197,7 +197,7 @@ def integrate(date):
                     full_audit[w].append({"side":key,"model":"ABCD"[m],"original":orig,"candidate":got,"n_delta":got["n"]-orig["n"],"p_delta":got["p"]-orig["p"]})
         base["part6"]["original_ABCD_audit"]=full_audit
         flow_original=json.loads((ROOT/"PART6_4_2_3_FLOW_STRENGTH_20261202.json").read_text())["result"]
-        base["part6"]["historical_metric_audit"]={w:{m:{"original":rec["metrics"][m],"candidate":replay_metrics[w][m]} for m in "ABCDEFGH" if m in rec["metrics"]} for w,rec in flow_original.items()}
+        base["part6"]["historical_metric_audit"]={w:{m:{"original":rec["metrics"][idx],"candidate":replay_metrics[w][m]} for idx,m in enumerate("ABCDEFGH")} for w,rec in flow_original.items()}
         base["part6"]["weight_audit"]={w:[{"model":m,"original":a,"candidate":b,"delta":[y-x for x,y in zip(a,b)]} for m,a,b in zip("EFGH",rec["weights"],replay_weights[w])] for w,rec in flow_original.items()}
         base["part6"]["original_EFGH_audit"]={w:[{"side":key,"model":m,"original":p,"candidate":got["p"],"delta":got["p"]-p} for row in rec["latest"] for key in ["support" if row["dir"]==-1 else "resistance"] for m,p,got in zip("EFGH",row["probs"][4:],extra[w][key])] for w,rec in flow_original.items()}
         for w,record in original.items():
