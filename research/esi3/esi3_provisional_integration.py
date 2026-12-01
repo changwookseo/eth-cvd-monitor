@@ -218,6 +218,26 @@ def integrate(date):
         if isinstance(v,dict):return {k:({"length":len(x),"first":x[:2],"last":x[-1:]} if isinstance(x,list) else str(x)[:1500]) for k,x in v.items()}
         return str(v)[:1500]
     base["part6"]["original_target_file_schema"]=shape(raw)
+    bydate={v["date"]:v for v in raw["rows"]}
+    diff=[]; counts={"dates":0,"level_mismatch":0,"atr_mismatch":0}; label_counts={str(w):{"original":0,"candidate":0,"changed":[]} for w in (1,7,30)}
+    for j in range(30,i+1):
+        dt=s[j]["open_utc"][:10]; orig=bydate.get(dt)
+        if orig is None:continue
+        counts["dates"]+=1; aj=sum(tr[j-14:j])/14; z=spatial_features(h,l,c,j,aj)
+        if abs(aj-orig["atr"])>1e-8:counts["atr_mismatch"]+=1
+        for k,key,side in ((-1,"support","down"),(1,"resistance","up")):
+            a=orig[side][0]["level"] if orig[side] else None
+            b=c[j]+k*z[key]*aj if z[key] is not None else None
+            if (a is None)!=(b is None) or (a is not None and b is not None and abs(a-b)>1e-8):
+                counts["level_mismatch"]+=1;diff.append({"date":dt,"direction":k,"original":a,"candidate":b,"original_atr":orig["atr"],"candidate_atr":aj})
+            if a is None or b is None or dt<"2022-01-01":continue
+            for w in (1,7,30):
+                if j+w>i:continue
+                ex=min(l[j+1:j+w+1]) if k==-1 else max(h[j+1:j+w+1])
+                x=int(k*(ex-a)+.25*orig["atr"]>=0);y=int(k*(ex-b)+.25*aj>=0)
+                q=label_counts[str(w)];q["original"]+=x;q["candidate"]+=y
+                if x!=y:q["changed"].append({"date":dt,"direction":k,"original_level":a,"candidate_level":b,"extreme":ex,"original_hit":x,"candidate_hit":y})
+    base["part6"]["original_daily_target_audit"]={"counts":counts,"differences":diff,"labels":label_counts}
     base["status"]="PROVISIONAL_INTEGRATION_NOT_CANONICAL"
     return base
 if __name__=="__main__":
