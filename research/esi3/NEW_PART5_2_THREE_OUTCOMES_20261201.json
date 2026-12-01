@@ -1,0 +1,716 @@
+{
+  "method": "Exploratory three mutually exclusive endpoint labels: opposite confirmed causal 1.5 prior ATR trend at horizon=transition; same confirmed trend and direction-adjusted close displacement >= origin prior ATR=continuation; remainder=unresolved/sideways candidate (includes pullback, not literal sideways). Fixed 1 ATR continuation threshold newly proposed, not validated. Annual expanding train with mature outcomes, 2022-26 test, Laplace +2 each, multiclass Brier sum. Existing daily ATR state only, not integrated EWMA or 6-4-6 predictions; no operational probabilities. Overlapping reused data.",
+  "results": [
+    {
+      "h": 1,
+      "n": 1793,
+      "counts": [
+        133,
+        124,
+        1536
+      ],
+      "groups": [
+        {
+          "state": "initial",
+          "counts": [
+            37,
+            26,
+            410
+          ]
+        },
+        {
+          "state": "strengthening",
+          "counts": [
+            59,
+            34,
+            538
+          ]
+        },
+        {
+          "state": "slowing",
+          "counts": [
+            33,
+            53,
+            534
+          ]
+        },
+        {
+          "state": "exhaustion",
+          "counts": [
+            4,
+            11,
+            54
+          ]
+        }
+      ],
+      "folds": [
+        {
+          "year": 2022,
+          "n": 365,
+          "counts": [
+            28,
+            26,
+            311
+          ],
+          "models": [
+            {
+              "name": "constant",
+              "hits": 311,
+              "brierSum": 96.03398229662362
+            },
+            {
+              "name": "state",
+              "hits": 311,
+              "brierSum": 94.78855915942988
+            },
+            {
+              "name": "flow",
+              "hits": 311,
+              "brierSum": 94.85363238348812
+            },
+            {
+              "name": "state_flow",
+              "hits": 311,
+              "brierSum": 95.40080313075238
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "n": 365,
+          "counts": [
+            27,
+            23,
+            315
+          ],
+          "models": [
+            {
+              "name": "constant",
+              "hits": 315,
+              "brierSum": 89.83795696928058
+            },
+            {
+              "name": "state",
+              "hits": 315,
+              "brierSum": 90.98100874577796
+            },
+            {
+              "name": "flow",
+              "hits": 315,
+              "brierSum": 91.05909206488094
+            },
+            {
+              "name": "state_flow",
+              "hits": 315,
+              "brierSum": 95.33493493774186
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "n": 366,
+          "counts": [
+            26,
+            29,
+            311
+          ],
+          "models": [
+            {
+              "name": "constant",
+              "hits": 311,
+              "brierSum": 97.63052544595442
+            },
+            {
+              "name": "state",
+              "hits": 311,
+              "brierSum": 97.22641477547648
+            },
+            {
+              "name": "flow",
+              "hits": 311,
+              "brierSum": 97.67987177830281
+            },
+            {
+              "name": "state_flow",
+              "hits": 311,
+              "brierSum": 97.31364759606025
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "n": 365,
+          "counts": [
+            29,
+            27,
+            309
+          ],
+          "models": [
+            {
+              "name": "constant",
+              "hits": 309,
+              "brierSum": 99.11979228899693
+            },
+            {
+              "name": "state",
+              "hits": 309,
+              "brierSum": 99.11293168834592
+            },
+            {
+              "name": "flow",
+              "hits": 309,
+              "brierSum": 98.9123157716825
+            },
+            {
+              "name": "state_flow",
+              "hits": 309,
+              "brierSum": 98.18289668167827
+            }
+          ]
+        },
+        {
+          "year": 2026,
+          "n": 332,
+          "counts": [
+            23,
+            19,
+            290
+          ],
+          "models": [
+            {
+              "name": "constant",
+              "hits": 290,
+              "brierSum": 76.26955960841441
+            },
+            {
+              "name": "state",
+              "hits": 290,
+              "brierSum": 77.71044330892232
+            },
+            {
+              "name": "flow",
+              "hits": 290,
+              "brierSum": 76.84789882461277
+            },
+            {
+              "name": "state_flow",
+              "hits": 290,
+              "brierSum": 79.5890054441176
+            }
+          ]
+        }
+      ],
+      "aggregate": [
+        {
+          "name": "constant",
+          "hits": 1536,
+          "brier": 0.2559352016783435
+        },
+        {
+          "name": "state",
+          "hits": 1536,
+          "brier": 0.2564525140423606
+        },
+        {
+          "name": "flow",
+          "hits": 1536,
+          "brier": 0.25619230943835314
+        },
+        {
+          "name": "state_flow",
+          "hits": 1536,
+          "brier": 0.25979993741793106
+        }
+      ],
+      "latest": {
+        "date": "2026-11-29",
+        "state": "slowing",
+        "dir": -1,
+        "counts": [
+          53,
+          75,
+          713
+        ],
+        "p": [
+          0.06493506493506493,
+          0.09090909090909091,
+          0.8441558441558441
+        ]
+      }
+    },
+    {
+      "h": 3,
+      "n": 1791,
+      "counts": [
+        310,
+        356,
+        1125
+      ],
+      "groups": [
+        {
+          "state": "initial",
+          "counts": [
+            97,
+            82,
+            294
+          ]
+        },
+        {
+          "state": "strengthening",
+          "counts": [
+            118,
+            108,
+            405
+          ]
+        },
+        {
+          "state": "slowing",
+          "counts": [
+            82,
+            146,
+            390
+          ]
+        },
+        {
+          "state": "exhaustion",
+          "counts": [
+            13,
+            20,
+            36
+          ]
+        }
+      ],
+      "folds": [
+        {
+          "year": 2022,
+          "n": 365,
+          "counts": [
+            70,
+            76,
+            219
+          ],
+          "models": [
+            {
+              "name": "constant",
+              "hits": 219,
+              "brierSum": 204.36054929623018
+            },
+            {
+              "name": "state",
+              "hits": 219,
+              "brierSum": 204.84103625009107
+            },
+            {
+              "name": "flow",
+              "hits": 219,
+              "brierSum": 204.1925239096682
+            },
+            {
+              "name": "state_flow",
+              "hits": 218,
+              "brierSum": 206.19745954923582
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "n": 365,
+          "counts": [
+            64,
+            68,
+            233
+          ],
+          "models": [
+            {
+              "name": "constant",
+              "hits": 233,
+              "brierSum": 193.15476289442753
+            },
+            {
+              "name": "state",
+              "hits": 226,
+              "brierSum": 196.26849895168385
+            },
+            {
+              "name": "flow",
+              "hits": 233,
+              "brierSum": 195.23396872170193
+            },
+            {
+              "name": "state_flow",
+              "hits": 224,
+              "brierSum": 203.57190463698626
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "n": 366,
+          "counts": [
+            61,
+            85,
+            220
+          ],
+          "models": [
+            {
+              "name": "constant",
+              "hits": 220,
+              "brierSum": 204.4329989554331
+            },
+            {
+              "name": "state",
+              "hits": 220,
+              "brierSum": 204.00034708745773
+            },
+            {
+              "name": "flow",
+              "hits": 220,
+              "brierSum": 204.7290470134837
+            },
+            {
+              "name": "state_flow",
+              "hits": 224,
+              "brierSum": 202.7693162367796
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "n": 365,
+          "counts": [
+            62,
+            76,
+            227
+          ],
+          "models": [
+            {
+              "name": "constant",
+              "hits": 227,
+              "brierSum": 197.6254660493835
+            },
+            {
+              "name": "state",
+              "hits": 227,
+              "brierSum": 197.65884431579394
+            },
+            {
+              "name": "flow",
+              "hits": 227,
+              "brierSum": 196.37252059547313
+            },
+            {
+              "name": "state_flow",
+              "hits": 227,
+              "brierSum": 196.03233365558225
+            }
+          ]
+        },
+        {
+          "year": 2026,
+          "n": 330,
+          "counts": [
+            53,
+            51,
+            226
+          ],
+          "models": [
+            {
+              "name": "constant",
+              "hits": 226,
+              "brierSum": 161.67287467531503
+            },
+            {
+              "name": "state",
+              "hits": 226,
+              "brierSum": 164.40157424543074
+            },
+            {
+              "name": "flow",
+              "hits": 226,
+              "brierSum": 161.88757791489647
+            },
+            {
+              "name": "state_flow",
+              "hits": 224,
+              "brierSum": 167.09568365543174
+            }
+          ]
+        }
+      ],
+      "aggregate": [
+        {
+          "name": "constant",
+          "hits": 1125,
+          "brier": 0.5367094650311498
+        },
+        {
+          "name": "state",
+          "hits": 1118,
+          "brier": 0.5400169183977986
+        },
+        {
+          "name": "flow",
+          "hits": 1125,
+          "brier": 0.5373621653574671
+        },
+        {
+          "name": "state_flow",
+          "hits": 1117,
+          "brier": 0.5447608585896234
+        }
+      ],
+      "latest": {
+        "date": "2026-11-29",
+        "state": "slowing",
+        "dir": -1,
+        "counts": [
+          138,
+          191,
+          510
+        ],
+        "p": [
+          0.16568047337278108,
+          0.22840236686390533,
+          0.6059171597633136
+        ]
+      }
+    },
+    {
+      "h": 7,
+      "n": 1787,
+      "counts": [
+        461,
+        642,
+        684
+      ],
+      "groups": [
+        {
+          "state": "initial",
+          "counts": [
+            143,
+            158,
+            172
+          ]
+        },
+        {
+          "state": "strengthening",
+          "counts": [
+            149,
+            214,
+            268
+          ]
+        },
+        {
+          "state": "slowing",
+          "counts": [
+            154,
+            228,
+            232
+          ]
+        },
+        {
+          "state": "exhaustion",
+          "counts": [
+            15,
+            42,
+            12
+          ]
+        }
+      ],
+      "folds": [
+        {
+          "year": 2022,
+          "n": 365,
+          "counts": [
+            104,
+            130,
+            131
+          ],
+          "models": [
+            {
+              "name": "constant",
+              "hits": 130,
+              "brierSum": 242.3141428571433
+            },
+            {
+              "name": "state",
+              "hits": 135,
+              "brierSum": 242.43297353564026
+            },
+            {
+              "name": "flow",
+              "hits": 143,
+              "brierSum": 251.88585169990665
+            },
+            {
+              "name": "state_flow",
+              "hits": 124,
+              "brierSum": 254.0878219292067
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "n": 365,
+          "counts": [
+            84,
+            136,
+            145
+          ],
+          "models": [
+            {
+              "name": "constant",
+              "hits": 136,
+              "brierSum": 240.18076660274585
+            },
+            {
+              "name": "state",
+              "hits": 144,
+              "brierSum": 239.58682923545712
+            },
+            {
+              "name": "flow",
+              "hits": 143,
+              "brierSum": 243.14098560415616
+            },
+            {
+              "name": "state_flow",
+              "hits": 142,
+              "brierSum": 246.27460352982342
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "n": 366,
+          "counts": [
+            92,
+            158,
+            116
+          ],
+          "models": [
+            {
+              "name": "constant",
+              "hits": 158,
+              "brierSum": 240.79746491270933
+            },
+            {
+              "name": "state",
+              "hits": 137,
+              "brierSum": 243.11266570660817
+            },
+            {
+              "name": "flow",
+              "hits": 123,
+              "brierSum": 240.29220264913548
+            },
+            {
+              "name": "state_flow",
+              "hits": 130,
+              "brierSum": 242.27355422631388
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "n": 365,
+          "counts": [
+            100,
+            119,
+            146
+          ],
+          "models": [
+            {
+              "name": "constant",
+              "hits": 119,
+              "brierSum": 242.25671189626857
+            },
+            {
+              "name": "state",
+              "hits": 147,
+              "brierSum": 239.72312817516294
+            },
+            {
+              "name": "flow",
+              "hits": 145,
+              "brierSum": 243.87504219463474
+            },
+            {
+              "name": "state_flow",
+              "hits": 152,
+              "brierSum": 239.55895133438636
+            }
+          ]
+        },
+        {
+          "year": 2026,
+          "n": 326,
+          "counts": [
+            81,
+            99,
+            146
+          ],
+          "models": [
+            {
+              "name": "constant",
+              "hits": 99,
+              "brierSum": 214.4864219330483
+            },
+            {
+              "name": "state",
+              "hits": 124,
+              "brierSum": 214.05659762410244
+            },
+            {
+              "name": "flow",
+              "hits": 144,
+              "brierSum": 215.45384581620374
+            },
+            {
+              "name": "state_flow",
+              "hits": 128,
+              "brierSum": 217.3561767612939
+            }
+          ]
+        }
+      ],
+      "aggregate": [
+        {
+          "name": "constant",
+          "hits": 642,
+          "brier": 0.6603444365987216
+        },
+        {
+          "name": "state",
+          "hits": 687,
+          "brier": 0.6597158333950592
+        },
+        {
+          "name": "flow",
+          "hits": 698,
+          "brier": 0.6685215041768532
+        },
+        {
+          "name": "state_flow",
+          "hits": 676,
+          "brier": 0.6712653093346527
+        }
+      ],
+      "latest": {
+        "date": "2026-11-29",
+        "state": "slowing",
+        "dir": -1,
+        "counts": [
+          238,
+          304,
+          293
+        ],
+        "p": [
+          0.2853745541022592,
+          0.3638525564803805,
+          0.3507728894173603
+        ]
+      }
+    }
+  ]
+}
