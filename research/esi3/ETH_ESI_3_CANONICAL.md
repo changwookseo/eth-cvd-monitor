@@ -97,3 +97,11 @@ SPATIAL_ZONE_STRENGTH_REPLAY.json blob 2420e1face0816d34cbf6995f0452a4a8600a6ab:
 
 ## 15. 최종 접선 규칙 원본 확인 (2026-12-02)
 STAGE3_TANGENT_AUDIT_20261201.json blob 8b1870859f7876d4de59022d5859a7270876a120: results price 20 rules/21 dates, price+flow 106 rules/52 dates, space+lead 125 rules/60 dates. 최종 선택은 space+lead의 기존 125 규칙이며 106개를 최종으로 오인하지 않는다. 106 대비 추가 날짜 ["2021-07-01","2022-01-09","2022-04-28","2022-06-04","2024-05-03","2024-09-02","2025-10-31","2026-04-09"], 기존 누락 []. 반응23 날짜와 실제 교집합 15, 합집합 68, 잔여 57. 원본 names 및 rules의 j/sign/v 임계값 그대로 보존. 가격 및 3일 정규화 CVD의 causal endpoint quadratic derivatives, 3/5/7일; support/resistance/width/position/spotLead/futureLead 포함. 정확한 feature 생성 코드 연결 및 전체 실행은 아직 미완료. 날짜를 실시간 필터로 사용 금지. 신규 조건 선정 금지. main/ESI2 변경 금지.
+
+## 16. 최종 통합 복구 진행
+실행 진입점은 저장소 루트에서 `python research/esi3/esi3_provisional_integration.py --date YYYY-MM-DD`이다. 집계 상태와 누락 정의는 [최종 통합 진행 기록](ETH_ESI3_FINAL_INTEGRATION_PROGRESS.json)에 기록한다.
+
+- PART 3은 현재 EWMA 후보에 문서에 명시된 현물 CVD1/CVD7 오류 조건을 적용한다. 저장된 27개 쌍의 계산 가능한 항목은 진단에 연결했다. 원본 57건 경로의 접선·공간·반응 합집합은 실행 복구가 남아 있다.
+- PART 4는 확인 이후 기간, 누적 변위, 방향 보정 가격 미분과 고정 상태 조건을 연결했다. 상태 표시는 기존 연구 후보의 지위를 따른다.
+- PART 5는 7일 현물·선물 수급 정렬과 보조 접촉 연구의 관측 시점 종가 위치·선물 가속도를 출력한다. 최종 지속·전환 판단은 원본 조건 복구가 필요하며 최종 예측은 비어 있다.
+- PART 2의 기존 EWMA와 PART 6의 사용자 승인 A–H 실행을 사용한다. PART 6은 승인 기록의 E–H 근사 복원 상태를 따른다. 57건 연구 결과와 별도 6-4-6 자료를 보존한다.

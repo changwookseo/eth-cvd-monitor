@@ -2,6 +2,7 @@
 import argparse,json
 from pathlib import Path
 from stage3_features import load,features
+from esi3_recovered_parts import pair_rule_matches
 from stage3_extended import inputs,extend
 from esi3_rule_adapter import run as evaluate_rules
 from recovered_execution_model import imbalance,tangent,num
@@ -34,16 +35,20 @@ def run(date):
     oi,fund,_=inputs()
     rows=list(extend(features(s,f),oi,fund))
     # Only identically named existing inputs are passed; no proxy substitutions.
+    pair_rules = json.loads((ROOT / "STAGE3_FILTER_REPLAY_20261201.json").read_text())["rules"]
     rule_result={}
+    pair_diagnostics = {}
     for d in (-1,1):
         v,reaction=existing_vectors(s,f,d)
         a=rows[-1].get('oi_eth');b=rows[-4].get('oi_eth')
         reaction['oi3']=100*(a/b-1) if a is not None and b is not None and b>0 else None
         rule_result[str(d)]=evaluate_rules(v,reaction)
+        pair_diagnostics[str(d)] = pair_rule_matches(s, f, rows, d, pair_rules)
     # Both directions are diagnostics, not a selected EWMA signal.
     return {"date":date,"available_utc":rows[-1]["available_utc"],
             "existing_features":rows[-1],
             "rule_result":rule_result,
+            "part3_pair_diagnostics":pair_diagnostics,
             "status":"PROVISIONAL_TANGENT_SPACE_CONNECTED",
             "final_prediction":None,
             "blocker":"Canonical PART2-6 rule input adapters and probability execution not connected"}

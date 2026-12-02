@@ -6,6 +6,7 @@ from pathlib import Path
 from esi3_asof import run
 from stage3_features import load
 from recovered_execution_model import num
+from esi3_recovered_parts import flow_alignment, market_shape, market_state, spot_error_condition, touch_reactions
 ROOT=Path(__file__).parent
 def integrate(date):
     base=run(date)
@@ -30,25 +31,28 @@ def integrate(date):
     def flow(rows):
         return {str(w):{"buy":sum(num(r,"buy_eth") for r in rows[-w:]),"sell":sum(num(r,"sell_eth") for r in rows[-w:]),"cvd":sum(num(r,"cvd_eth") for r in rows[-w:])} for w in (1,3,7,15)}
     base["part4_observed"]={"direction":d,"confirmation_date":s[start]["open_utc"][:10] if start is not None else None,"extreme_date":s[ext]["open_utc"][:10],"prior_atr14":atr,"spot":flow(s),"futures":flow(f)}
-    # Candidate state implementation: saved PART4-6 sign rules.
-    # Exact m7 and change normalization not certified.
-    i=len(c)-1
-    m7=d*(c[i]-c[i-7])/atr
-    recent=sum(num(r,"cvd_eth") for r in s[-7:])
-    previous=sum(num(r,"cvd_eth") for r in s[-14:-7])
-    change=d*(recent-previous)
-    vol15=sum(num(r,"volume_eth") for r in s[-15:])
-    imbalance15=d*sum(num(r,"cvd_eth") for r in s[-15:])/vol15
-    age=i-start if start is not None else None
-    state=None if age is None else ("initial" if age<=3 else "strengthening" if m7>0 and change>0 else "exhaustion_candidate" if m7<=0 and change<=0 and imbalance15<=0 else "slowing")
-    base["part4_observed"]["state_candidate"]={"state":state,"age":age,"m7_candidate":m7,"spot_net7_change_candidate":change,"spot15_imbalance":imbalance15,"certified":False}
-    base["part5"]={"status":"partial","rule_diagnostics":base["rule_result"],"selected_signal":None}
+    i = len(c) - 1
+    shape = market_shape(c, tr, i, start, d) if start is not None else None
+    state = market_state(shape, s, i, d)
+    base["part4_observed"]["market_shape"] = shape
+    if state is not None:
+        base["part4_observed"]["state_candidate"] = {
+            "state": state["state"],
+            "age": state["age"],
+            "m7_candidate": state["m7"],
+            "spot_net7_change_candidate": state["spot_net7_change"],
+            "spot15_imbalance": state["spot15_imbalance"],
+            "certified": False,
+        }
+    else:
+        base["part4_observed"]["state_candidate"] = None
+    base["part5"] = {"status": "partial", "rule_diagnostics": base["rule_result"], "selected_signal": None}
     # Preserve retrospective endpoint statistics separately; never use full-period
     # aggregates as an as-of forecast (they include dates after the origin).
     validation=json.loads((ROOT/"PART4_7_FINAL_VALIDATION_20261201.json").read_text())
     checkpoint=json.loads((ROOT/"PART5_3_PROBABILITY_CHECKPOINT_20261201.json").read_text())
     base["part5"]["historical_reference"]={"asof_eligible":False,"reason":"Full-period retrospective aggregates; not date-specific probabilities","part4_validation":validation["aggregate"],"part5_endpoints":checkpoint["part4"],"invalidation":checkpoint["invalidation"],"breakout":checkpoint["breakout"]}
-    base["part5"]["current_flow_alignment"]={k:("aligned" if d*base["part4_observed"][k]["7"]["cvd"]>0 else "nonaligned") for k in ("spot","futures")}
+    base["part5"]["current_flow_alignment"] = flow_alignment(s, f, d)
     # PART6 candidate: both confirmed pivot types can act as either level.
     def spatial_features(h,l,c,i,atr):
         levels=[]
@@ -291,11 +295,27 @@ def integrate(date):
     base["part7_filter_audit"]={"status":"DIAGNOSTIC_NOT_ADOPTED","n":len(audit_rows),"hits":len(hits),"protected_hits":sum(v["historical_status"] in ("normal","duplicate") for v in hits),"error_hits":sum(v["historical_status"] in ("late","early","other") for v in hits),"rows":audit_rows}
     ph=[v for v in audit_rows if v["precision_hits"]]
     base["part7_filter_audit"]["saved_precision_replay"]={"rules":len(safe_rules),"tolerance":1e-12,"hits":len(ph),"protected":sum(v["historical_status"] in ("normal","duplicate") for v in ph),"errors":sum(v["historical_status"] in ("late","early","other") for v in ph),"expected_hits":78}
-    base["part5"]["selected_signal"]=signal
+    spot_match = spot_error_condition(s, i, signal["direction"]) if signal else None
+    selected = signal if spot_match is False else None
+    base["part5"]["selected_signal"] = selected
+    base["part5"]["signal_assessment"] = {
+        "ewma_candidate": signal,
+        "part3_spot_error_condition": spot_match,
+        "part3_pair_diagnostics": base["part3_pair_diagnostics"][str(signal["direction"])] if signal else None,
+        "full_error_filter_complete": False,
+        "observed_reversal_today": start == i,
+    }
+    reactions = touch_reactions(c, h, l, tr, f, trends, i, spatial_features)
+    for reaction in reactions:
+        reaction["origin_date"] = s[reaction.pop("origin_index")]["open_utc"][:10]
+    base["part5"]["touch_reactions"] = {
+        "source": "PART5_2_3_TOUCH_BREAK_LINK_20261201.json",
+        "events": reactions,
+    }
     base["part6"]["status"]="USER_APPROVED_CONDITIONAL_RECONSTRUCTION"
     base["part6"]["probabilities"]={"ABCD":candidate,"EFGH":extra}
     base["part6"]["acceptance_run"]=46775113874
-    base["part7"]={"status":"PARTIAL_CAUSAL_CONNECTION","part2_signal":signal,"last_part2_signal":events[-1] if events else None,"part3_selected_diagnostics":base["rule_result"].get(str(signal["direction"])) if signal else None,"part4_state":base["part4_observed"],"part5_flow_alignment":base["part5"]["current_flow_alignment"],"part6_targets":targets,"part6_probabilities":base["part6"]["probabilities"],"final_prediction":None,"blocker":"Original reaction inputs and certified PART3 filtering/PART5 decision linkage not yet recovered; no final integrated forecast."}
+    base["part7"]={"status":"PARTIAL_CAUSAL_CONNECTION","part2_signal":signal,"part5_signal_assessment":base["part5"]["signal_assessment"],"part5_touch_reactions":base["part5"]["touch_reactions"],"last_part2_signal":events[-1] if events else None,"part3_selected_diagnostics":base["rule_result"].get(str(signal["direction"])) if signal else None,"part4_state":base["part4_observed"],"part5_flow_alignment":base["part5"]["current_flow_alignment"],"part6_targets":targets,"part6_probabilities":base["part6"]["probabilities"],"final_prediction":None,"blocker":"Original reaction inputs and certified PART3 filtering/PART5 decision linkage not yet recovered; no final integrated forecast."}
     base["status"]="PROVISIONAL_INTEGRATION_NOT_CANONICAL"
     return base
 if __name__=="__main__":

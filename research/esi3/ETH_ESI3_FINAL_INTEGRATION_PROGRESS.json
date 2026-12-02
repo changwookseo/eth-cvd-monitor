@@ -1,0 +1,167 @@
+{
+  "branch": "research/eth-esi-3",
+  "overall_progress_percent": 30,
+  "tasks": [
+    {
+      "id": 1,
+      "name": "PART 3 최종 채택 함수 연결",
+      "status": "partial",
+      "evidence": "125개 space+lead 접선 규칙 원본과 기존 평가 호출 확인. 공간 폭·위치 및 선행 정의가 누락되어 전체 실행 미완료."
+    },
+    {
+      "id": 2,
+      "name": "PART 3 오류 보정 조건 연결",
+      "status": "partial",
+      "evidence": "현물 CVD1/CVD7 조건은 현재 EWMA 후보 선별에 적용. 보존된 27개 쌍은 계산 가능한 항목을 진단에 연결. 57건 전체 오류 보정 미완료."
+    },
+    {
+      "id": 3,
+      "name": "PART 4 시장 형태 함수 연결",
+      "status": "complete",
+      "evidence": "관측 추세의 기간, 방향 보정 누적 로그 변화, ATR 변위, 속도·가속도·제3차 차분과 3/5/7일 평균을 실행 출력에 연결."
+    },
+    {
+      "id": 4,
+      "name": "PART 4 상태 판단 조건 연결",
+      "status": "complete",
+      "evidence": "저장된 초기·강화·소진 후보·둔화 부호 조건을 시장 형태와 수급 입력에 연결. 연구상 후보 지위 유지."
+    },
+    {
+      "id": 5,
+      "name": "PART 5 수급 판단 함수 연결",
+      "status": "complete",
+      "evidence": "관측 방향 대비 7일 현물·선물 정렬을 시점별 출력에 연결. 미가용 자료와 0 순수급 구분."
+    },
+    {
+      "id": 6,
+      "name": "PART 5 공간 및 가격 반응 함수 연결",
+      "status": "partial",
+      "evidence": "보조 접촉 경로의 원점 ATR과 당일 종가 위치·선물 가속도 연결. 원본 76건 공간 반응과 돌파/방어 조건 미복구."
+    },
+    {
+      "id": 7,
+      "name": "PART 5 최종 의사결정 함수 연결",
+      "status": "blocked",
+      "evidence": "기존 원본 지속·전환·횡보 및 무효화 종합 판정의 실행 정의 미확인. final_prediction=null."
+    },
+    {
+      "id": 8,
+      "name": "기존 PART 2 및 PART 6 A–H와 전체 통합",
+      "status": "partial",
+      "evidence": "기존 EWMA 및 사용자 승인 A–H를 복구된 입력과 같은 실행에 연결. PART 3/5 전체 의사결정 미완료."
+    },
+    {
+      "id": 9,
+      "name": "최종 모델 end-to-end 작동 확인",
+      "status": "blocked",
+      "evidence": "복구된 CLI 실행 및 연결 검증 성공. 최종 판정은 미복구."
+    },
+    {
+      "id": 10,
+      "name": "최종 실행 코드 및 정본 GitHub 저장",
+      "status": "partial",
+      "evidence": "실행 가능한 복구 코드와 정본은 체크포인트로 저장할 수 있으며 최종 실행 코드의 저장은 전체 통합이 필요."
+    }
+  ],
+  "completed_functions": [
+    "spot_error_condition",
+    "pair_rule_matches (확인된 입력 진단)",
+    "market_shape",
+    "market_state",
+    "flow_alignment",
+    "touch_reactions (보조 접촉 경로)"
+  ],
+  "incomplete_functions": [
+    {
+      "part": 3,
+      "missing": [
+        "125개 최종 접선 규칙에 사용된 원본 width·position·spotLead·futureLead 생성식",
+        "27개 보존 쌍의 방향별 공간 입력 16·17의 원본 실행 정의",
+        "spot/future의 3·7·15일 reaction/alignment 및 spotChange/futureChange 원본 정의",
+        "원본 125건 기준을 만드는 전체 마스크·결합 순서와 반응 16개 규칙의 정확한 시점별 어댑터. 원본 반응 비교는 funding change 생략"
+      ],
+      "evidence": [
+        "ORIGINAL_FORMULA_SOURCE_ARCHIVE_20261202.json",
+        "ORIGINAL_SOURCE_RECOVERY_INDEX_20261202.json",
+        "STAGE3_TANGENT_OVERLAP_20261201.json",
+        "PART5_1_REMAINING_RULE_SOURCE_AUDIT_20261201.json"
+      ]
+    },
+    {
+      "part": 5,
+      "missing": [
+        "원본 76건 반응의 접촉 이벤트 구성 및 돌파·방어 종합 판단 실행 정의",
+        "PART 3 전체 보정 신호와 PART 4 상태, 수급, 가격 반응으로 지속·전환·횡보 및 무효화를 종합하는 채택 함수"
+      ],
+      "evidence": [
+        "PART5_CURRENT_MODEL_REVISED_20261201.md",
+        "PART5_2_3_TOUCH_BREAK_LINK_20261201.json",
+        "PART5_2_4_INVALIDATION_20261201.json"
+      ]
+    }
+  ],
+  "sources": {
+    "part3": [
+      "PRICE_REVERSAL_RESUME_CHECKPOINT_20261201.md",
+      "STAGE3_FILTER_REPLAY_20261201.json",
+      "PART3_CLOSE_PART4_START_20261201.md",
+      "STAGE3_TANGENT_AUDIT_20261201.json",
+      "STAGE3_TANGENT_OVERLAP_20261201.json"
+    ],
+    "part4": [
+      "PART4_2_DURATION_DISTANCE_20261201.json",
+      "PART4_3_DERIVATIVE_CONTINUITY_20261201.json",
+      "PART4_4_FLOW_20261201.json",
+      "PART4_6_STATE_INTEGRATION_20261201.json",
+      "PART4_7_FINAL_VALIDATION_20261201.json"
+    ],
+    "part5": [
+      "PART5_CURRENT_MODEL_REVISED_20261201.md",
+      "PART5_2_2_FLOW_CONFLICT_20261201.json",
+      "PART5_2_3_TOUCH_BREAK_LINK_20261201.json"
+    ],
+    "part6": {
+      "acceptance_run": 46775113874,
+      "source_commit": "ff8b6fa21aa3ee006452286170a8f13d9a8921b6",
+      "checkpoint": "ETH_ESI3_RECOVERY_RESUME_20261202.md"
+    }
+  },
+  "historical_57": {
+    "residual_errors": 57,
+    "normal": 169,
+    "duplicates": 77,
+    "early_normal_subset": 38,
+    "source": "STAGE3_TANGENT_OVERLAP_20261201.json",
+    "reproduced_by_current_execution": false
+  },
+  "errors_and_resolutions": [
+    {
+      "issue": "로컬 전체 이력 가져오기 지연",
+      "resolution": "GitHub의 SHA 고정 원본과 경로별 커밋 이력으로 검토 및 실행 진행."
+    },
+    {
+      "issue": "CLI가 저장소 기준 상대 데이터 경로를 사용",
+      "resolution": "저장소 루트와 동일한 경로 구조에서 정상 실행."
+    },
+    {
+      "issue": "원본 누락",
+      "resolution": "지정 아카이브·인덱스와 원본 저장 커밋의 변경 파일 확인. 누락 함수에 임의 대체식을 적용하지 않음."
+    }
+  ],
+  "latest_commit": {
+    "base_sha": "6982e5602059c00e0158331b47328a441e610599",
+    "integration_sha": null,
+    "conflicts": "기준 HEAD에서 대상 파일 blob SHA 대조 완료. 중복 변경 없음."
+  },
+  "final_execution_success": false,
+  "partial_execution": {
+    "success": true,
+    "command": "python research/esi3/esi3_provisional_integration.py --date YYYY-MM-DD",
+    "evidence": {
+      "2026-09-21": "현물 오류 조건 활성, 후보 제외, 관측 접촉 반응 출력",
+      "2026-11-26": "현물 오류 조건 비활성, EWMA 후보 유지",
+      "2026-11-29": "신호 없음. PART 6 기존 A–H 출력 및 목표 1538/1822.06. 최종 예측 비어 있음."
+    }
+  },
+  "last_updated_utc": "2026-12-02T04:23:03+00:00"
+}
