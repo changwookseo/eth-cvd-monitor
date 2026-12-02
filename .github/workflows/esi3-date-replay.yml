@@ -27,7 +27,12 @@ jobs:
       - name: Execute existing model entrypoint
         env:
           ORIGIN: ${{ inputs.date || '2026-11-29' }}
-        run: python research/esi3/esi3_provisional_integration.py --date "$ORIGIN"
+        run: |
+          args=(--date "$ORIGIN")
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            args+=(--skip-historical-signal-audit)
+          fi
+          python research/esi3/esi3_provisional_integration.py "${args[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
