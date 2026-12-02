@@ -1,0 +1,10 @@
+[Unit]
+Description=Sample M07 MACRO source snapshots each minute
+
+[Timer]
+OnCalendar=*-*-* *:*:05 UTC
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

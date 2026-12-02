@@ -1,0 +1,8 @@
+[Unit]
+Description=M07 MACRO read-only source capture and research-branch publication
+
+[Service]
+Type=oneshot
+EnvironmentFile=-%h/.config/m07-macro/environment
+ExecStart=%h/m07-macro/research/esi3_macro/prospective/automation/tick.sh
+TimeoutStartSec=55s
