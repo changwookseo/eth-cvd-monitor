@@ -1,7 +1,7 @@
 import csv,gzip,io,json,hashlib,urllib.request,time
 from decimal import Decimal
 from pathlib import Path
-from datetime import datetime,timezone
+from datetime import datetime,timezone,timedelta
 from concurrent.futures import ThreadPoolExecutor
 out=Path("research/esi3/data")
 days=[f"{y}-{m:02d}-01" for y in range(2020,datetime.now(timezone.utc).year+1) for m in range(1,13) if (y,m)<=(datetime.now(timezone.utc).year,datetime.now(timezone.utc).month)]
@@ -32,12 +32,24 @@ def fetch(day):
 manifest_path=out/"tardis_free_liquidation_manifest.json"
 previous=json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
 retained={r["date"]:r for r in previous.get("sources",[]) if r.get("status")=="VERIFIED_SAMPLE" and r.get("sha256")}
-pending=[d for d in days if d not in retained]
+fields=["date","rows","long_eth","short_eth","long_notional_usdt","short_notional_usdt","sha256"]
+csv_path=out/"tardis_free_liquidation_daily.csv"
+if csv_path.exists():
+ with csv_path.open(newline="") as f:
+  existing=list(csv.DictReader(f))
+ if len(existing)!=len(retained) or len({r["date"] for r in existing})!=len(existing):raise ValueError("manifest/CSV mismatch")
+ for r in existing:
+  if any(str(retained[r["date"]][k])!=r[k] for k in fields):raise ValueError("existing verified data mismatch")
+with urllib.request.urlopen("https://api.tardis.dev/v1/exchanges/binance-futures",timeout=45) as response:
+ metadata=json.load(response)
+exported=datetime.fromisoformat(metadata["datasets"]["exportedUntil"].replace("Z","+00:00"))
+pending=[d for d in days if d not in retained and datetime.fromisoformat(d).replace(tzinfo=timezone.utc)+timedelta(days=1)<=exported]
+deferred=[dict(date=d,status="PENDING_EXPORT") for d in days if d not in retained and d not in pending]
 with ThreadPoolExecutor(max_workers=3) as pool:
  fresh=list(pool.map(fetch,pending))
-results=sorted([*retained.values(),*fresh],key=lambda r:r["date"])
+results=sorted([*retained.values(),*fresh,*deferred],key=lambda r:r["date"])
 ok=[r for r in results if r["status"]=="VERIFIED_SAMPLE"]
-manifest={"checked_utc":datetime.now(timezone.utc).isoformat(),"status":"FREE_SAMPLE_VERIFIED" if len(ok)==len(days) else "PARTIAL","target_days":len(days),"verified_days":len(ok),"research_days":2519,"uncovered_days":None,"coverage_note":"Monthly first-day samples only; Binance published forceOrder snapshots, not all liquidation events. Grouped by UTC capture date. Exact duplicate rows flagged, not silently removed. Notional is reported amount times reported price, not verified executed value. Raw files not redistributed.","sources":results}
+manifest={"exported_until":exported.isoformat(),"checked_utc":datetime.now(timezone.utc).isoformat(),"status":"FREE_SAMPLE_VERIFIED" if len(ok)==len(days) else "PARTIAL","target_days":len(days),"verified_days":len(ok),"research_days":2519,"uncovered_days":None,"coverage_note":"Monthly first-day samples only; Binance published forceOrder snapshots, not all liquidation events. Grouped by UTC capture date. Exact duplicate rows flagged, not silently removed. Notional is reported amount times reported price, not verified executed value. Raw files not redistributed.","sources":results}
 (out/"tardis_free_liquidation_manifest.json").write_text(json.dumps(manifest,indent=2))
 fields=["date","rows","long_eth","short_eth","long_notional_usdt","short_notional_usdt","sha256"]
 with (out/"tardis_free_liquidation_daily.csv").open("w",newline="") as f:
