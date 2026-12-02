@@ -1,0 +1,539 @@
+{
+  "status": "exploratory_reused_m04_validation",
+  "new_out_of_sample_n": 0,
+  "cohort": {
+    "train": 54,
+    "validation": 37,
+    "purged": 5
+  },
+  "m04_always_on_comparison_preserved": {
+    "baseline_brier": 0.2703499519987662,
+    "augmented_brier": 0.32105088687296063,
+    "delta_brier_ci95": [
+      0.02886581808744586,
+      0.07612707476577019
+    ]
+  },
+  "a_to_h": {
+    "artifact_id": 15518063856,
+    "workflow_run_id": 46709147274,
+    "archive_origins": [
+      "2026-11-29"
+    ],
+    "distinct_origin_count": 1,
+    "last_eth_close_boundary": "2026-12-02T00:00:00+00:00",
+    "outcome_window_mature_by_horizon": {
+      "1": true,
+      "7": false,
+      "30": false
+    },
+    "verified_rowwise_historical_probability_panel": false,
+    "trainable_and_validatable_same_target_origin_count": 0,
+    "paired_brier_delta": null,
+    "status": "insufficient_a_to_h_rowwise_archival_evidence",
+    "aggregate_historical_audit_present": true
+  },
+  "results": {
+    "baseline": {
+      "n": 37,
+      "active_n": 0,
+      "probability_overlay_n": 0,
+      "actual_probability_change_n": 0,
+      "active_frequency": 0.0,
+      "active_ci95_by_block_days": {
+        "7": [
+          0.0,
+          0.0
+        ],
+        "14": [
+          0.0,
+          0.0
+        ]
+      },
+      "brier": {
+        "value": 0.2703499519987662,
+        "delta_vs_baseline": 0.0,
+        "ci95_by_block_days": {
+          "7": [
+            0.21005871602307608,
+            0.2969669313048782
+          ],
+          "14": [
+            0.21449804480563836,
+            0.27830458328031643
+          ]
+        },
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.0,
+            0.0
+          ],
+          "14": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "log_loss": {
+        "value": 0.7365507302258641,
+        "delta_vs_baseline": 0.0,
+        "ci95_by_block_days": {
+          "7": [
+            0.6080802599809965,
+            0.7925331055467428
+          ],
+          "14": [
+            0.6169121647193445,
+            0.7537079966475265
+          ]
+        },
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.0,
+            0.0
+          ],
+          "14": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "A": {
+      "n": 37,
+      "active_n": 37,
+      "probability_overlay_n": 37,
+      "actual_probability_change_n": 37,
+      "active_frequency": 1.0,
+      "active_ci95_by_block_days": {
+        "7": [
+          1.0,
+          1.0
+        ],
+        "14": [
+          1.0,
+          1.0
+        ]
+      },
+      "brier": {
+        "value": 0.32105088687296063,
+        "delta_vs_baseline": 0.0507009348741944,
+        "ci95_by_block_days": {
+          "7": [
+            0.2567845890889037,
+            0.3571814227452271
+          ],
+          "14": [
+            0.2643816716549159,
+            0.3386952989360804
+          ]
+        },
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.029469432463445088,
+            0.07581764374460112
+          ],
+          "14": [
+            0.039390160740322026,
+            0.07359629344786468
+          ]
+        },
+        "p_bootstrap_approx": 0.0005,
+        "holm_p": 0.004
+      },
+      "log_loss": {
+        "value": 0.8709530135071974,
+        "delta_vs_baseline": 0.13440228328133305,
+        "ci95_by_block_days": {
+          "7": [
+            0.7255009566592346,
+            0.9577238834546226
+          ],
+          "14": [
+            0.7570173059809432,
+            0.91017619085471
+          ]
+        },
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.07701727881737622,
+            0.20326198160679843
+          ],
+          "14": [
+            0.10719869629898307,
+            0.193039677487607
+          ]
+        },
+        "p_bootstrap_approx": 0.0005,
+        "holm_p": 0.004
+      }
+    },
+    "B": {
+      "n": 37,
+      "active_n": 12,
+      "probability_overlay_n": 12,
+      "actual_probability_change_n": 12,
+      "active_frequency": 0.32432432432432434,
+      "active_ci95_by_block_days": {
+        "7": [
+          0.2,
+          0.4864864864864865
+        ],
+        "14": [
+          0.2,
+          0.5
+        ]
+      },
+      "brier": {
+        "value": 0.3203761822877779,
+        "delta_vs_baseline": 0.05002623028901175,
+        "ci95_by_block_days": {
+          "7": [
+            0.2560632577169043,
+            0.36023705262601957
+          ],
+          "14": [
+            0.2617001657035336,
+            0.3340498503757031
+          ]
+        },
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.02582321586611228,
+            0.0756347021314149
+          ],
+          "14": [
+            0.026282193514664473,
+            0.07383502022491432
+          ]
+        },
+        "p_bootstrap_approx": 0.001,
+        "holm_p": 0.006
+      },
+      "log_loss": {
+        "value": 0.866913053681268,
+        "delta_vs_baseline": 0.13036232345540383,
+        "ci95_by_block_days": {
+          "7": [
+            0.7186235325418774,
+            0.9594806833709011
+          ],
+          "14": [
+            0.7328767749914699,
+            0.9045709140941701
+          ]
+        },
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.05928101076332224,
+            0.20264676476755966
+          ],
+          "14": [
+            0.06119388147163665,
+            0.20326500493184396
+          ]
+        },
+        "p_bootstrap_approx": 0.001,
+        "holm_p": 0.006
+      }
+    },
+    "C": {
+      "n": 37,
+      "active_n": 17,
+      "probability_overlay_n": 17,
+      "actual_probability_change_n": 17,
+      "active_frequency": 0.4594594594594595,
+      "active_ci95_by_block_days": {
+        "7": [
+          0.2777777777777778,
+          0.6413273001508294
+        ],
+        "14": [
+          0.29411764705882354,
+          0.6388888888888888
+        ]
+      },
+      "brier": {
+        "value": 0.29497612205344204,
+        "delta_vs_baseline": 0.02462617005467577,
+        "ci95_by_block_days": {
+          "7": [
+            0.22113820479943097,
+            0.33127557937258656
+          ],
+          "14": [
+            0.23236568779708025,
+            0.3069409764384725
+          ]
+        },
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.0004356075227692487,
+            0.048002945707120465
+          ],
+          "14": [
+            0.008435382454432693,
+            0.038432615957841414
+          ]
+        },
+        "p_bootstrap_approx": 0.0435,
+        "holm_p": 0.087
+      },
+      "log_loss": {
+        "value": 0.8027375702386168,
+        "delta_vs_baseline": 0.06618684001275249,
+        "ci95_by_block_days": {
+          "7": [
+            0.6425305852976242,
+            0.8881909904176809
+          ],
+          "14": [
+            0.6747920358818145,
+            0.8334172283628694
+          ]
+        },
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.0014762636806987602,
+            0.13996483559234835
+          ],
+          "14": [
+            0.0249185116823233,
+            0.10966155426554708
+          ]
+        },
+        "p_bootstrap_approx": 0.0595,
+        "holm_p": 0.087
+      }
+    },
+    "D": {
+      "n": 37,
+      "active_n": 26,
+      "probability_overlay_n": 26,
+      "actual_probability_change_n": 26,
+      "active_frequency": 0.7027027027027027,
+      "active_ci95_by_block_days": {
+        "7": [
+          0.6,
+          0.8378378378378378
+        ],
+        "14": [
+          0.6388888888888888,
+          0.8235294117647058
+        ]
+      },
+      "brier": {
+        "value": 0.30373535573740584,
+        "delta_vs_baseline": 0.03338540373863961,
+        "ci95_by_block_days": {
+          "7": [
+            0.2336902471719803,
+            0.3454409575319492
+          ],
+          "14": [
+            0.24541392081783014,
+            0.3199543112559131
+          ]
+        },
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.009709770378743227,
+            0.06397652098330187
+          ],
+          "14": [
+            0.023892171734197328,
+            0.054162746951796736
+          ]
+        },
+        "p_bootstrap_approx": 0.019,
+        "holm_p": 0.076
+      },
+      "log_loss": {
+        "value": 0.8245387381245888,
+        "delta_vs_baseline": 0.08798800789872448,
+        "ci95_by_block_days": {
+          "7": [
+            0.6704008950105204,
+            0.920630642412311
+          ],
+          "14": [
+            0.7134982985134065,
+            0.8643168319353832
+          ]
+        },
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.02693301492788836,
+            0.17473456517039765
+          ],
+          "14": [
+            0.06688018007076263,
+            0.14566158291437725
+          ]
+        },
+        "p_bootstrap_approx": 0.0265,
+        "holm_p": 0.0795
+      }
+    },
+    "E": {
+      "n": 37,
+      "active_n": 9,
+      "probability_overlay_n": 0,
+      "actual_probability_change_n": 0,
+      "active_frequency": 0.24324324324324326,
+      "active_ci95_by_block_days": {
+        "7": [
+          0.13513513513513514,
+          0.3235294117647059
+        ],
+        "14": [
+          0.14285714285714285,
+          0.3055555555555556
+        ]
+      },
+      "brier": {
+        "value": 0.2703499519987662,
+        "delta_vs_baseline": 0.0,
+        "ci95_by_block_days": {
+          "7": [
+            0.21005871602307608,
+            0.2969669313048782
+          ],
+          "14": [
+            0.21449804480563836,
+            0.27830458328031643
+          ]
+        },
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.0,
+            0.0
+          ],
+          "14": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "log_loss": {
+        "value": 0.7365507302258641,
+        "delta_vs_baseline": 0.0,
+        "ci95_by_block_days": {
+          "7": [
+            0.6080802599809965,
+            0.7925331055467428
+          ],
+          "14": [
+            0.6169121647193445,
+            0.7537079966475265
+          ]
+        },
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.0,
+            0.0
+          ],
+          "14": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "F": {
+      "n": 37,
+      "active_n": 37,
+      "probability_overlay_n": 0,
+      "actual_probability_change_n": 0,
+      "active_frequency": 1.0,
+      "active_ci95_by_block_days": {
+        "7": [
+          1.0,
+          1.0
+        ],
+        "14": [
+          1.0,
+          1.0
+        ]
+      },
+      "brier": {
+        "value": 0.2703499519987662,
+        "delta_vs_baseline": 0.0,
+        "ci95_by_block_days": {
+          "7": [
+            0.21005871602307608,
+            0.2969669313048782
+          ],
+          "14": [
+            0.21449804480563836,
+            0.27830458328031643
+          ]
+        },
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.0,
+            0.0
+          ],
+          "14": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "log_loss": {
+        "value": 0.7365507302258641,
+        "delta_vs_baseline": 0.0,
+        "ci95_by_block_days": {
+          "7": [
+            0.6080802599809965,
+            0.7925331055467428
+          ],
+          "14": [
+            0.6169121647193445,
+            0.7537079966475265
+          ]
+        },
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.0,
+            0.0
+          ],
+          "14": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "warning_only_diagnostics": {
+    "alert_n_with_direction": 9,
+    "other_n_with_direction": 28,
+    "alert_adverse_count": 4,
+    "other_adverse_count": 12,
+    "adverse_frequency_difference_ci95_by_block_days": {
+      "7": [
+        -0.24773809523809523,
+        0.42307692307692313
+      ],
+      "14": [
+        -0.2261145942180425,
+        0.34761904761904766
+      ]
+    }
+  },
+  "interpretation_only_directions": {
+    "higher_ETH_log_odds": 23,
+    "neutral_or_no_fresh_observation": 2,
+    "lower_ETH_log_odds": 12
+  },
+  "decision": {
+    "A": "reject_price_and_probability_candidate",
+    "B": "reject_price_and_probability_candidate",
+    "C": "reject_price_and_probability_candidate",
+    "D": "reject_price_and_probability_candidate",
+    "E": "retain_as_unvalidated_research_annotation_only",
+    "F": "retain_as_unvalidated_research_annotation_only"
+  },
+  "decision_basis": "No fresh holdout or verified matched A–H panel. Check paired losses and adjusted inference on reused validation."
+}
