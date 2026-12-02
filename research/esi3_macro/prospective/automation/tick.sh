@@ -35,7 +35,8 @@ fi
 python3 "$area/official_feeds.py" >>"$log" 2>&1
 python3 "$area/collect.py" collect --daily-research --repo "$PWD" >>"$log" 2>&1
 python3 "$area/collect.py" audit >>"$log" 2>&1
-git add -- "$area/ledger"
+python3 "$area/m08_gate.py" >>"$log" 2>&1
+git add -- "$area/ledger" "$area/daily_supply/M08_ENTRY_STATUS.json"
 if git diff --cached --quiet; then
     echo 'No new ledger records; no push needed.' >>"$log"
     exit 0
@@ -49,5 +50,5 @@ git push origin "HEAD:$ref"
 git fetch --no-tags --filter=blob:none origin "$ref"
 verified=$(git rev-parse FETCH_HEAD)
 git merge-base --is-ancestor "$commit" "$verified"
-git diff --exit-code "$commit" "$verified" -- "$area/ledger" "$area/automation/runs/$run.log"
+git diff --exit-code "$commit" "$verified" -- "$area/ledger" "$area/daily_supply/M08_ENTRY_STATUS.json" "$area/automation/runs/$run.log"
 echo "verified_remote_commit=$verified"
