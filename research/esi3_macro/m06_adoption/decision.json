@@ -1,0 +1,181 @@
+{
+  "status": "REJECTED_INSUFFICIENT_PRICE_EVIDENCE",
+  "review_input_commit": "0320eb570a7eb32bac0bc0d19c952b118eec0eb0",
+  "source_sha256": {
+    "M05_CHECKPOINT.json": "e3fd0c58f1815d6c57fc41224c786858e4bacd055e5b00ac3a99a1ab81466cdc",
+    "m05_conditional/results.json": "26e4c4de35af45fa5e3291bf0dfd81425c5eb47b21229447478f9568edd50d49",
+    "m05_conditional/comparison_rows.json": "696b5853cca265e5dcc4f97f9af4e0ed1e2dba00853241e4ab982cd8b1fcc27f",
+    "m05_conditional/results.sha256": "82a9a43996172e1a0eb18aacc7ab546b21b98e2aafa9a0b244a0d6a89b98db7e",
+    "m05_conditional/run.py": "a5f9208e9dd603af39d3659eed67a261a9aa77c31b062534d811e4bb4af1870b",
+    "m05_conditional/protocol.json": "0690cb00992ff2d4b280a21c22e49a7639d5e6fc74a01f2045d000eb853bf129",
+    "m04_lag/ah_audit.zip": "16d199f4b7c8cf6c74030e3195b4870b23a51fae7630b741fec5729061254b0a",
+    "m04_lag/ah_artifact_metadata.json": "1bd922624b1789dc9688862e23f3839900512c9c7538bca4cbc67ea054483a8d"
+  },
+  "cohort": {
+    "train": 54,
+    "validation": 37,
+    "purged": 5
+  },
+  "preserved_m04_comparison": {
+    "baseline_brier": 0.2703499519987662,
+    "augmented_brier": 0.32105088687296063,
+    "delta_brier_ci95": [
+      0.02886581808744586,
+      0.07612707476577019
+    ]
+  },
+  "m05_exploratory_directional_losses": {
+    "A": {
+      "brier": {
+        "delta_vs_baseline": 0.0507009348741944,
+        "holm_p": 0.004,
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.029469432463445088,
+            0.07581764374460112
+          ],
+          "14": [
+            0.039390160740322026,
+            0.07359629344786468
+          ]
+        }
+      },
+      "log_loss": {
+        "delta_vs_baseline": 0.13440228328133305,
+        "holm_p": 0.004,
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.07701727881737622,
+            0.20326198160679843
+          ],
+          "14": [
+            0.10719869629898307,
+            0.193039677487607
+          ]
+        }
+      }
+    },
+    "B": {
+      "brier": {
+        "delta_vs_baseline": 0.05002623028901175,
+        "holm_p": 0.006,
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.02582321586611228,
+            0.0756347021314149
+          ],
+          "14": [
+            0.026282193514664473,
+            0.07383502022491432
+          ]
+        }
+      },
+      "log_loss": {
+        "delta_vs_baseline": 0.13036232345540383,
+        "holm_p": 0.006,
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.05928101076332224,
+            0.20264676476755966
+          ],
+          "14": [
+            0.06119388147163665,
+            0.20326500493184396
+          ]
+        }
+      }
+    },
+    "C": {
+      "brier": {
+        "delta_vs_baseline": 0.02462617005467577,
+        "holm_p": 0.087,
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.0004356075227692487,
+            0.048002945707120465
+          ],
+          "14": [
+            0.008435382454432693,
+            0.038432615957841414
+          ]
+        }
+      },
+      "log_loss": {
+        "delta_vs_baseline": 0.06618684001275249,
+        "holm_p": 0.087,
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.0014762636806987602,
+            0.13996483559234835
+          ],
+          "14": [
+            0.0249185116823233,
+            0.10966155426554708
+          ]
+        }
+      }
+    },
+    "D": {
+      "brier": {
+        "delta_vs_baseline": 0.03338540373863961,
+        "holm_p": 0.076,
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.009709770378743227,
+            0.06397652098330187
+          ],
+          "14": [
+            0.023892171734197328,
+            0.054162746951796736
+          ]
+        }
+      },
+      "log_loss": {
+        "delta_vs_baseline": 0.08798800789872448,
+        "holm_p": 0.0795,
+        "delta_ci95_by_block_days": {
+          "7": [
+            0.02693301492788836,
+            0.17473456517039765
+          ],
+          "14": [
+            0.06688018007076263,
+            0.14566158291437725
+          ]
+        }
+      }
+    }
+  },
+  "criteria_evidence": {
+    "significant_directional_improvements_in_m05": [],
+    "new_independent_out_of_sample_n": 0,
+    "matched_a_to_h_train_validation_origins": 0,
+    "paired_price_loss_estimate": null,
+    "paired_price_loss_ci95": null,
+    "price_loss_status": "not_estimable_from_frozen_evidence"
+  },
+  "annotations": {
+    "E": {
+      "active_rows": 9,
+      "probability_unchanged_rows": 37,
+      "scope": "research_only"
+    },
+    "F": {
+      "active_rows": 37,
+      "probability_unchanged_rows": 37,
+      "scope": "research_only"
+    }
+  },
+  "archived_original_target_example": {
+    "origin": "2026-11-29",
+    "values": {
+      "support": 1538.0,
+      "resistance": 1822.06
+    },
+    "artifact_id": 15518063856
+  },
+  "price_candidate_fitted": false,
+  "existing_targets_modified": false,
+  "existing_probabilities_modified": false,
+  "m07_started": false
+}
