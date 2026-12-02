@@ -10,6 +10,7 @@ import tarfile
 from tempfile import TemporaryDirectory
 
 from .prepare import DAILY_FILES, digest, readiness
+from . import transition
 from store import digest as payload_digest, json_bytes, timestamp
 
 PIN = "519ec3aadc3aa40c81cd29151245de8f49c09241"
@@ -80,7 +81,7 @@ def promote(store, repo, clock):
                               "first_remote_verified_at": seen.isoformat()}))
 
 
-def attach_outcomes(store, data, gate, upstream, clock):
+def attach_outcomes(store, data, gate, upstream, clock, repo=None):
     existing = {(r["meta"]["forecast_id"], r["meta"]["target_id"], r["meta"]["horizon_days"])
                 for r in store.rows("receipts") if r["kind"] == "outcome"}
     with (data / DAILY_FILES[0]).open(newline="") as stream:
@@ -96,6 +97,12 @@ def attach_outcomes(store, data, gate, upstream, clock):
             if (forecast["id"], side, days) in existing or end > timestamp(gate["reset_utc"]):
                 continue
             if timestamp(forecast["first_seen_at"]) >= end:
+                continue
+            if target["definition_id"] == transition.DEFINITION:
+                if repo is not None and rows:
+                    source = run_git(repo, "cat-file", "blob", transition.BASELINE_BLOB).decode()
+                    transition.save(store, forecast, target, rows, data / DAILY_FILES[0],
+                                    source, upstream, clock)
                 continue
             bars = [rows.get(start + timedelta(days=step)) for step in range(days)]
             if any(bar is None or timestamp(bar["close_available_not_before_utc"]) > end for bar in bars):
@@ -127,7 +134,7 @@ def daily(store, repo, upstream, clock):
         if not gate["ready"]:
             print(json.dumps({"research_daily": "waiting_for_verified_input", **gate}))
             return
-        attach_outcomes(store, data, gate, upstream, clock)
+        attach_outcomes(store, data, gate, upstream, clock, repo)
         name = day + ".json"
         if (store.root / "daily_research" / name).exists():
             print(json.dumps({"research_daily": "already_saved", "day": day}))
@@ -152,7 +159,9 @@ def daily(store, repo, upstream, clock):
         finished = clock()
         sample = (model / f"ESI3_ASOF_PROVISIONAL_{day}.json").read_bytes()
         reset = timestamp(gate["reset_utc"])
-        levels, atr = verify_output(json.loads(sample), day, reset)
+        output = json.loads(sample)
+        levels, atr = verify_output(output, day, reset)
+        reversal = transition.target_for(output, reset)
         obj = payload_digest(sample)
         store.put("objects", obj, sample)
         store.put("daily_research", name, json_bytes({
@@ -163,8 +172,11 @@ def daily(store, repo, upstream, clock):
             "model_snapshot_commit": PIN, "inputs_commit": upstream, "input_sha256": inputs,
             "output_sha256": obj, "levels": levels, "atr": atr,
             "comparison_only_horizons_without_touch_definition": [3, 10],
+            "direction_3d_definition": "not_adopted",
+            "transition_10d_status": "eligible" if reversal else "no_retained_reversal",
+            "transition_direction": output["final_prediction"]["candidate_direction"] if reversal else None,
             "targets": [{"target_id": side, "definition_id": TOUCH, "horizon_days": days,
                          "end_at": (reset + timedelta(days=days)).isoformat()}
-                        for side in ("support", "resistance") for days in SUPPORTED],
+                        for side in ("support", "resistance") for days in SUPPORTED] + ([reversal] if reversal else []),
         }))
         print(json.dumps({"research_daily": "staged", "day": day, "sha256": obj}))
