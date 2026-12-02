@@ -1,6 +1,6 @@
 {
   "branch": "research/eth-esi-3",
-  "overall_progress_percent": 30,
+  "overall_progress_percent": 20,
   "tasks": [
     {
       "id": 1,
@@ -23,8 +23,8 @@
     {
       "id": 4,
       "name": "PART 4 상태 판단 조건 연결",
-      "status": "complete",
-      "evidence": "저장된 초기·강화·소진 후보·둔화 부호 조건을 시장 형태와 수급 입력에 연결. 연구상 후보 지위 유지."
+      "status": "partial",
+      "evidence": "초기·강화·소진 후보·둔화 조건 연결. 원본 m7 산식 미확인으로 2a1ca93db의 기존 후보 입력 유지."
     },
     {
       "id": 5,
@@ -60,14 +60,14 @@
       "id": 10,
       "name": "최종 실행 코드 및 정본 GitHub 저장",
       "status": "partial",
-      "evidence": "실행 가능한 복구 코드와 정본은 체크포인트로 저장할 수 있으며 최종 실행 코드의 저장은 전체 통합이 필요."
+      "evidence": "복구 실행 코드와 정본을 연구 브랜치에 체크포인트로 저장. 최종 코드 및 정본 확정은 전체 통합 완료 이후."
     }
   ],
   "completed_functions": [
     "spot_error_condition",
     "pair_rule_matches (확인된 입력 진단)",
     "market_shape",
-    "market_state",
+    "market_state (저장된 부호 조건 연결, 기존 m7 후보 입력 유지)",
     "flow_alignment",
     "touch_reactions (보조 접촉 경로)"
   ],
@@ -85,6 +85,16 @@
         "ORIGINAL_SOURCE_RECOVERY_INDEX_20261202.json",
         "STAGE3_TANGENT_OVERLAP_20261201.json",
         "PART5_1_REMAINING_RULE_SOURCE_AUDIT_20261201.json"
+      ]
+    },
+    {
+      "part": 4,
+      "missing": [
+        "PART4-6 상태 판단에 사용된 원본 ATR 정규화 m7의 계산 관례"
+      ],
+      "evidence": [
+        "PART4_6_STATE_INTEGRATION_20261201.json",
+        "2a1ca93db56527e68889a583cb4255a7ed7a9070"
       ]
     },
     {
@@ -146,12 +156,22 @@
     {
       "issue": "원본 누락",
       "resolution": "지정 아카이브·인덱스와 원본 저장 커밋의 변경 파일 확인. 누락 함수에 임의 대체식을 적용하지 않음."
+    },
+    {
+      "issue": "PART4-6 상태 m7과 PART4-3 미분 평균의 동일성 미확인",
+      "resolution": "기존 상태 입력으로 복귀. PART4-3 시장 형태의 3/5/7일 평균은 별도 출력. 전체 연구 브랜치 이력에서 원본 생성 코드 추가 탐색."
+    },
+    {
+      "issue": "동시 Binance 스냅샷 저장으로 첫 push가 fast-forward 조건에 실패",
+      "resolution": "최신 원격 SHA 및 변경 경로 대조 후 충돌 없이 rebase. 스냅샷 갱신 보존."
     }
   ],
   "latest_commit": {
     "base_sha": "6982e5602059c00e0158331b47328a441e610599",
-    "integration_sha": null,
-    "conflicts": "기준 HEAD에서 대상 파일 blob SHA 대조 완료. 중복 변경 없음."
+    "integration_sha": "812e7ce1841483656c132fe620d7039fef591479",
+    "conflicts": "원격 Binance 스냅샷 동시 갱신을 반영해 충돌 없이 rebase. 검증한 Python 파일은 rebase 전후 동일.",
+    "previous_saved_checkpoint_sha": "868c3a67661d1324b7e4983b2286174f58f2e984",
+    "pre_save_remote_sha": "8cd0080ae3f19eeb3e32f9177fe3d3c28aaac93e"
   },
   "final_execution_success": false,
   "partial_execution": {
@@ -160,8 +180,10 @@
     "evidence": {
       "2026-09-21": "현물 오류 조건 활성, 후보 제외, 관측 접촉 반응 출력",
       "2026-11-26": "현물 오류 조건 비활성, EWMA 후보 유지",
-      "2026-11-29": "신호 없음. PART 6 기존 A–H 출력 및 목표 1538/1822.06. 최종 예측 비어 있음."
-    }
+      "2026-11-29": "신호 없음. PART 6 기존 A–H 출력 및 목표 1538/1822.06. 최종 예측 비어 있음.",
+      "2025-01-03": "보조 접촉 기록과 동일 원점 2025-01-02, 수준 3442.5, 종가 안쪽. 최종 판정은 미복구."
+    },
+    "verification": "연구 브랜치 체크아웃에서 4일 전체 호출의 결과 JSON 직렬화, 분기 및 기존 PART6 비교 통과."
   },
-  "last_updated_utc": "2026-12-02T04:23:03+00:00"
+  "last_updated_utc": "2026-12-02T04:25:54+00:00"
 }
