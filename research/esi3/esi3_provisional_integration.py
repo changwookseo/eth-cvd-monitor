@@ -33,7 +33,8 @@ def integrate(date):
     base["part4_observed"]={"direction":d,"confirmation_date":s[start]["open_utc"][:10] if start is not None else None,"extreme_date":s[ext]["open_utc"][:10],"prior_atr14":atr,"spot":flow(s),"futures":flow(f)}
     i = len(c) - 1
     shape = market_shape(c, tr, i, start, d) if start is not None else None
-    state = market_state(shape, s, i, d)
+    # Keep the saved PART4-6 candidate input until the original m7 convention is recovered.
+    state = market_state(shape, s, i, d, d * (c[i] - c[i - 7]) / atr)
     base["part4_observed"]["market_shape"] = shape
     if state is not None:
         base["part4_observed"]["state_candidate"] = {
@@ -303,7 +304,7 @@ def integrate(date):
         "part3_spot_error_condition": spot_match,
         "part3_pair_diagnostics": base["part3_pair_diagnostics"][str(signal["direction"])] if signal else None,
         "full_error_filter_complete": False,
-        "observed_reversal_today": start == i,
+        "observed_reversal_today": start == i and i > 14 and trends[i - 1] == -d,
     }
     reactions = touch_reactions(c, h, l, tr, f, trends, i, spatial_features)
     for reaction in reactions:

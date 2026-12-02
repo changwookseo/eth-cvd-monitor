@@ -42,11 +42,10 @@ def market_shape(close, true_ranges, i, start, direction):
     }
 
 
-def market_state(shape, spot, i, direction):
-    """PART4-6 fixed state rules from the saved state integration."""
+def market_state(shape, spot, i, direction, m7):
+    """PART4-6 fixed state rules using the existing provisional m7 input."""
     if shape is None:
         return None
-    m7 = shape["m7"]
     change = direction * (
         sum(num(row, "cvd_eth") for row in spot[i - 6:i + 1])
         - sum(num(row, "cvd_eth") for row in spot[i - 13:i - 6])
