@@ -263,6 +263,13 @@ def integrate(date):
             last[sd]=j
         prev=ew
     signal=events[-1] if events and events[-1]["date"]==date else None
+    # Historical signal-date audit only: saved labels are never live filters.
+    original_rows=json.loads((ROOT/"PART5_1_SPOT_RULE_RESTORED_UNION_20261201.json").read_text())["rows"]
+    from datetime import date as calendar_date,timedelta
+    ranges=[("2020-03-06","2024-12-31"),("2025-01-01","2026-11-29")]
+    eligible={e["date"] for e in events if any(a<=e["date"] and calendar_date.fromisoformat(e["date"])+timedelta(days=10)<=calendar_date.fromisoformat(min(b,date)) for a,b in ranges)}
+    expected={v["date"] for v in original_rows if any(a<=v["date"] and calendar_date.fromisoformat(v["date"])+timedelta(days=10)<=calendar_date.fromisoformat(min(b,date)) for a,b in ranges)}
+    base["part2_signal_audit"]={"expected":len(expected),"actual":len(eligible),"matched":len(expected&eligible),"missing":sorted(expected-eligible),"extra":sorted(eligible-expected),"scope":"historical audit only"}
     base["part5"]["selected_signal"]=signal
     base["part6"]["status"]="USER_APPROVED_CONDITIONAL_RECONSTRUCTION"
     base["part6"]["probabilities"]={"ABCD":candidate,"EFGH":extra}
