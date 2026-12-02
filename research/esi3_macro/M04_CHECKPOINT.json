@@ -1,0 +1,115 @@
+{
+  "stage": "M04",
+  "status": "VALIDATED_WITH_COVERAGE_LIMITS",
+  "input_commit": "fafdeabd5952851ecc1cc009da1a632d0496145b",
+  "analysis_commit": "ac6c432197fa568a6206d32caae9683a2afc3374",
+  "remote_replay": "Five tests passed and thirteen stored outputs matched SHA-256 after regeneration.",
+  "method": "m04_lag/README.md",
+  "results": "m04_lag/summary.json",
+  "input_manifest": "m04_lag/input_manifest.json",
+  "hashes": "m04_lag/results.sha256",
+  "execution_log": "m04_lag/execution.log",
+  "A": {
+    "computed": 20,
+    "insufficient_pairs": 16
+  },
+  "B": {
+    "computed": 200,
+    "insufficient_pairs": 160
+  },
+  "C": {
+    "computed_groups": 26,
+    "total_groups": 45
+  },
+  "D": {
+    "available_states": {
+      "-1": 89,
+      "1": 90
+    },
+    "sideways_n": 0,
+    "results": {
+      "computed": 33,
+      "no_archived_sideways_state": 30,
+      "computed_difference": 13,
+      "insufficient_pairs": 27,
+      "insufficient_group_pairs": 17
+    }
+  },
+  "E": {
+    "a_to_h": {
+      "artifact_id": 15518063856,
+      "workflow_run_id": 46709147274,
+      "archive_origins": [
+        "2026-11-29"
+      ],
+      "distinct_origin_count": 1,
+      "last_eth_close_boundary": "2026-12-02T00:00:00+00:00",
+      "outcome_window_mature_by_horizon": {
+        "1": true,
+        "7": false,
+        "30": false
+      },
+      "verified_rowwise_historical_probability_panel": false,
+      "trainable_and_validatable_same_target_origin_count": 0,
+      "paired_brier_delta": null,
+      "status": "insufficient_a_to_h_rowwise_archival_evidence",
+      "aggregate_historical_audit_present": true
+    },
+    "exploratory": {
+      "name": "separate_180d_exploratory_condition_comparator",
+      "daily_unique_n": 96,
+      "train_n": 54,
+      "validation_n": 37,
+      "purged_n": 5,
+      "validation_start": "2026-09-01T00:00:00+00:00",
+      "train_labels_mature_before": "2026-08-25T00:00:00+00:00",
+      "independent_A_to_H": false,
+      "target": "archived_24h_return_gt_zero",
+      "status": "computed_exploratory_only",
+      "condition_columns": [
+        "negative_funding_oi_up",
+        "positive_funding_oi_up",
+        "spot_buy_oi_down",
+        "spot_buy_oi_up",
+        "spot_futures_divergence",
+        "spot_sell_oi_up"
+      ],
+      "macro_training_mean": 0.37037037037037035,
+      "macro_training_sd": 4.364402705289339,
+      "baseline_coefficients": [
+        0.9770686029191491,
+        0.12299684503364941,
+        -0.6075782274697809,
+        -0.1439169507345091,
+        0.07586233851827821,
+        -0.24936868030943435,
+        -0.5604437209544095
+      ],
+      "augmented_coefficients": [
+        0.8860322272388411,
+        0.17357682985469228,
+        -0.5460892567581004,
+        -0.07486921015480152,
+        0.31862306915934246,
+        -0.21510200403470744,
+        -0.6911354960627507,
+        0.591297936803503
+      ],
+      "baseline_brier": 0.2703499519987662,
+      "augmented_brier": 0.32105088687296063,
+      "delta_brier_augmented_minus_baseline": 0.0507009348741944,
+      "delta_brier_ci95": [
+        0.02886581808744586,
+        0.07612707476577019
+      ],
+      "validation_positive": 20,
+      "baseline_log_loss": 0.7365507302258641,
+      "augmented_log_loss": 0.8709530135071974
+    }
+  },
+  "multiple_testing": {
+    "holm_tests": 412,
+    "significant_at_0_05": 0
+  },
+  "next": "Wait for user direction before M05. No macro adjustment to historical model probabilities or target prices."
+}
