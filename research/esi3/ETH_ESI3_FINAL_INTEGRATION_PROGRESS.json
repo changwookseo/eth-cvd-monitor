@@ -6,7 +6,7 @@
       "id": 1,
       "name": "PART 3 최종 채택 함수 연결",
       "status": "partial",
-      "evidence": "125개 space+lead 접선 규칙 원본과 기존 평가 호출 확인. 공간 폭·위치 및 선행 정의가 누락되어 전체 실행 미완료."
+      "evidence": "125개 space+lead 접선 규칙 원본과 기존 평가 호출 확인. 공간 폭·위치 및 선행 정의가 누락되어 전체 실행 미완료. 106/125/16 규칙 그룹 수와 원본 57건 중복 산출을 과거 참조로 연결."
     },
     {
       "id": 2,
@@ -24,7 +24,7 @@
       "id": 4,
       "name": "PART 4 상태 판단 조건 연결",
       "status": "partial",
-      "evidence": "초기·강화·소진 후보·둔화 조건 연결. 원본 m7 산식 미확인으로 2a1ca93db의 기존 후보 입력 유지."
+      "evidence": "초기·강화·소진 후보·둔화 조건 연결. 원본 m7 산식 미확인으로 2a1ca93db의 기존 후보 입력 유지. PART5-1에 저장된 별도 재구성 계산은 PART5 진단에 적용."
     },
     {
       "id": 5,
@@ -42,7 +42,7 @@
       "id": 7,
       "name": "PART 5 최종 의사결정 함수 연결",
       "status": "blocked",
-      "evidence": "기존 원본 지속·전환·횡보 및 무효화 종합 판정의 실행 정의 미확인. final_prediction=null."
+      "evidence": "기존 원본 지속·전환·횡보 및 무효화 종합 판정의 실행 정의 미확인. final_prediction=null. 저장된 당일 상태·수급·가속도·부분 신호 진단 연결 완료."
     },
     {
       "id": 8,
@@ -69,7 +69,9 @@
     "market_shape",
     "market_state (저장된 부호 조건 연결, 기존 m7 후보 입력 유지)",
     "flow_alignment",
-    "touch_reactions (보조 접촉 경로)"
+    "touch_reactions (보조 접촉 경로)",
+    "PART5 당일 상태·수급·신호 재구성 진단",
+    "PART3 57건 과거 산출 근거 출력"
   ],
   "incomplete_functions": [
     {
@@ -168,10 +170,10 @@
   ],
   "latest_commit": {
     "base_sha": "6982e5602059c00e0158331b47328a441e610599",
-    "integration_sha": "812e7ce1841483656c132fe620d7039fef591479",
-    "conflicts": "원격 Binance 스냅샷 동시 갱신을 반영해 충돌 없이 rebase. 검증한 Python 파일은 rebase 전후 동일.",
+    "integration_sha": "8e98b68585598a03d7f90b043902325f268c5ff8",
+    "conflicts": "동시 Binance 스냅샷 커밋의 두 데이터 파일 보존. 충돌 없이 rebase했고 검증한 코드와 동일.",
     "previous_saved_checkpoint_sha": "868c3a67661d1324b7e4983b2286174f58f2e984",
-    "pre_save_remote_sha": "8cd0080ae3f19eeb3e32f9177fe3d3c28aaac93e"
+    "pre_save_remote_sha": "1abeb8030ffc6c615eb175ffb4770372c34ae16a"
   },
   "final_execution_success": false,
   "partial_execution": {
@@ -183,7 +185,196 @@
       "2026-11-29": "신호 없음. PART 6 기존 A–H 출력 및 목표 1538/1822.06. 최종 예측 비어 있음.",
       "2025-01-03": "보조 접촉 기록과 동일 원점 2025-01-02, 수준 3442.5, 종가 안쪽. 최종 판정은 미복구."
     },
-    "verification": "연구 브랜치 체크아웃에서 4일 전체 호출의 결과 JSON 직렬화, 분기 및 기존 PART6 비교 통과."
+    "verification": "연구 브랜치 체크아웃에서 4일 전체 호출의 결과 JSON 직렬화, 분기 및 기존 PART6 비교 통과.",
+    "source_check": "2026-11-29 전체 실행에서 저장된 PART5 m7·상태·가속도, 과거 106/125/16 규칙 수와 잔여 57건, PART6 A–H 출력 보존 확인."
   },
-  "last_updated_utc": "2026-12-02T04:25:54+00:00"
+  "last_updated_utc": "2026-12-02T04:46:59+00:00",
+  "original_source_followup": {
+    "search_cutoff_utc": "2026-12-02T04:46:42+00:00",
+    "remote_refs_read_only": {
+      "origin/feature/binance-180d-integration": "c44723930b262f50d051c31480d36e1fe4718254",
+      "origin/main": "dc8ea0bc644547c7d35d502b92f62372c5ed30ed",
+      "origin/repair/eth-oi-public-api-probe-20261028": "381958a56023ca6591980aad22da81e083c8c7dc",
+      "origin/research/eth-esi-3": "e8276f66cdb5dc53143d4faad57d1bcb86d155ab"
+    },
+    "history_search": {
+      "commits_reachable_at_review": 42001,
+      "research_paths": 165,
+      "deleted_or_renamed_research_paths_found": 0,
+      "commands": [
+        "git log --all -m --full-history --diff-filter=DR -M",
+        "git log --all -G <term> -- executable/documentation paths"
+      ],
+      "additional_paths": "Repository PR and issues metadata, releases, tags, workspace attachments and download directories."
+    },
+    "actions": {
+      "esi3_workflows": 22,
+      "logs_opened": 74,
+      "run_ids": [
+        45610405185,
+        45611046707,
+        45613292916,
+        45615545699,
+        45616551140,
+        45617798379,
+        45699212276,
+        45703603529,
+        45703739133,
+        45717018593,
+        45720432938,
+        45721393099,
+        45721488129,
+        45722647617,
+        45722902525,
+        45723074431,
+        45723105286,
+        45724816557,
+        45725029578,
+        45725211765,
+        45725616686,
+        45726646135,
+        45726958022,
+        46111924123,
+        46396708747,
+        46398572423,
+        46702027854,
+        46702151118,
+        46703045980,
+        46703207659,
+        46703319649,
+        46703434341,
+        46703533830,
+        46703734698,
+        46703840959,
+        46703965885,
+        46704202783,
+        46704420014,
+        46704717902,
+        46705023945,
+        46705422345,
+        46705653437,
+        46706019352,
+        46706518044,
+        46706786601,
+        46706998215,
+        46707108446,
+        46707209058,
+        46707417898,
+        46707609574,
+        46707817135,
+        46708088149,
+        46708403125,
+        46708596790,
+        46708701598,
+        46708972027,
+        46709147274,
+        46709554723,
+        46709836362,
+        46710237683,
+        46710368956,
+        46710579068,
+        46774164317,
+        46774426754,
+        46774537002,
+        46774635179,
+        46774739611,
+        46775113874,
+        46775365136,
+        46775586718,
+        46775819493,
+        46776049315,
+        46809530920,
+        46809821415
+      ],
+      "artifacts_opened": 48,
+      "artifact_ids": [
+        15515294675,
+        15515448261,
+        15515548872,
+        15515953667,
+        15516123420,
+        15516228270,
+        15516449988,
+        15516498068,
+        15516498739,
+        15517268313,
+        15517473504,
+        15517682271,
+        15518063856,
+        15518130223,
+        15518136914,
+        15518150925,
+        15518178375,
+        15518336275,
+        15518341283,
+        15518485117,
+        15518762882,
+        15519088029,
+        15519161310,
+        15519172266,
+        15519431805,
+        15520217008,
+        15520226423,
+        15520266534,
+        15520460341,
+        15520537032,
+        15520595596,
+        15520716019,
+        15521620545,
+        15522420685,
+        15523000723,
+        15523485475,
+        15553027615,
+        15553033620,
+        15553303634,
+        15553911400,
+        15553990705,
+        15554111642,
+        15554195394,
+        15554220649,
+        15554725243,
+        15555405533,
+        15568799403,
+        15570677035
+      ],
+      "artifact_contents": "46 provisional and 2 partial as-of JSON outputs; final decision absent or null in all 48. No generator source files in ZIP members. GitHub connector recovered ZIPs after direct asset host returned 403."
+    },
+    "results": {
+      "part3": {
+        "status": "historical_lineage_connected",
+        "sources": {
+          "STAGE3_TANGENT_AUDIT_20261201.json": "4578fd38a",
+          "STAGE3_TANGENT_OVERLAP_20261201.json": "408f1b067e5eeb6e4ac6bdcc9a74cb0e083ccc4a",
+          "STAGE3_TANGENT_NORMALIZED_20261201.json": "ff8e97703"
+        },
+        "rule_counts": {
+          "price_flow": 106,
+          "space_lead": 125,
+          "reaction": 16
+        },
+        "evidence": "Published overlap counts are 60 tangent, 23 reaction, 15 common, 68 union, 57 remaining. Prior ATR14 and prior30 normalization were documented for a distinct walk-forward experiment. Exact inputs for the historical union remain unresolved."
+      },
+      "part4": {
+        "status": "original_unresolved",
+        "original_state_commit": "fd29508c8503575948b0c5f0dec1afa00d51d4eb",
+        "reconstruction_commit": "e7d0b4b0e87ce4af853c0bd4b3d037dad8cc02fb",
+        "reconstruction_file": "PART5_1_CURRENT_DATE_JOIN_20261201.json",
+        "example_m7": 0.0818594938025389,
+        "artifact_examples": [
+          15568799403,
+          15570677035
+        ],
+        "evidence": "PART5-1 archived mean normalized daily log return explicitly marked reconstruction. Prior PART4-6 candidate stays in its existing output. PART5 diagnostic applies the archived reconstruction."
+      },
+      "part5": {
+        "status": "asof_diagnostic_connected_final_unresolved",
+        "sources": [
+          "PART5_1_CURRENT_DATE_JOIN_20261201.json",
+          "PART5_2_STATE_SIGNAL_JOIN_20261201.json",
+          "PART5_3_PROBABILITY_CHECKPOINT_20261201.json"
+        ],
+        "evidence": "Current state, 7-day flow alignment, futures acceleration and partial signal assessment connected. Historical endpoint comparisons do not supply the final decision function."
+      }
+    }
+  }
 }
