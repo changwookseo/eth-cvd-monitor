@@ -26,8 +26,9 @@ run=$(date -u +%Y%m%dT%H%M%S.%NZ)
 log=$(mktemp)
 trap 'cat "$log"; rm -f "$log"' EXIT
 printf 'started_utc=%s\nbase_commit=%s\n' "$run" "$remote" >"$log"
-if test -n "${M07_INBOX:-}"; then
-    python3 "$area/automation/intake.py" "$area/ledger" "$M07_INBOX" >>"$log" 2>&1
+inbox=${M07_INBOX:-"$area/verified_inbox"}
+if test -d "$inbox"; then
+    python3 "$area/automation/intake.py" "$area/ledger" "$inbox" >>"$log" 2>&1
 else
     printf 'verified_evidence_inbox=unconfigured\n' >>"$log"
 fi

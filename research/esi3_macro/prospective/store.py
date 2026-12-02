@@ -271,13 +271,14 @@ class Store:
             }
         status = "original_at_slot" if exact else ("prior_original_only" if previous else
                  "missing_original_at_slot" if at >= began else "before_capture_started")
+        comparison = previous if event else exact
         return {"event_revision_id": event["id"] if event else None,
                 "event_id": event["meta"]["event_id"] if event else None,
                 "cutoff": at.isoformat(), "strict_before": strict, "phase": name, "basis": basis, "status": status,
                 "forecast_id": exact["id"] if exact else None, "prior_forecast_id": previous["id"] if previous and not exact else None,
                 "prior_forecast_age_seconds": (at - timestamp(previous["meta"]["origin_at"])).total_seconds() if previous and not exact else None,
-                "eth_only_forecast_id": exact["id"] if exact else None,
-                "macro_auxiliary": {"same_forecast_id": exact["id"] if exact else None,
+                "eth_only_forecast_id": comparison["id"] if comparison else None,
+                "macro_auxiliary": {"same_forecast_id": comparison["id"] if comparison else None,
                                     "event_evidence_ids_asof": [r["id"] for r in history]},
                 "market_observations": {source: {"receipt_id": r[1], "age_seconds": (at-r[0]).total_seconds()}
                                         for source,r in market.items()},

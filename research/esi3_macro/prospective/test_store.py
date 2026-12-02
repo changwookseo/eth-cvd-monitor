@@ -59,6 +59,10 @@ class CaptureTests(unittest.TestCase):
         release = T0 + DAY*7
         times = {"event_type": "scheduled", "event_id": "scheduled", "scheduled_at": release.isoformat()}
         self.add("event", times)
+        original = self.forecast()
+        valid = self.store.get(original)["meta"]
+        self.add("forecast", valid | {"source": "https://example.invalid/late"},
+                 release+timedelta(minutes=6), b"late")
         self.add("market", {"observed_at": T0.isoformat()}, T0, b"before")
         self.add("market", {"observed_at": release.isoformat()}, release, b"after")
         self.add("event", times | {"release_at": release.isoformat(), "release_evidence": "official", "actual": 2},
@@ -75,6 +79,11 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(len(pre["macro_auxiliary"]["event_evidence_ids_asof"]), 1)
         post = next(s for s in actual if s["phase"] == "plus_5m")
         self.assertTrue(post["market_observations"])
+        reset = next(s for s in actual if s["phase"] == "reset_09_kst")
+        for slot in (pre, post):
+            self.assertEqual(slot["eth_only_forecast_id"], original)
+            self.assertEqual(slot["macro_auxiliary"]["same_forecast_id"], original)
+        self.assertNotEqual(reset["eth_only_forecast_id"], original)
         self.assertIn(B["source"], post["raw_market_response"]["matched_raw_observations"])
         self.assertEqual(len(post["macro_auxiliary"]["event_evidence_ids_asof"]), 2)
         self.assertEqual(len([s for s in slots if s["event_id"] == "breaking"]), 6)
