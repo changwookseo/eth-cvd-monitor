@@ -1,6 +1,6 @@
 {
   "stage": "M02",
-  "status": "PARTIAL_POINT_IN_TIME_VERIFIED",
+  "status": "VALIDATED_SAMPLE_FINALIZED_PARTIAL_COVERAGE",
   "window_start": "2026-06-05",
   "window_end_inclusive": "2026-12-01",
   "window_days": 180,
@@ -8,18 +8,44 @@
     "base_sha": "aaf637ec879dec6814032c125e99783fe1cc613a",
     "last_closed_day": "research/esi3/data/completed_daily_audit.json",
     "lookback_rule": "eth_180d_collect.py",
-    "separate_run_id_confirmed": false
+    "separate_run_id_confirmed": true,
+    "matches_original_workflow_evaluation_dates": false
   },
   "manifest": "m02_collection/manifest.json",
   "results": "m02_collection/validation_results.json",
   "collection_log": "m02_collection/collection.log",
   "validation_log": "m02_collection/validation.log",
   "pending": [
-    "point-in-time DXY and ETF flow vintage/publication evidence",
-    "actual availability of Coinbase technical warm-up and evaluation bars",
-    "BOJ publication timing and contemporaneous expectations",
-    "geopolitical event selection and as-of publication evidence",
-    "source-specific holiday vs unexplained daily blanks and delayed terminal observations"
+    "DXY vendor as-of data and publication evidence for 124 observations.",
+    "ETF original first release and full revision histories for 124 dates; 4 totals have time-stamped evidence, 120 do not.",
+    "Coinbase actual historical availability and exact candle vintage; computations and prefix cutoffs verified separately.",
+    "BOJ official intraday timestamps and coverage of independent same-day reports beyond 2 meetings.",
+    "Public release timing of retrospective Fed survey aggregates and derived market-surprise series.",
+    "Geopolitical semantic deduplication and first-publication evidence beyond 5 verified trade public-inspection documents.",
+    "Four USDJPY cutoffs remain excluded and individual source blanks of unknown cause remain explicit."
   ],
-  "next": "Resume unresolved M02 input verification. Wait before starting M03."
+  "next": "Wait for user direction before starting M03. Use the finalized restricted sample and its explicit coverage exclusions.",
+  "remaining_evidence_commit": "46ac4267d532d656a0fc05f8726b783d9285b0b7",
+  "remaining_evidence_remote_replay": "Verified original artifact SHA-256, new raw response hashes, and byte-identical regenerated JSON from fetched remote commit.",
+  "remaining_evidence_manifest": "m02_remaining/evidence_manifest.json",
+  "remaining_results": "m02_remaining/validation_results.json",
+  "remaining_logs": [
+    "m02_remaining/collection.log",
+    "m02_remaining/verification.log"
+  ],
+  "validated_sample": "m02_remaining/validated_sample.json",
+  "unverified_by_observation": "m02_remaining/verification_by_observation.json",
+  "backtest_alignment": {
+    "workflow_run_id": 40331234871,
+    "artifact_id": 12654513327,
+    "original_collection_start": "2026-04-29",
+    "original_collection_end": "2026-10-25",
+    "original_signal_days": 179,
+    "calendar_common_days": 142,
+    "date_sets_identical": false,
+    "cutoff_safe_signal_days": 141,
+    "cutoff_safe_signal_hours": 2733,
+    "comparison": "m02_remaining/backtest_date_comparison.json",
+    "scope": "One identified 180-day exploratory backtest run, not the independent A\u2013H historical evaluation."
+  }
 }
