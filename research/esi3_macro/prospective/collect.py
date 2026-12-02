@@ -73,7 +73,8 @@ def observe_branch(store, repo):
             meta.update(classification="archived_report_original_equivalence_unverified",
                         upstream_status=data.get("status"), generated_at=(data.get("generated_at") or {}).get("utc")
                         if isinstance(data.get("generated_at"), dict) else data.get("generated_at"),
-                        origin_at=data.get("available_utc") or (data.get("daily", {}).get("model_origin_close") or {}).get("utc"))
+                        origin_at=data.get("available_utc") or (data.get("daily", {}).get("model_origin_close") or {}).get("utc"),
+                        daily_reset_at=(data.get("daily", {}).get("latest_calendar_close") or {}).get("utc"))
         key, added = store.capture(kind, payload, meta, now())
         print(json.dumps({"path": path, "commit": commit, "kind": kind, "receipt": key, "created": added}))
 

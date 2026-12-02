@@ -43,4 +43,11 @@ jobs:
           persist-credentials: false
       - name: Check official BLS API only
         working-directory: research/esi3_macro/prospective
-        run: python3 bls_probe.py
+        run: python3 bls_probe.py "$RUNNER_TEMP/bls-probe.json"
+      - name: Publish verification receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: m07-bls-verification
+          path: ${{ runner.temp }}/bls-probe.json
+          if-no-files-found: error
+          retention-days: 1
