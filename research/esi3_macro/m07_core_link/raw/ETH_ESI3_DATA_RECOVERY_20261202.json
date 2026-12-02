@@ -1,0 +1,2985 @@
+{
+  "status": "VERIFIED_DAILY_RECOVERY_AND_MODEL_EXECUTION",
+  "reported_at_utc": "2026-12-02T05:30:48.580588+00:00",
+  "reported_at_kst": "2026-12-02T14:30:48.580588+09:00",
+  "scope": "research/eth-esi-3",
+  "original_model_code_commit": "0c9168fdbda45e3fdc6969ce8043c408b1174c49",
+  "collection_diagnosis": {
+    "legacy_daily_workflow_run": 46396708747,
+    "legacy_daily_workflow_window_utc": [
+      "2026-11-24",
+      "2026-11-29"
+    ],
+    "existing_shared_cron_dispatch_example": 46816332143,
+    "existing_shared_live_workflow": "eth-oi-live.yml",
+    "cause": "The branch live dispatch saved the Binance USD-M snapshot and Markdown only; daily collection was bounded to one archival recovery window.",
+    "spot_history": {
+      "binance_last_saved_root_snapshot": "2026-11-24T14:35:45.500000+00:00",
+      "legacy_binance_spot_actions": 45415752717,
+      "legacy_kraken_sample_actions": 45721393099
+    },
+    "schedule": "Existing external five-minute dispatch. Daily catch-up at minutes 00, 15, 30, 45 UTC, starting at midnight (09:00 KST); source delays retry. Current UTC day excluded. Manual refresh_daily available.",
+    "archive_delays": "2026-12-01 Binance USD-M futures kline and metrics ZIPs returned 404 during recovery. Official REST supplied both."
+  },
+  "validation": {
+    "original_csv_bytes_preserved": true,
+    "append_counts": {
+      "binance_spot_daily.csv": 2,
+      "binance_futures_daily.csv": 2,
+      "binance_oi_daily.csv": 2,
+      "binance_funding_recent_events.csv": 6
+    },
+    "idempotent_rerun_source_requests": 0,
+    "checks": [
+      "duplicate timestamps and funding slots",
+      "exact UTC day cutoffs",
+      "ETH quantity accounting",
+      "funding in raw rate units",
+      "288 OI observations per day"
+    ]
+  },
+  "daily_data": {
+    "status": "VERIFIED",
+    "checked_utc": "2026-12-02T05:26:16.116863+00:00",
+    "latest_closed_day_utc": "2026-12-01",
+    "files": {
+      "binance_spot_daily.csv": {
+        "rows_added": 2,
+        "first": "2026-11-30T00:00:00+00:00",
+        "last": "2026-12-01T00:00:00+00:00",
+        "sha256": "0a6e12f1af691dd169039b6299c0d2fcf5e25fdc111dc77eeeed470c85cf66ab",
+        "provenance": [
+          {
+            "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1d/ETHUSDT-1d-2026-11-30.zip",
+            "sha256": "b643d28f5699434352f5384d54d1b8ea4dac7ed8717d2bdd143af6161d445881"
+          },
+          {
+            "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1d/ETHUSDT-1d-2026-12-01.zip",
+            "sha256": "f4819337bcafcb1c80810b6528cd84c1e506f0b96aeba7c51a1adb31aeb30dad"
+          }
+        ]
+      },
+      "binance_oi_daily.csv": {
+        "rows_added": 2,
+        "first": "2026-11-30",
+        "last": "2026-12-01",
+        "sha256": "62d58910931d4b0d21dcca4049865a95e62752659502c1ff4408ae83c4b88b53",
+        "provenance": [
+          {
+            "date": "2026-11-30",
+            "timestamp": "2026-11-30T23:55:00+00:00",
+            "oi": 2445811.484,
+            "samples": 288,
+            "sha256": "812038d7d27e2baed11fdee2cbec8d2b852b6cfac5985eb1cb0b084df106db72"
+          },
+          {
+            "url": "https://fapi.binance.com/futures/data/openInterestHist?symbol=ETHUSDT&period=5m&startTime=1796083200000&endTime=1796169599999&limit=500",
+            "sha256": "b99a2f6e56f37dd6c7660be330bb2ac45bee493798debf08b92bd534d2d758b6"
+          }
+        ]
+      },
+      "binance_futures_daily.csv": {
+        "rows_added": 2,
+        "first": "2026-11-30T00:00:00+00:00",
+        "last": "2026-12-01T00:00:00+00:00",
+        "sha256": "51ce601e25b98b656d82439a65a5fc0f0a4b2e3a508c162b680f0bc985230a03",
+        "provenance": [
+          {
+            "url": "https://fapi.binance.com/fapi/v1/klines?symbol=ETHUSDT&interval=1d&startTime=1795996800000&endTime=1796169599999&limit=2",
+            "sha256": "d4a90d7a6d471ca3a042c51abc7168976aab770f29cfdb638986e3d8dc0d0eec"
+          }
+        ]
+      },
+      "binance_funding_recent_events.csv": {
+        "rows_added": 6,
+        "first": "2026-11-30T00:00:00+00:00",
+        "last": "2026-12-01T16:00:00.007000+00:00",
+        "sha256": "b4d1ccabf28b9c0ee4236a28d86c833bdbfd880df095f2a307163a9046f29778",
+        "provenance": [
+          {
+            "status": "VERIFIED",
+            "source": "https://fapi.binance.com/fapi/v1/fundingRate",
+            "start": "2026-11-30T00:00:00+00:00",
+            "end_exclusive": "2026-12-02T00:00:00+00:00",
+            "rows": 6,
+            "expected": 6,
+            "missing": [],
+            "duplicates": 0,
+            "invalid": 0,
+            "errors": [],
+            "rate_min": "0.00003506",
+            "rate_max": "0.00010000",
+            "rate_abs_sanity_limit": "0.01",
+            "max_slot_offset_ms": 7,
+            "csv_sha256": "f40351d5cf784cf1feee2337886d042fc471f0168d2044fb9e8377ba8f1681ef",
+            "requests": [
+              {
+                "source": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1795996800000&endTime=1796169599999&limit=1000",
+                "transport": "Binance REST"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "live_spot_snapshot": {
+    "checked_utc": "2026-12-02T05:30:11.448509+00:00",
+    "binance": {
+      "status": "VERIFIED_COMPLETED_5M",
+      "source": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&limit=3",
+      "symbol": "ETHUSDT",
+      "open_epoch_ms": 1796189100000,
+      "end_exclusive_epoch_ms": 1796189400000,
+      "taker_buy_eth": "253.02980000",
+      "taker_sell_eth": "262.36280000",
+      "net_eth": "-9.33300000"
+    },
+    "kraken": {
+      "status": "SAMPLE_SPANS_WINDOW",
+      "source": "https://api.kraken.com/0/public/Trades?pair=ETHUSD",
+      "symbol": "XETHZUSD",
+      "cursor": "1796189407390385054",
+      "open_epoch_ms": 1796189100000,
+      "end_exclusive_epoch_ms": 1796189400000,
+      "sample_oldest_epoch_ms": "1796186607621.4716000",
+      "sample_newest_epoch_ms": "1796189407390.3852000",
+      "continuous_coverage_verified": false,
+      "window_trade_count": 122,
+      "taker_buy_eth": "13.80856955",
+      "taker_sell_eth": "23.55552629",
+      "net_eth": "-9.74695674"
+    }
+  },
+  "daily_model": {
+    "origin_utc": "2026-12-01",
+    "available_utc": "2026-12-02T00:00:00+00:00",
+    "available_kst": "2026-12-02T09:00:00+09:00",
+    "limited_reconstruction": true,
+    "decision": {
+      "decision": "indeterminate",
+      "reason": "insufficient_or_conflicting_evidence",
+      "observed_direction": -1,
+      "candidate_direction": null,
+      "flow_conflict": true,
+      "provenance": "LIMITED_RECONSTRUCTION"
+    },
+    "part6": {
+      "support": {
+        "price_usdt": 1538.0,
+        "conditional_touch_probabilities": {
+          "1": {
+            "A": 0.10495049504950495,
+            "B": 0.084,
+            "C": 0.08733624454148471,
+            "D": 0.08843537414965986,
+            "E": 0.0890614237224914,
+            "F": 0.08838276506348346,
+            "G": 0.08908923276913096,
+            "H": 0.10576665323060655
+          },
+          "7": {
+            "A": 0.438,
+            "B": 0.42338709677419356,
+            "C": 0.4185022026431718,
+            "D": 0.4206896551724138,
+            "E": 0.4164397339711987,
+            "F": 0.4209364602506385,
+            "G": 0.41662383400938036,
+            "H": 0.43470951723352813
+          },
+          "30": {
+            "A": 0.7113821138211383,
+            "B": 0.7073170731707317,
+            "C": 0.7066666666666667,
+            "D": 0.7132867132867133,
+            "E": 0.7183546609193783,
+            "F": 0.7132645397562835,
+            "G": 0.7181400512744847,
+            "H": 0.7162940952701462
+          }
+        }
+      },
+      "resistance": {
+        "price_usdt": 1822.06,
+        "conditional_touch_probabilities": {
+          "1": {
+            "A": 0.0967741935483871,
+            "B": 0.0967741935483871,
+            "C": 0.10362694300518134,
+            "D": 0.10884353741496598,
+            "E": 0.10809493210023556,
+            "F": 0.108906870618064,
+            "G": 0.1080618942455046,
+            "H": 0.09601997551160973
+          },
+          "7": {
+            "A": 0.5220729366602687,
+            "B": 0.5302325581395348,
+            "C": 0.5340314136125655,
+            "D": 0.5655172413793104,
+            "E": 0.5698030288618653,
+            "F": 0.5652684167842931,
+            "G": 0.5696173324208677,
+            "H": 0.5254100722619996
+          },
+          "30": {
+            "A": 0.7106796116504854,
+            "B": 0.6790697674418604,
+            "C": 0.6858638743455497,
+            "D": 0.7241379310344828,
+            "E": 0.7191333601977531,
+            "F": 0.7241595888964643,
+            "G": 0.7193475091017487,
+            "H": 0.705710360643933
+          }
+        }
+      }
+    },
+    "input_data_commit": "c3d25d0595aaa2255461a817f90ff88d2da3f14a"
+  },
+  "model_output": {
+    "date": "2026-12-01",
+    "available_utc": "2026-12-02T00:00:00+00:00",
+    "existing_features": {
+      "date": "2026-12-01T00:00:00+00:00",
+      "available_utc": "2026-12-02T00:00:00+00:00",
+      "pivot_high_3": "",
+      "pivot_low_3": "",
+      "pivot_high_5": "",
+      "pivot_low_5": "",
+      "pivot_high_10": "",
+      "pivot_low_10": "2026-11-21T00:00:00+00:00",
+      "price_log_slope_5": 0.0012171838600020025,
+      "spot_cvd_slope_5": 234.90864857142773,
+      "spot_cvd_normalized_5": 0.0007597252433120301,
+      "spot_divergence_5": 0,
+      "futures_cvd_slope_5": -9073.449657142857,
+      "futures_cvd_normalized_5": -0.002313940896719455,
+      "futures_divergence_5": 1,
+      "price_log_slope_10": -0.00411915382716215,
+      "spot_cvd_slope_10": 1879.919377272734,
+      "spot_cvd_normalized_10": 0.005975756387824146,
+      "spot_divergence_10": 1,
+      "futures_cvd_slope_10": 20154.58783636364,
+      "futures_cvd_normalized_10": 0.0047781831199263415,
+      "futures_divergence_10": 1,
+      "price_log_slope_20": -0.0080172893656298,
+      "spot_cvd_slope_20": -9957.745304545451,
+      "spot_cvd_normalized_20": -0.02756129617357524,
+      "spot_divergence_20": 0,
+      "futures_cvd_slope_20": -31121.429492207804,
+      "futures_cvd_normalized_20": -0.006318447154186903,
+      "futures_divergence_20": 0,
+      "oi_eth": 2504208.479,
+      "funding_daily_sum": 0.0002833,
+      "funding_events": 3,
+      "oi_log_slope_5": 0.011044003494569132,
+      "funding_daily_slope_5": 2.8443999999999994e-05,
+      "price_log_slope_5_acceleration": 0.004499122882044482,
+      "spot_cvd_slope_5_acceleration": -358.2036371428544,
+      "futures_cvd_slope_5_acceleration": -5096.331942857141,
+      "oi_log_slope_5_acceleration": 0.0014399451354373486,
+      "funding_daily_slope_5_acceleration": 1.4574999999999995e-05,
+      "oi_log_slope_10": 0.007321828092310563,
+      "funding_daily_slope_10": 2.6305090909090907e-05,
+      "price_log_slope_10_acceleration": -0.0004100346754804234,
+      "spot_cvd_slope_10_acceleration": 1711.9905227272725,
+      "futures_cvd_slope_10_acceleration": -7025.053109090899,
+      "oi_log_slope_10_acceleration": 0.0020631846148114275,
+      "funding_daily_slope_10_acceleration": -5.1289696969697e-06,
+      "oi_log_slope_20": 0.002175893612397237,
+      "funding_daily_slope_20": 6.621774436090225e-06,
+      "price_log_slope_20_acceleration": 0.001693123482154297,
+      "spot_cvd_slope_20_acceleration": 1258.0021662337676,
+      "futures_cvd_slope_20_acceleration": 6240.2634961039,
+      "oi_log_slope_20_acceleration": 0.00041754014718020475,
+      "funding_daily_slope_20_acceleration": 2.898135338345864e-06
+    },
+    "rule_result": {
+      "-1": {
+        "tangent": {
+          "hits": [],
+          "unknown": [],
+          "certified": false
+        },
+        "reaction": {
+          "hits": [],
+          "unknown": [],
+          "certified": false
+        },
+        "certified": false,
+        "operational": false,
+        "missing_tangent_inputs": [],
+        "missing_reaction_inputs": [],
+        "rule_count": 141,
+        "inputs_complete": true
+      },
+      "1": {
+        "tangent": {
+          "hits": [
+            75
+          ],
+          "unknown": [],
+          "certified": false
+        },
+        "reaction": {
+          "hits": [],
+          "unknown": [],
+          "certified": false
+        },
+        "certified": false,
+        "operational": false,
+        "missing_tangent_inputs": [],
+        "missing_reaction_inputs": [],
+        "rule_count": 141,
+        "inputs_complete": true
+      }
+    },
+    "part3_pair_diagnostics": {
+      "-1": {
+        "hits": [],
+        "unknown": [],
+        "missing_inputs": []
+      },
+      "1": {
+        "hits": [],
+        "unknown": [],
+        "missing_inputs": []
+      }
+    },
+    "status": "LIMITED_RECONSTRUCTION_EXECUTED",
+    "final_prediction": {
+      "decision": "indeterminate",
+      "reason": "insufficient_or_conflicting_evidence",
+      "observed_direction": -1,
+      "candidate_direction": null,
+      "flow_conflict": true,
+      "provenance": "LIMITED_RECONSTRUCTION"
+    },
+    "part4_observed": {
+      "direction": -1,
+      "confirmation_date": "2026-11-05",
+      "extreme_date": "2026-11-20",
+      "prior_atr14": 99.12785714285714,
+      "spot": {
+        "1": {
+          "buy": 199427.6357,
+          "sell": 197271.1882,
+          "cvd": 2156.4475000000093
+        },
+        "3": {
+          "buy": 506813.76050000003,
+          "sell": 504993.3737,
+          "cvd": 1820.3868000000075
+        },
+        "7": {
+          "buy": 1095521.0677,
+          "sell": 1073531.2858,
+          "cvd": 21989.78190000003
+        },
+        "15": {
+          "buy": 2652035.9575,
+          "sell": 2739833.6993,
+          "cvd": -87797.74179999999
+        }
+      },
+      "futures": {
+        "1": {
+          "buy": 2326451.858,
+          "sell": 2323095.063,
+          "cvd": 3356.795
+        },
+        "3": {
+          "buy": 6440708.771,
+          "sell": 6465684.976,
+          "cvd": -24976.205
+        },
+        "7": {
+          "buy": 14014934.9,
+          "sell": 13962453.093,
+          "cvd": 52481.807
+        },
+        "15": {
+          "buy": 35813462.029,
+          "sell": 36063884.569,
+          "cvd": -250422.54
+        }
+      },
+      "market_shape": {
+        "age": 26,
+        "log_move": 0.2966512389074735,
+        "displacement_atr": 6.621654330948527,
+        "velocity": 0.019885086482521075,
+        "acceleration": 0.11279038873427037,
+        "jerk": 0.12088424387607288,
+        "m3": -0.05261055429305833,
+        "m5": 0.04221367323912358,
+        "m7": 0.018158171018332583
+      },
+      "state_candidate": {
+        "state": "slowing",
+        "age": 26,
+        "m7_candidate": 0.018158171018332583,
+        "spot_net7_change_candidate": -101589.06810000006,
+        "spot15_imbalance": 0.01628335760848246,
+        "certified": false,
+        "provenance": "PART5_1_CURRENT_DATE_JOIN_20261201.json"
+      }
+    },
+    "part5": {
+      "status": "LIMITED_RECONSTRUCTION",
+      "rule_diagnostics": {
+        "-1": {
+          "tangent": {
+            "hits": [],
+            "unknown": [],
+            "certified": false
+          },
+          "reaction": {
+            "hits": [],
+            "unknown": [],
+            "certified": false
+          },
+          "certified": false,
+          "operational": false,
+          "missing_tangent_inputs": [],
+          "missing_reaction_inputs": [],
+          "rule_count": 141,
+          "inputs_complete": true
+        },
+        "1": {
+          "tangent": {
+            "hits": [
+              75
+            ],
+            "unknown": [],
+            "certified": false
+          },
+          "reaction": {
+            "hits": [],
+            "unknown": [],
+            "certified": false
+          },
+          "certified": false,
+          "operational": false,
+          "missing_tangent_inputs": [],
+          "missing_reaction_inputs": [],
+          "rule_count": 141,
+          "inputs_complete": true
+        }
+      },
+      "selected_signal": null,
+      "historical_reference": {
+        "asof_eligible": false,
+        "reason": "Full-period retrospective aggregates; not date-specific probabilities",
+        "part4_validation": [
+          {
+            "name": "constant",
+            "n": 1787,
+            "hits": 896,
+            "brier": 0.25021055054390273,
+            "directions": [
+              [
+                857,
+                420
+              ],
+              [
+                930,
+                476
+              ]
+            ],
+            "phases": [
+              [
+                255,
+                128
+              ],
+              [
+                255,
+                129
+              ],
+              [
+                255,
+                127
+              ],
+              [
+                256,
+                132
+              ],
+              [
+                256,
+                127
+              ],
+              [
+                255,
+                121
+              ],
+              [
+                255,
+                132
+              ]
+            ]
+          },
+          {
+            "name": "age_dist",
+            "n": 1787,
+            "hits": 849,
+            "brier": 0.25825679792061784,
+            "directions": [
+              [
+                857,
+                446
+              ],
+              [
+                930,
+                403
+              ]
+            ],
+            "phases": [
+              [
+                255,
+                124
+              ],
+              [
+                255,
+                118
+              ],
+              [
+                255,
+                122
+              ],
+              [
+                256,
+                130
+              ],
+              [
+                256,
+                121
+              ],
+              [
+                255,
+                119
+              ],
+              [
+                255,
+                115
+              ]
+            ]
+          },
+          {
+            "name": "flow",
+            "n": 1787,
+            "hits": 899,
+            "brier": 0.25976428878912516,
+            "directions": [
+              [
+                857,
+                459
+              ],
+              [
+                930,
+                440
+              ]
+            ],
+            "phases": [
+              [
+                255,
+                133
+              ],
+              [
+                255,
+                123
+              ],
+              [
+                255,
+                127
+              ],
+              [
+                256,
+                128
+              ],
+              [
+                256,
+                129
+              ],
+              [
+                255,
+                128
+              ],
+              [
+                255,
+                131
+              ]
+            ]
+          },
+          {
+            "name": "m7",
+            "n": 1787,
+            "hits": 868,
+            "brier": 0.2602258999013834,
+            "directions": [
+              [
+                857,
+                437
+              ],
+              [
+                930,
+                431
+              ]
+            ],
+            "phases": [
+              [
+                255,
+                130
+              ],
+              [
+                255,
+                119
+              ],
+              [
+                255,
+                121
+              ],
+              [
+                256,
+                129
+              ],
+              [
+                256,
+                119
+              ],
+              [
+                255,
+                133
+              ],
+              [
+                255,
+                117
+              ]
+            ]
+          },
+          {
+            "name": "state",
+            "n": 1787,
+            "hits": 900,
+            "brier": 0.251633631806358,
+            "directions": [
+              [
+                857,
+                450
+              ],
+              [
+                930,
+                450
+              ]
+            ],
+            "phases": [
+              [
+                255,
+                142
+              ],
+              [
+                255,
+                126
+              ],
+              [
+                255,
+                132
+              ],
+              [
+                256,
+                126
+              ],
+              [
+                256,
+                124
+              ],
+              [
+                255,
+                120
+              ],
+              [
+                255,
+                130
+              ]
+            ]
+          },
+          {
+            "name": "state_space",
+            "n": 1787,
+            "hits": 890,
+            "brier": 0.25533236303796625,
+            "directions": [
+              [
+                857,
+                428
+              ],
+              [
+                930,
+                462
+              ]
+            ],
+            "phases": [
+              [
+                255,
+                134
+              ],
+              [
+                255,
+                122
+              ],
+              [
+                255,
+                133
+              ],
+              [
+                256,
+                127
+              ],
+              [
+                256,
+                128
+              ],
+              [
+                255,
+                113
+              ],
+              [
+                255,
+                133
+              ]
+            ]
+          }
+        ],
+        "part5_endpoints": [
+          {
+            "name": "exhaustion",
+            "years": [
+              [
+                12,
+                9
+              ],
+              [
+                19,
+                11
+              ],
+              [
+                8,
+                3
+              ],
+              [
+                10,
+                9
+              ],
+              [
+                20,
+                11
+              ]
+            ],
+            "directions": [
+              [
+                53,
+                34
+              ],
+              [
+                16,
+                9
+              ]
+            ],
+            "phases": [
+              [
+                9,
+                5
+              ],
+              [
+                10,
+                7
+              ],
+              [
+                11,
+                9
+              ],
+              [
+                9,
+                6
+              ],
+              [
+                9,
+                6
+              ],
+              [
+                12,
+                6
+              ],
+              [
+                9,
+                4
+              ]
+            ],
+            "total": [
+              69,
+              43
+            ]
+          },
+          {
+            "name": "slowing_far",
+            "years": [
+              [
+                8,
+                8
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                15,
+                14
+              ]
+            ],
+            "directions": [
+              [
+                10,
+                9
+              ],
+              [
+                24,
+                23
+              ]
+            ],
+            "phases": [
+              [
+                5,
+                4
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                7,
+                6
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                6,
+                6
+              ]
+            ],
+            "total": [
+              34,
+              32
+            ]
+          },
+          {
+            "name": "near_touch",
+            "years": [
+              [
+                240,
+                219
+              ],
+              [
+                296,
+                280
+              ],
+              [
+                195,
+                165
+              ],
+              [
+                217,
+                186
+              ],
+              [
+                196,
+                178
+              ]
+            ],
+            "directions": [
+              [
+                529,
+                483
+              ],
+              [
+                615,
+                545
+              ]
+            ],
+            "phases": [
+              [
+                169,
+                153
+              ],
+              [
+                169,
+                149
+              ],
+              [
+                162,
+                143
+              ],
+              [
+                166,
+                153
+              ],
+              [
+                160,
+                143
+              ],
+              [
+                158,
+                141
+              ],
+              [
+                160,
+                146
+              ]
+            ],
+            "total": [
+              1144,
+              1028
+            ]
+          },
+          {
+            "name": "near_first",
+            "years": [
+              [
+                240,
+                201
+              ],
+              [
+                296,
+                252
+              ],
+              [
+                195,
+                144
+              ],
+              [
+                217,
+                167
+              ],
+              [
+                196,
+                163
+              ]
+            ],
+            "directions": [
+              [
+                529,
+                429
+              ],
+              [
+                615,
+                498
+              ]
+            ],
+            "phases": [
+              [
+                169,
+                140
+              ],
+              [
+                169,
+                137
+              ],
+              [
+                162,
+                133
+              ],
+              [
+                166,
+                141
+              ],
+              [
+                160,
+                125
+              ],
+              [
+                158,
+                123
+              ],
+              [
+                160,
+                128
+              ]
+            ],
+            "total": [
+              1144,
+              927
+            ]
+          }
+        ],
+        "invalidation": {
+          "all": {
+            "n": 1787,
+            "oppositeAtEnd": 642,
+            "flipThenReturn": 112,
+            "noFlip": 1033,
+            "firstFlipDays": 2835
+          },
+          "none": {
+            "n": 1477,
+            "oppositeAtEnd": 529,
+            "flipThenReturn": 91,
+            "noFlip": 857,
+            "firstFlipDays": 2356
+          },
+          "none|strengthening": {
+            "n": 548,
+            "oppositeAtEnd": 179,
+            "flipThenReturn": 23,
+            "noFlip": 346,
+            "firstFlipDays": 770
+          },
+          "none|slowing": {
+            "n": 525,
+            "oppositeAtEnd": 196,
+            "flipThenReturn": 47,
+            "noFlip": 282,
+            "firstFlipDays": 900
+          },
+          "retained": {
+            "n": 228,
+            "oppositeAtEnd": 111,
+            "flipThenReturn": 21,
+            "noFlip": 96,
+            "firstFlipDays": 465
+          },
+          "retained|slowing": {
+            "n": 60,
+            "oppositeAtEnd": 31,
+            "flipThenReturn": 8,
+            "noFlip": 21,
+            "firstFlipDays": 117
+          },
+          "retained|strengthening": {
+            "n": 61,
+            "oppositeAtEnd": 35,
+            "flipThenReturn": 4,
+            "noFlip": 22,
+            "firstFlipDays": 149
+          },
+          "none|exhaustion": {
+            "n": 60,
+            "oppositeAtEnd": 39,
+            "flipThenReturn": 3,
+            "noFlip": 18,
+            "firstFlipDays": 159
+          },
+          "retained|initial": {
+            "n": 100,
+            "oppositeAtEnd": 43,
+            "flipThenReturn": 7,
+            "noFlip": 50,
+            "firstFlipDays": 186
+          },
+          "none|initial": {
+            "n": 344,
+            "oppositeAtEnd": 115,
+            "flipThenReturn": 18,
+            "noFlip": 211,
+            "firstFlipDays": 527
+          },
+          "filtered": {
+            "n": 82,
+            "oppositeAtEnd": 2,
+            "flipThenReturn": 0,
+            "noFlip": 80,
+            "firstFlipDays": 14
+          },
+          "filtered|initial": {
+            "n": 29,
+            "oppositeAtEnd": 0,
+            "flipThenReturn": 0,
+            "noFlip": 29,
+            "firstFlipDays": 0
+          },
+          "filtered|strengthening": {
+            "n": 22,
+            "oppositeAtEnd": 0,
+            "flipThenReturn": 0,
+            "noFlip": 22,
+            "firstFlipDays": 0
+          },
+          "filtered|slowing": {
+            "n": 29,
+            "oppositeAtEnd": 1,
+            "flipThenReturn": 0,
+            "noFlip": 28,
+            "firstFlipDays": 7
+          },
+          "retained|exhaustion": {
+            "n": 7,
+            "oppositeAtEnd": 2,
+            "flipThenReturn": 2,
+            "noFlip": 3,
+            "firstFlipDays": 13
+          },
+          "filtered|exhaustion": {
+            "n": 2,
+            "oppositeAtEnd": 1,
+            "flipThenReturn": 0,
+            "noFlip": 1,
+            "firstFlipDays": 7
+          }
+        },
+        "breakout": {
+          "all": {
+            "n": 339,
+            "break": 139,
+            "inside": 146,
+            "boundary": 54
+          },
+          "inside": {
+            "n": 149,
+            "break": 35,
+            "inside": 94,
+            "boundary": 20
+          },
+          "nonpositive": {
+            "n": 163,
+            "break": 48,
+            "inside": 88,
+            "boundary": 27
+          },
+          "inside|nonpositive": {
+            "n": 87,
+            "break": 14,
+            "inside": 62,
+            "boundary": 11
+          },
+          "positive": {
+            "n": 176,
+            "break": 91,
+            "inside": 58,
+            "boundary": 27
+          },
+          "inside|positive": {
+            "n": 62,
+            "break": 21,
+            "inside": 32,
+            "boundary": 9
+          },
+          "boundary": {
+            "n": 108,
+            "break": 45,
+            "inside": 37,
+            "boundary": 26
+          },
+          "boundary|nonpositive": {
+            "n": 49,
+            "break": 18,
+            "inside": 19,
+            "boundary": 12
+          },
+          "boundary|positive": {
+            "n": 59,
+            "break": 27,
+            "inside": 18,
+            "boundary": 14
+          },
+          "outside": {
+            "n": 82,
+            "break": 59,
+            "inside": 15,
+            "boundary": 8
+          },
+          "outside|positive": {
+            "n": 55,
+            "break": 43,
+            "inside": 8,
+            "boundary": 4
+          },
+          "outside|nonpositive": {
+            "n": 27,
+            "break": 16,
+            "inside": 7,
+            "boundary": 4
+          }
+        }
+      },
+      "current_flow_alignment": {
+        "spot": "nonaligned",
+        "futures": "nonaligned"
+      },
+      "signal_assessment": {
+        "ewma_candidate": null,
+        "part3_spot_error_condition": null,
+        "part3_price_flow_diagnostics": null,
+        "part3_pair_diagnostics": null,
+        "error_correction": null,
+        "observed_reversal_today": false
+      },
+      "state_signal_join": {
+        "status": "HISTORICAL_RECONSTRUCTION_APPLIED_ASOF",
+        "sources": [
+          "PART5_1_CURRENT_DATE_JOIN_20261201.json",
+          "PART5_2_STATE_SIGNAL_JOIN_20261201.json"
+        ],
+        "state": {
+          "state": "slowing",
+          "age": 26,
+          "m7": 0.018158171018332583,
+          "spot_net7_change": -101589.06810000006,
+          "spot15_imbalance": 0.01628335760848246
+        },
+        "spatial_context": {
+          "forward_atr": 1.266243451819079,
+          "reverse_atr": 1.599348604615972
+        },
+        "flow_alignment": {
+          "spot": "nonaligned",
+          "futures": "nonaligned"
+        },
+        "futures_acceleration": -0.003477676898511493,
+        "signal_assessment": {
+          "ewma_candidate": null,
+          "part3_spot_error_condition": null,
+          "part3_price_flow_diagnostics": null,
+          "part3_pair_diagnostics": null,
+          "error_correction": null,
+          "observed_reversal_today": false
+        },
+        "filter_provenance": "LIMITED_RECONSTRUCTION"
+      },
+      "touch_reactions": {
+        "source": "PART5_2_3_TOUCH_BREAK_LINK_20261201.json",
+        "events": []
+      },
+      "observed_endpoints": {
+        "used_for_forecast": false,
+        "touch_day3": {
+          "source": "PART5_2_3_TOUCH_BREAK_LINK_20261201.json",
+          "events": []
+        },
+        "invalidation_day7": {
+          "source": "PART5_2_4_INVALIDATION_20261201.json",
+          "event": {
+            "outcome": "noFlip",
+            "first_flip_day": null,
+            "origin_date": "2026-11-24"
+          }
+        }
+      },
+      "decision": {
+        "decision": "indeterminate",
+        "reason": "insufficient_or_conflicting_evidence",
+        "observed_direction": -1,
+        "candidate_direction": null,
+        "flow_conflict": true,
+        "provenance": "LIMITED_RECONSTRUCTION"
+      }
+    },
+    "part6": {
+      "status": "USER_APPROVED_CONDITIONAL_RECONSTRUCTION",
+      "targets": {
+        "support": 1538.0,
+        "resistance": 1822.06
+      },
+      "distance_atr": {
+        "support": 1.266243451819079,
+        "resistance": 1.599348604615972,
+        "width": 2.8655920564350508,
+        "position": 0.44187847637822997
+      },
+      "probabilities": {
+        "ABCD": {
+          "1": {
+            "support": [
+              {
+                "n": 501,
+                "hits": 51,
+                "p": 0.10495049504950495
+              },
+              {
+                "n": 246,
+                "hits": 19,
+                "p": 0.084
+              },
+              {
+                "n": 225,
+                "hits": 18,
+                "p": 0.08733624454148471
+              },
+              {
+                "n": 143,
+                "hits": 11,
+                "p": 0.08843537414965986
+              }
+            ],
+            "resistance": [
+              {
+                "n": 523,
+                "hits": 49,
+                "p": 0.0967741935483871
+              },
+              {
+                "n": 213,
+                "hits": 19,
+                "p": 0.0967741935483871
+              },
+              {
+                "n": 189,
+                "hits": 18,
+                "p": 0.10362694300518134
+              },
+              {
+                "n": 143,
+                "hits": 14,
+                "p": 0.10884353741496598
+              }
+            ]
+          },
+          "7": {
+            "support": [
+              {
+                "n": 496,
+                "hits": 217,
+                "p": 0.438
+              },
+              {
+                "n": 244,
+                "hits": 103,
+                "p": 0.42338709677419356
+              },
+              {
+                "n": 223,
+                "hits": 93,
+                "p": 0.4185022026431718
+              },
+              {
+                "n": 141,
+                "hits": 59,
+                "p": 0.4206896551724138
+              }
+            ],
+            "resistance": [
+              {
+                "n": 517,
+                "hits": 270,
+                "p": 0.5220729366602687
+              },
+              {
+                "n": 211,
+                "hits": 112,
+                "p": 0.5302325581395348
+              },
+              {
+                "n": 187,
+                "hits": 100,
+                "p": 0.5340314136125655
+              },
+              {
+                "n": 141,
+                "hits": 80,
+                "p": 0.5655172413793104
+              }
+            ]
+          },
+          "30": {
+            "support": [
+              {
+                "n": 488,
+                "hits": 348,
+                "p": 0.7113821138211383
+              },
+              {
+                "n": 242,
+                "hits": 172,
+                "p": 0.7073170731707317
+              },
+              {
+                "n": 221,
+                "hits": 157,
+                "p": 0.7066666666666667
+              },
+              {
+                "n": 139,
+                "hits": 100,
+                "p": 0.7132867132867133
+              }
+            ],
+            "resistance": [
+              {
+                "n": 511,
+                "hits": 364,
+                "p": 0.7106796116504854
+              },
+              {
+                "n": 211,
+                "hits": 144,
+                "p": 0.6790697674418604
+              },
+              {
+                "n": 187,
+                "hits": 129,
+                "p": 0.6858638743455497
+              },
+              {
+                "n": 141,
+                "hits": 103,
+                "p": 0.7241379310344828
+              }
+            ]
+          }
+        },
+        "EFGH": {
+          "1": {
+            "support": [
+              {
+                "model": "E",
+                "p": 0.0890614237224914,
+                "updates": 4614
+              },
+              {
+                "model": "F",
+                "p": 0.08838276506348346,
+                "updates": 4614
+              },
+              {
+                "model": "G",
+                "p": 0.08908923276913096,
+                "updates": 4614
+              },
+              {
+                "model": "H",
+                "p": 0.10576665323060655,
+                "updates": 4614
+              }
+            ],
+            "resistance": [
+              {
+                "model": "E",
+                "p": 0.10809493210023556,
+                "updates": 4614
+              },
+              {
+                "model": "F",
+                "p": 0.108906870618064,
+                "updates": 4614
+              },
+              {
+                "model": "G",
+                "p": 0.1080618942455046,
+                "updates": 4614
+              },
+              {
+                "model": "H",
+                "p": 0.09601997551160973,
+                "updates": 4614
+              }
+            ]
+          },
+          "7": {
+            "support": [
+              {
+                "model": "E",
+                "p": 0.4164397339711987,
+                "updates": 4602
+              },
+              {
+                "model": "F",
+                "p": 0.4209364602506385,
+                "updates": 4602
+              },
+              {
+                "model": "G",
+                "p": 0.41662383400938036,
+                "updates": 4602
+              },
+              {
+                "model": "H",
+                "p": 0.43470951723352813,
+                "updates": 4602
+              }
+            ],
+            "resistance": [
+              {
+                "model": "E",
+                "p": 0.5698030288618653,
+                "updates": 4602
+              },
+              {
+                "model": "F",
+                "p": 0.5652684167842931,
+                "updates": 4602
+              },
+              {
+                "model": "G",
+                "p": 0.5696173324208677,
+                "updates": 4602
+              },
+              {
+                "model": "H",
+                "p": 0.5254100722619996,
+                "updates": 4602
+              }
+            ]
+          },
+          "30": {
+            "support": [
+              {
+                "model": "E",
+                "p": 0.7183546609193783,
+                "updates": 4556
+              },
+              {
+                "model": "F",
+                "p": 0.7132645397562835,
+                "updates": 4556
+              },
+              {
+                "model": "G",
+                "p": 0.7181400512744847,
+                "updates": 4556
+              },
+              {
+                "model": "H",
+                "p": 0.7162940952701462,
+                "updates": 4556
+              }
+            ],
+            "resistance": [
+              {
+                "model": "E",
+                "p": 0.7191333601977531,
+                "updates": 4556
+              },
+              {
+                "model": "F",
+                "p": 0.7241595888964643,
+                "updates": 4556
+              },
+              {
+                "model": "G",
+                "p": 0.7193475091017487,
+                "updates": 4556
+              },
+              {
+                "model": "H",
+                "p": 0.705710360643933,
+                "updates": 4556
+              }
+            ]
+          }
+        }
+      },
+      "historical_reference": {
+        "PART6_4_2_2_CONDITIONAL_TOUCH_20261202.json": {
+          "method": "Nearest forward/reverse existing causal levels; mature expanding counts, Beta(2,2) smoothing; baseline distance and alignment, then directional endpoint quadratic log price tangent sign, acceleration sign, 7d mean slope sign. Same origins, reused overlapping evaluation 2022 onward. Tangent coefficients endpoint derivative of trailing five equally spaced observations. No operational adoption.",
+          "metrics": {
+            "1": {
+              "n": 3387,
+              "metrics": [
+                {
+                  "brier": 0.15241138080029024,
+                  "accuracy": 0.8021848243283142
+                },
+                {
+                  "brier": 0.15296355712095155,
+                  "accuracy": 0.8021848243283142
+                },
+                {
+                  "brier": 0.15378501350029156,
+                  "accuracy": 0.8021848243283142
+                },
+                {
+                  "brier": 0.15499046568845157,
+                  "accuracy": 0.8018895777974608
+                }
+              ]
+            },
+            "7": {
+              "n": 3375,
+              "metrics": [
+                {
+                  "brier": 0.1327674176290319,
+                  "accuracy": 0.8097777777777778
+                },
+                {
+                  "brier": 0.1333074964914066,
+                  "accuracy": 0.8071111111111111
+                },
+                {
+                  "brier": 0.13426072085437188,
+                  "accuracy": 0.8038518518518518
+                },
+                {
+                  "brier": 0.13501225574829748,
+                  "accuracy": 0.8044444444444444
+                }
+              ]
+            },
+            "30": {
+              "n": 3329,
+              "metrics": [
+                {
+                  "brier": 0.10103530402326012,
+                  "accuracy": 0.8645238810453589
+                },
+                {
+                  "brier": 0.10140246273109287,
+                  "accuracy": 0.8645238810453589
+                },
+                {
+                  "brier": 0.10232682241954007,
+                  "accuracy": 0.8645238810453589
+                },
+                {
+                  "brier": 0.10246807400886372,
+                  "accuracy": 0.8576148993691799
+                }
+              ]
+            }
+          }
+        },
+        "PART6_4_2_3_FLOW_STRENGTH_20261202.json": {
+          "method": "Exact prior four conditional probability baselines replayed. Additional continuous target-direction signed net/volume and net/prior30 average volume scaled by 10 and clipped +/-5; spot 7/15d, futures 1/3/7d. Online logistic offset correction, matured labels only, learning rate .05/sqrt(1+steps/200), L2 .02. E=D+spot F=D+futures G=D+both H=A+both. Common complete cases. Majority comparator descriptive ex post. Prior evaluation reused, no independent test. Only touch, not timing/adverse.",
+          "metrics": {
+            "1": {
+              "n": 3387,
+              "metrics": [
+                {
+                  "brier": 0.15241138080029024,
+                  "accuracy": 0.8021848243283142,
+                  "bias": -0.018553095536534742
+                },
+                {
+                  "brier": 0.15296355712095155,
+                  "accuracy": 0.8021848243283142,
+                  "bias": -0.01719381053749776
+                },
+                {
+                  "brier": 0.15378501350029156,
+                  "accuracy": 0.8021848243283142,
+                  "bias": -0.015479623284928695
+                },
+                {
+                  "brier": 0.15499046568845157,
+                  "accuracy": 0.8018895777974608,
+                  "bias": -0.013238558873080942
+                },
+                {
+                  "brier": 0.15496966016136252,
+                  "accuracy": 0.8010038382049011,
+                  "bias": -0.013532697669027167
+                },
+                {
+                  "brier": 0.1550713498785194,
+                  "accuracy": 0.8012990847357544,
+                  "bias": -0.01327272218440537
+                },
+                {
+                  "brier": 0.15504188135550187,
+                  "accuracy": 0.8010038382049011,
+                  "bias": -0.013589805532829053
+                },
+                {
+                  "brier": 0.15242622753257123,
+                  "accuracy": 0.8021848243283142,
+                  "bias": -0.018928957086398097
+                }
+              ]
+            },
+            "7": {
+              "n": 3375,
+              "metrics": [
+                {
+                  "brier": 0.1327674176290319,
+                  "accuracy": 0.8097777777777778,
+                  "bias": -0.02270767413651658
+                },
+                {
+                  "brier": 0.1333074964914066,
+                  "accuracy": 0.8071111111111111,
+                  "bias": -0.023123783691915673
+                },
+                {
+                  "brier": 0.13426072085437188,
+                  "accuracy": 0.8038518518518518,
+                  "bias": -0.02464965673896178
+                },
+                {
+                  "brier": 0.13501225574829748,
+                  "accuracy": 0.8044444444444444,
+                  "bias": -0.02638405536764466
+                },
+                {
+                  "brier": 0.13511845654107538,
+                  "accuracy": 0.8053333333333333,
+                  "bias": -0.02627356795551115
+                },
+                {
+                  "brier": 0.13518779575980222,
+                  "accuracy": 0.8044444444444444,
+                  "bias": -0.026481612592481583
+                },
+                {
+                  "brier": 0.13525623303444004,
+                  "accuracy": 0.8062222222222222,
+                  "bias": -0.0264112013420025
+                },
+                {
+                  "brier": 0.13302522032619327,
+                  "accuracy": 0.8041481481481482,
+                  "bias": -0.022691257618116693
+                }
+              ]
+            },
+            "30": {
+              "n": 3329,
+              "metrics": [
+                {
+                  "brier": 0.10103530402326012,
+                  "accuracy": 0.8645238810453589,
+                  "bias": -0.022791402245812716
+                },
+                {
+                  "brier": 0.10140246273109287,
+                  "accuracy": 0.8645238810453589,
+                  "bias": -0.02463646134452375
+                },
+                {
+                  "brier": 0.10232682241954007,
+                  "accuracy": 0.8645238810453589,
+                  "bias": -0.028371711898075316
+                },
+                {
+                  "brier": 0.10246807400886372,
+                  "accuracy": 0.8576148993691799,
+                  "bias": -0.03373196353803516
+                },
+                {
+                  "brier": 0.1024613707671733,
+                  "accuracy": 0.8579152898768398,
+                  "bias": -0.033576575913437455
+                },
+                {
+                  "brier": 0.10262032278691685,
+                  "accuracy": 0.8582156803844998,
+                  "bias": -0.033726855329668105
+                },
+                {
+                  "brier": 0.10264434227131264,
+                  "accuracy": 0.8594172424151397,
+                  "bias": -0.03352833286064461
+                },
+                {
+                  "brier": 0.10127417976668235,
+                  "accuracy": 0.8645238810453589,
+                  "bias": -0.022539958652248785
+                }
+              ]
+            }
+          }
+        }
+      },
+      "reference_asof_eligible": false,
+      "blocker": "Exact original conditional feature buckets and mature probability replay not connected",
+      "diagnostic_unconditional_touch": {
+        "1": {
+          "-1": {
+            "n": 2413,
+            "hits": 828,
+            "p": 0.3434009102192801
+          },
+          "1": {
+            "n": 2216,
+            "hits": 813,
+            "p": 0.36711711711711714
+          }
+        },
+        "7": {
+          "-1": {
+            "n": 2407,
+            "hits": 1455,
+            "p": 0.6043135628369971
+          },
+          "1": {
+            "n": 2210,
+            "hits": 1437,
+            "p": 0.6499548328816621
+          }
+        },
+        "30": {
+          "-1": {
+            "n": 2384,
+            "hits": 1793,
+            "p": 0.751675041876047
+          },
+          "1": {
+            "n": 2187,
+            "hits": 1705,
+            "p": 0.7790963030579644
+          }
+        }
+      },
+      "diagnostic_warning": "Unconditional nearest-level historical reference only; not original conditional probability or current target forecast.",
+      "distance_buckets": {
+        "support": "mid",
+        "resistance": "mid"
+      },
+      "distance_bucket_validation": {
+        "source": "PART4-5 and PART5-1 space derivative join",
+        "historical_counts": [
+          413,
+          149,
+          68,
+          61
+        ],
+        "recount": [
+          413,
+          149,
+          68,
+          61
+        ],
+        "scope": "PART4 forward distance 2025-01-01 to 2026-11-22; PART6 exact equivalence not yet certified"
+      },
+      "conditional_candidate_ABCD": {
+        "1": {
+          "support": [
+            {
+              "n": 501,
+              "hits": 51,
+              "p": 0.10495049504950495
+            },
+            {
+              "n": 246,
+              "hits": 19,
+              "p": 0.084
+            },
+            {
+              "n": 225,
+              "hits": 18,
+              "p": 0.08733624454148471
+            },
+            {
+              "n": 143,
+              "hits": 11,
+              "p": 0.08843537414965986
+            }
+          ],
+          "resistance": [
+            {
+              "n": 523,
+              "hits": 49,
+              "p": 0.0967741935483871
+            },
+            {
+              "n": 213,
+              "hits": 19,
+              "p": 0.0967741935483871
+            },
+            {
+              "n": 189,
+              "hits": 18,
+              "p": 0.10362694300518134
+            },
+            {
+              "n": 143,
+              "hits": 14,
+              "p": 0.10884353741496598
+            }
+          ]
+        },
+        "7": {
+          "support": [
+            {
+              "n": 496,
+              "hits": 217,
+              "p": 0.438
+            },
+            {
+              "n": 244,
+              "hits": 103,
+              "p": 0.42338709677419356
+            },
+            {
+              "n": 223,
+              "hits": 93,
+              "p": 0.4185022026431718
+            },
+            {
+              "n": 141,
+              "hits": 59,
+              "p": 0.4206896551724138
+            }
+          ],
+          "resistance": [
+            {
+              "n": 517,
+              "hits": 270,
+              "p": 0.5220729366602687
+            },
+            {
+              "n": 211,
+              "hits": 112,
+              "p": 0.5302325581395348
+            },
+            {
+              "n": 187,
+              "hits": 100,
+              "p": 0.5340314136125655
+            },
+            {
+              "n": 141,
+              "hits": 80,
+              "p": 0.5655172413793104
+            }
+          ]
+        },
+        "30": {
+          "support": [
+            {
+              "n": 488,
+              "hits": 348,
+              "p": 0.7113821138211383
+            },
+            {
+              "n": 242,
+              "hits": 172,
+              "p": 0.7073170731707317
+            },
+            {
+              "n": 221,
+              "hits": 157,
+              "p": 0.7066666666666667
+            },
+            {
+              "n": 139,
+              "hits": 100,
+              "p": 0.7132867132867133
+            }
+          ],
+          "resistance": [
+            {
+              "n": 511,
+              "hits": 364,
+              "p": 0.7106796116504854
+            },
+            {
+              "n": 211,
+              "hits": 144,
+              "p": 0.6790697674418604
+            },
+            {
+              "n": 187,
+              "hits": 129,
+              "p": 0.6858638743455497
+            },
+            {
+              "n": 141,
+              "hits": 103,
+              "p": 0.7241379310344828
+            }
+          ]
+        }
+      },
+      "conditional_candidate_warning": "Research reconstruction only: alignment is target versus observed trend, not certified original flow alignment; no operational selection.",
+      "conditional_candidate_EFGH": {
+        "1": {
+          "support": [
+            {
+              "model": "E",
+              "p": 0.0890614237224914,
+              "updates": 4614
+            },
+            {
+              "model": "F",
+              "p": 0.08838276506348346,
+              "updates": 4614
+            },
+            {
+              "model": "G",
+              "p": 0.08908923276913096,
+              "updates": 4614
+            },
+            {
+              "model": "H",
+              "p": 0.10576665323060655,
+              "updates": 4614
+            }
+          ],
+          "resistance": [
+            {
+              "model": "E",
+              "p": 0.10809493210023556,
+              "updates": 4614
+            },
+            {
+              "model": "F",
+              "p": 0.108906870618064,
+              "updates": 4614
+            },
+            {
+              "model": "G",
+              "p": 0.1080618942455046,
+              "updates": 4614
+            },
+            {
+              "model": "H",
+              "p": 0.09601997551160973,
+              "updates": 4614
+            }
+          ]
+        },
+        "7": {
+          "support": [
+            {
+              "model": "E",
+              "p": 0.4164397339711987,
+              "updates": 4602
+            },
+            {
+              "model": "F",
+              "p": 0.4209364602506385,
+              "updates": 4602
+            },
+            {
+              "model": "G",
+              "p": 0.41662383400938036,
+              "updates": 4602
+            },
+            {
+              "model": "H",
+              "p": 0.43470951723352813,
+              "updates": 4602
+            }
+          ],
+          "resistance": [
+            {
+              "model": "E",
+              "p": 0.5698030288618653,
+              "updates": 4602
+            },
+            {
+              "model": "F",
+              "p": 0.5652684167842931,
+              "updates": 4602
+            },
+            {
+              "model": "G",
+              "p": 0.5696173324208677,
+              "updates": 4602
+            },
+            {
+              "model": "H",
+              "p": 0.5254100722619996,
+              "updates": 4602
+            }
+          ]
+        },
+        "30": {
+          "support": [
+            {
+              "model": "E",
+              "p": 0.7183546609193783,
+              "updates": 4556
+            },
+            {
+              "model": "F",
+              "p": 0.7132645397562835,
+              "updates": 4556
+            },
+            {
+              "model": "G",
+              "p": 0.7181400512744847,
+              "updates": 4556
+            },
+            {
+              "model": "H",
+              "p": 0.7162940952701462,
+              "updates": 4556
+            }
+          ],
+          "resistance": [
+            {
+              "model": "E",
+              "p": 0.7191333601977531,
+              "updates": 4556
+            },
+            {
+              "model": "F",
+              "p": 0.7241595888964643,
+              "updates": 4556
+            },
+            {
+              "model": "G",
+              "p": 0.7193475091017487,
+              "updates": 4556
+            },
+            {
+              "model": "H",
+              "p": 0.705710360643933,
+              "updates": 4556
+            }
+          ]
+        }
+      },
+      "candidate_replay_metrics": {
+        "1": {
+          "A": {
+            "n": 3391,
+            "accuracy": 0.8024181657328222,
+            "brier": 0.15224368773911495,
+            "yes": 1838,
+            "bias": -0.01841188647207198
+          },
+          "B": {
+            "n": 3391,
+            "accuracy": 0.8024181657328222,
+            "brier": 0.1527962111319299,
+            "yes": 1838,
+            "bias": -0.017050975332180307
+          },
+          "C": {
+            "n": 3391,
+            "accuracy": 0.8024181657328222,
+            "brier": 0.15362995128173268,
+            "yes": 1838,
+            "bias": -0.015294060602963728
+          },
+          "D": {
+            "n": 3391,
+            "accuracy": 0.8021232674727219,
+            "brier": 0.15483631865439992,
+            "yes": 1838,
+            "bias": -0.013051290622336667
+          },
+          "E": {
+            "n": 3391,
+            "accuracy": 0.8012385726924212,
+            "brier": 0.15481582317734172,
+            "yes": 1838,
+            "bias": -0.013344697900145239
+          },
+          "F": {
+            "n": 3391,
+            "accuracy": 0.8015334709525214,
+            "brier": 0.15491707009600644,
+            "yes": 1838,
+            "bias": -0.013085355513541503
+          },
+          "G": {
+            "n": 3391,
+            "accuracy": 0.8012385726924212,
+            "brier": 0.15488799018042798,
+            "yes": 1838,
+            "bias": -0.013401782252908194
+          },
+          "H": {
+            "n": 3391,
+            "accuracy": 0.8024181657328222,
+            "brier": 0.15225862507462118,
+            "yes": 1838,
+            "bias": -0.018786976862530422
+          }
+        },
+        "7": {
+          "A": {
+            "n": 3379,
+            "accuracy": 0.8094110683634211,
+            "brier": 0.13304423008759753,
+            "yes": 2552,
+            "bias": -0.021999429350210202
+          },
+          "B": {
+            "n": 3379,
+            "accuracy": 0.8067475584492453,
+            "brier": 0.1335781241852248,
+            "yes": 2552,
+            "bias": -0.022418981280281962
+          },
+          "C": {
+            "n": 3379,
+            "accuracy": 0.8034921574430305,
+            "brier": 0.13452993219535464,
+            "yes": 2552,
+            "bias": -0.023942867649378762
+          },
+          "D": {
+            "n": 3379,
+            "accuracy": 0.8040840485350695,
+            "brier": 0.13530155706392685,
+            "yes": 2552,
+            "bias": -0.025657572195489056
+          },
+          "E": {
+            "n": 3379,
+            "accuracy": 0.8046759396271086,
+            "brier": 0.13540904655969618,
+            "yes": 2552,
+            "bias": -0.025542598287590274
+          },
+          "F": {
+            "n": 3379,
+            "accuracy": 0.8040840485350695,
+            "brier": 0.13547661730290445,
+            "yes": 2552,
+            "bias": -0.025757245501035895
+          },
+          "G": {
+            "n": 3379,
+            "accuracy": 0.8055637762651672,
+            "brier": 0.13554670422041298,
+            "yes": 2552,
+            "bias": -0.025681079827589666
+          },
+          "H": {
+            "n": 3379,
+            "accuracy": 0.80378810298905,
+            "brier": 0.1333022736917661,
+            "yes": 2552,
+            "bias": -0.021979606644583673
+          }
+        },
+        "30": {
+          "A": {
+            "n": 3333,
+            "accuracy": 0.8640864086408641,
+            "brier": 0.10111877787995416,
+            "yes": 2863,
+            "bias": -0.023145931477930856
+          },
+          "B": {
+            "n": 3333,
+            "accuracy": 0.8640864086408641,
+            "brier": 0.10148415522708984,
+            "yes": 2863,
+            "bias": -0.02498811462048779
+          },
+          "C": {
+            "n": 3333,
+            "accuracy": 0.8640864086408641,
+            "brier": 0.10241413712024958,
+            "yes": 2863,
+            "bias": -0.028729865908551148
+          },
+          "D": {
+            "n": 3333,
+            "accuracy": 0.8571857185718572,
+            "brier": 0.1025402392578722,
+            "yes": 2863,
+            "bias": -0.034068664058710216
+          },
+          "E": {
+            "n": 3333,
+            "accuracy": 0.8574857485748575,
+            "brier": 0.10255254689991386,
+            "yes": 2863,
+            "bias": -0.03392631262109512
+          },
+          "F": {
+            "n": 3333,
+            "accuracy": 0.8577857785778578,
+            "brier": 0.10268898628752993,
+            "yes": 2863,
+            "bias": -0.034061229975307535
+          },
+          "G": {
+            "n": 3333,
+            "accuracy": 0.858985898589859,
+            "brier": 0.1027319659634154,
+            "yes": 2863,
+            "bias": -0.03387415049961951
+          },
+          "H": {
+            "n": 3333,
+            "accuracy": 0.8640864086408641,
+            "brier": 0.10137422043048222,
+            "yes": 2863,
+            "bias": -0.022905247045128363
+          }
+        }
+      },
+      "boundary_audit": {},
+      "flow_model_warning": "Provisional A/D alignment, strength normalization and online update order require original replay comparison; no operational selection.",
+      "original_target_file_schema": {
+        "method": "Existing causal +/-5 pivots, 180-day lookback, confirmation strictly before origin; both high/low pivots as candidate levels, sorted by distance; three nearest distinct levels per side for descriptive display only. Prior ATR from saved join. No future outcomes or new probability rule.",
+        "comparison": "{'n': 2132, 'agree': 2132}",
+        "latest": "{'date': '2026-11-29', 'close': 1656.21, 'atr': 103.6007142857143, 'up': [{'level': 1822.06, 'atr': 1.60085768851566, 'pct': 10.013826749023359, 'pivots': [{'date': '2026-08-01', 'type': 'low'}]}, {'level': 1833.4, 'atr': 1.710316393295689, 'pct': 10.698522530355458, 'pivots': [{'date': '2026-07-06', 'type': 'high'}]}, {'level': 1845.07, 'atr': 1.8229604042994727, 'pct': 11.403143321197184, 'pivots': [{'date': '2026-11-23', 'type': 'high'}]}], 'down': [{'level': 1538, 'atr': 1.1410152991223173, 'pct': -7.137379921628295, 'pivots': [{'date': '2026-11-21', 'type': 'low'}]}, {'level': 1512, 'atr': 1.391978819781993, 'pct': -8.707229155723006, 'pivots': [{'date': '2026-06-26', 'type': 'low'}]}, {'level': 1505.68, 'atr': 1.4529822601884979, 'pct': -9.08882327724141, 'pivots': [{'date': '2026-06-06', 'type': 'low'}]}], 'priorNearest': [1538, 1822.06]}",
+        "rows": {
+          "length": 2495,
+          "first": [
+            {
+              "date": "2020-01-31",
+              "close": 179.99,
+              "atr": 9.223571428571423,
+              "up": [],
+              "down": [
+                {
+                  "level": 179.5,
+                  "atr": 0.053124757995819186,
+                  "pct": -0.27223734651925513,
+                  "pivots": [
+                    {
+                      "date": "2020-01-18",
+                      "type": "high"
+                    }
+                  ]
+                },
+                {
+                  "level": 155.55,
+                  "atr": 2.6497328273832585,
+                  "pct": -13.578532140674483,
+                  "pivots": [
+                    {
+                      "date": "2020-01-24",
+                      "type": "low"
+                    }
+                  ]
+                }
+              ],
+              "priorNearest": [
+                null,
+                179.5
+              ]
+            },
+            {
+              "date": "2020-02-01",
+              "close": 183.6,
+              "atr": 9.07571428571428,
+              "up": [],
+              "down": [
+                {
+                  "level": 179.5,
+                  "atr": 0.4517550763418854,
+                  "pct": -2.2331154684095855,
+                  "pivots": [
+                    {
+                      "date": "2020-01-18",
+                      "type": "high"
+                    }
+                  ]
+                },
+                {
+                  "level": 155.55,
+                  "atr": 3.0906658271682668,
+                  "pct": -15.277777777777768,
+                  "pivots": [
+                    {
+                      "date": "2020-01-24",
+                      "type": "low"
+                    }
+                  ]
+                }
+              ],
+              "priorNearest": [
+                null,
+                179.5
+              ]
+            }
+          ],
+          "last": [
+            {
+              "date": "2026-11-29",
+              "close": 1656.21,
+              "atr": 103.6007142857143,
+              "up": [
+                {
+                  "level": 1822.06,
+                  "atr": 1.60085768851566,
+                  "pct": 10.013826749023359,
+                  "pivots": [
+                    {
+                      "date": "2026-08-01",
+                      "type": "low"
+                    }
+                  ]
+                },
+                {
+                  "level": 1833.4,
+                  "atr": 1.710316393295689,
+                  "pct": 10.698522530355458,
+                  "pivots": [
+                    {
+                      "date": "2026-07-06",
+                      "type": "high"
+                    }
+                  ]
+                },
+                {
+                  "level": 1845.07,
+                  "atr": 1.8229604042994727,
+                  "pct": 11.403143321197184,
+                  "pivots": [
+                    {
+                      "date": "2026-11-23",
+                      "type": "high"
+                    }
+                  ]
+                }
+              ],
+              "down": [
+                {
+                  "level": 1538,
+                  "atr": 1.1410152991223173,
+                  "pct": -7.137379921628295,
+                  "pivots": [
+                    {
+                      "date": "2026-11-21",
+                      "type": "low"
+                    }
+                  ]
+                },
+                {
+                  "level": 1512,
+                  "atr": 1.391978819781993,
+                  "pct": -8.707229155723006,
+                  "pivots": [
+                    {
+                      "date": "2026-06-26",
+                      "type": "low"
+                    }
+                  ]
+                },
+                {
+                  "level": 1505.68,
+                  "atr": 1.4529822601884979,
+                  "pct": -9.08882327724141,
+                  "pivots": [
+                    {
+                      "date": "2026-06-06",
+                      "type": "low"
+                    }
+                  ]
+                }
+              ],
+              "priorNearest": [
+                1538,
+                1822.06
+              ]
+            }
+          ]
+        }
+      },
+      "original_daily_target_audit": {
+        "counts": {
+          "dates": 2495,
+          "level_mismatch": 0,
+          "atr_mismatch": 0
+        },
+        "differences": [],
+        "labels": {
+          "1": {
+            "original": 1838,
+            "candidate": 1838,
+            "changed": []
+          },
+          "7": {
+            "original": 2552,
+            "candidate": 2552,
+            "changed": []
+          },
+          "30": {
+            "original": 2863,
+            "candidate": 2863,
+            "changed": []
+          }
+        }
+      },
+      "acceptance_run": 46775113874
+    },
+    "part7_filter_audit": {
+      "status": "HISTORICAL_SIGNAL_AUDIT_SKIPPED",
+      "historical_reference": {
+        "source": "STAGE3_TANGENT_OVERLAP_20261201.json",
+        "method": "Partial reconstructed price reaction comparator; funding change omitted; original spatial-slope rules not replayed; exploratory test-selected rules",
+        "asof_eligible": false,
+        "price_flow_rule_count": 106,
+        "space_lead_rule_count": 125,
+        "reaction_rule_count": 16,
+        "counts": {
+          "tangent": 60,
+          "reaction": 23,
+          "overlap": 15,
+          "union": 68,
+          "remaining": 57
+        }
+      }
+    },
+    "part7": {
+      "status": "PART2_TO_PART6_RECONSTRUCTED_INTEGRATION",
+      "part2_signal": null,
+      "last_part2_signal": {
+        "date": "2026-11-30",
+        "direction": 1
+      },
+      "part3_selected_diagnostics": null,
+      "part4_state": {
+        "direction": -1,
+        "confirmation_date": "2026-11-05",
+        "extreme_date": "2026-11-20",
+        "prior_atr14": 99.12785714285714,
+        "spot": {
+          "1": {
+            "buy": 199427.6357,
+            "sell": 197271.1882,
+            "cvd": 2156.4475000000093
+          },
+          "3": {
+            "buy": 506813.76050000003,
+            "sell": 504993.3737,
+            "cvd": 1820.3868000000075
+          },
+          "7": {
+            "buy": 1095521.0677,
+            "sell": 1073531.2858,
+            "cvd": 21989.78190000003
+          },
+          "15": {
+            "buy": 2652035.9575,
+            "sell": 2739833.6993,
+            "cvd": -87797.74179999999
+          }
+        },
+        "futures": {
+          "1": {
+            "buy": 2326451.858,
+            "sell": 2323095.063,
+            "cvd": 3356.795
+          },
+          "3": {
+            "buy": 6440708.771,
+            "sell": 6465684.976,
+            "cvd": -24976.205
+          },
+          "7": {
+            "buy": 14014934.9,
+            "sell": 13962453.093,
+            "cvd": 52481.807
+          },
+          "15": {
+            "buy": 35813462.029,
+            "sell": 36063884.569,
+            "cvd": -250422.54
+          }
+        },
+        "market_shape": {
+          "age": 26,
+          "log_move": 0.2966512389074735,
+          "displacement_atr": 6.621654330948527,
+          "velocity": 0.019885086482521075,
+          "acceleration": 0.11279038873427037,
+          "jerk": 0.12088424387607288,
+          "m3": -0.05261055429305833,
+          "m5": 0.04221367323912358,
+          "m7": 0.018158171018332583
+        },
+        "state_candidate": {
+          "state": "slowing",
+          "age": 26,
+          "m7_candidate": 0.018158171018332583,
+          "spot_net7_change_candidate": -101589.06810000006,
+          "spot15_imbalance": 0.01628335760848246,
+          "certified": false,
+          "provenance": "PART5_1_CURRENT_DATE_JOIN_20261201.json"
+        }
+      },
+      "part5_signal_assessment": {
+        "ewma_candidate": null,
+        "part3_spot_error_condition": null,
+        "part3_price_flow_diagnostics": null,
+        "part3_pair_diagnostics": null,
+        "error_correction": null,
+        "observed_reversal_today": false
+      },
+      "part5_touch_reactions": {
+        "source": "PART5_2_3_TOUCH_BREAK_LINK_20261201.json",
+        "events": []
+      },
+      "part5_flow_alignment": {
+        "spot": "nonaligned",
+        "futures": "nonaligned"
+      },
+      "part6_targets": {
+        "support": 1538.0,
+        "resistance": 1822.06
+      },
+      "part6_probabilities": {
+        "ABCD": {
+          "1": {
+            "support": [
+              {
+                "n": 501,
+                "hits": 51,
+                "p": 0.10495049504950495
+              },
+              {
+                "n": 246,
+                "hits": 19,
+                "p": 0.084
+              },
+              {
+                "n": 225,
+                "hits": 18,
+                "p": 0.08733624454148471
+              },
+              {
+                "n": 143,
+                "hits": 11,
+                "p": 0.08843537414965986
+              }
+            ],
+            "resistance": [
+              {
+                "n": 523,
+                "hits": 49,
+                "p": 0.0967741935483871
+              },
+              {
+                "n": 213,
+                "hits": 19,
+                "p": 0.0967741935483871
+              },
+              {
+                "n": 189,
+                "hits": 18,
+                "p": 0.10362694300518134
+              },
+              {
+                "n": 143,
+                "hits": 14,
+                "p": 0.10884353741496598
+              }
+            ]
+          },
+          "7": {
+            "support": [
+              {
+                "n": 496,
+                "hits": 217,
+                "p": 0.438
+              },
+              {
+                "n": 244,
+                "hits": 103,
+                "p": 0.42338709677419356
+              },
+              {
+                "n": 223,
+                "hits": 93,
+                "p": 0.4185022026431718
+              },
+              {
+                "n": 141,
+                "hits": 59,
+                "p": 0.4206896551724138
+              }
+            ],
+            "resistance": [
+              {
+                "n": 517,
+                "hits": 270,
+                "p": 0.5220729366602687
+              },
+              {
+                "n": 211,
+                "hits": 112,
+                "p": 0.5302325581395348
+              },
+              {
+                "n": 187,
+                "hits": 100,
+                "p": 0.5340314136125655
+              },
+              {
+                "n": 141,
+                "hits": 80,
+                "p": 0.5655172413793104
+              }
+            ]
+          },
+          "30": {
+            "support": [
+              {
+                "n": 488,
+                "hits": 348,
+                "p": 0.7113821138211383
+              },
+              {
+                "n": 242,
+                "hits": 172,
+                "p": 0.7073170731707317
+              },
+              {
+                "n": 221,
+                "hits": 157,
+                "p": 0.7066666666666667
+              },
+              {
+                "n": 139,
+                "hits": 100,
+                "p": 0.7132867132867133
+              }
+            ],
+            "resistance": [
+              {
+                "n": 511,
+                "hits": 364,
+                "p": 0.7106796116504854
+              },
+              {
+                "n": 211,
+                "hits": 144,
+                "p": 0.6790697674418604
+              },
+              {
+                "n": 187,
+                "hits": 129,
+                "p": 0.6858638743455497
+              },
+              {
+                "n": 141,
+                "hits": 103,
+                "p": 0.7241379310344828
+              }
+            ]
+          }
+        },
+        "EFGH": {
+          "1": {
+            "support": [
+              {
+                "model": "E",
+                "p": 0.0890614237224914,
+                "updates": 4614
+              },
+              {
+                "model": "F",
+                "p": 0.08838276506348346,
+                "updates": 4614
+              },
+              {
+                "model": "G",
+                "p": 0.08908923276913096,
+                "updates": 4614
+              },
+              {
+                "model": "H",
+                "p": 0.10576665323060655,
+                "updates": 4614
+              }
+            ],
+            "resistance": [
+              {
+                "model": "E",
+                "p": 0.10809493210023556,
+                "updates": 4614
+              },
+              {
+                "model": "F",
+                "p": 0.108906870618064,
+                "updates": 4614
+              },
+              {
+                "model": "G",
+                "p": 0.1080618942455046,
+                "updates": 4614
+              },
+              {
+                "model": "H",
+                "p": 0.09601997551160973,
+                "updates": 4614
+              }
+            ]
+          },
+          "7": {
+            "support": [
+              {
+                "model": "E",
+                "p": 0.4164397339711987,
+                "updates": 4602
+              },
+              {
+                "model": "F",
+                "p": 0.4209364602506385,
+                "updates": 4602
+              },
+              {
+                "model": "G",
+                "p": 0.41662383400938036,
+                "updates": 4602
+              },
+              {
+                "model": "H",
+                "p": 0.43470951723352813,
+                "updates": 4602
+              }
+            ],
+            "resistance": [
+              {
+                "model": "E",
+                "p": 0.5698030288618653,
+                "updates": 4602
+              },
+              {
+                "model": "F",
+                "p": 0.5652684167842931,
+                "updates": 4602
+              },
+              {
+                "model": "G",
+                "p": 0.5696173324208677,
+                "updates": 4602
+              },
+              {
+                "model": "H",
+                "p": 0.5254100722619996,
+                "updates": 4602
+              }
+            ]
+          },
+          "30": {
+            "support": [
+              {
+                "model": "E",
+                "p": 0.7183546609193783,
+                "updates": 4556
+              },
+              {
+                "model": "F",
+                "p": 0.7132645397562835,
+                "updates": 4556
+              },
+              {
+                "model": "G",
+                "p": 0.7181400512744847,
+                "updates": 4556
+              },
+              {
+                "model": "H",
+                "p": 0.7162940952701462,
+                "updates": 4556
+              }
+            ],
+            "resistance": [
+              {
+                "model": "E",
+                "p": 0.7191333601977531,
+                "updates": 4556
+              },
+              {
+                "model": "F",
+                "p": 0.7241595888964643,
+                "updates": 4556
+              },
+              {
+                "model": "G",
+                "p": 0.7193475091017487,
+                "updates": 4556
+              },
+              {
+                "model": "H",
+                "p": 0.705710360643933,
+                "updates": 4556
+              }
+            ]
+          }
+        }
+      },
+      "final_prediction": {
+        "decision": "indeterminate",
+        "reason": "insufficient_or_conflicting_evidence",
+        "observed_direction": -1,
+        "candidate_direction": null,
+        "flow_conflict": true,
+        "provenance": "LIMITED_RECONSTRUCTION"
+      }
+    }
+  },
+  "automatic_collection_verification": {
+    "actions_run": 46817546612,
+    "event": "existing Cron workflow_dispatch",
+    "conclusion": "success",
+    "collector_code_commit": "c3d25d0595aaa2255461a817f90ff88d2da3f14a",
+    "snapshot_commit": "57b102e6a9b9c1e94431378066044c1ca7481bee",
+    "daily_step": "Already complete through 2026-12-01 UTC; no new archive requests.",
+    "spot_snapshot": {
+      "checked_utc": "2026-12-02T05:30:11.448509+00:00",
+      "binance": {
+        "status": "VERIFIED_COMPLETED_5M",
+        "source": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m&limit=3",
+        "symbol": "ETHUSDT",
+        "open_epoch_ms": 1796189100000,
+        "end_exclusive_epoch_ms": 1796189400000,
+        "taker_buy_eth": "253.02980000",
+        "taker_sell_eth": "262.36280000",
+        "net_eth": "-9.33300000"
+      },
+      "kraken": {
+        "status": "SAMPLE_SPANS_WINDOW",
+        "source": "https://api.kraken.com/0/public/Trades?pair=ETHUSD",
+        "symbol": "XETHZUSD",
+        "cursor": "1796189407390385054",
+        "open_epoch_ms": 1796189100000,
+        "end_exclusive_epoch_ms": 1796189400000,
+        "sample_oldest_epoch_ms": "1796186607621.4716000",
+        "sample_newest_epoch_ms": "1796189407390.3852000",
+        "continuous_coverage_verified": false,
+        "window_trade_count": 122,
+        "taker_buy_eth": "13.80856955",
+        "taker_sell_eth": "23.55552629",
+        "net_eth": "-9.74695674"
+      }
+    },
+    "shared_usdm_snapshot": {
+      "exchange": "Binance USD-M",
+      "symbol": "ETHUSDT",
+      "collected_epoch_ms": 1796189414266,
+      "open_interest": {
+        "epoch_ms": 1796189398240,
+        "eth": "2541515.748",
+        "source": "https://fapi.binance.com/fapi/v1/openInterest?symbol=ETHUSDT",
+        "transport": "cron-job.org saved response",
+        "cron_job_id": 8738287,
+        "cron_execution_id": "8738287-2-11-265",
+        "cron_executed_at_epoch": 1796189400
+      },
+      "funding": {
+        "epoch_ms": 1796169600000,
+        "rate": "0.00005981",
+        "source": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&limit=3",
+        "transport": "cron-job.org saved response",
+        "cron_job_id": 8946770,
+        "cron_execution_id": "8946770-2-11-241",
+        "cron_executed_at_epoch": 1796187600,
+        "funding_checked_epoch_ms": 1796187620871,
+        "funding_cache_reused": true
+      },
+      "futures_cvd_5m": {
+        "open_epoch_ms": 1796189100000,
+        "end_exclusive_epoch_ms": 1796189400000,
+        "taker_buy_eth": "3146.566",
+        "taker_sell_eth": "3956.791",
+        "net_eth": "-810.225",
+        "source": "https://fapi.binance.com/fapi/v1/klines?symbol=ETHUSDT&interval=5m&limit=3",
+        "transport": "cron-job.org saved response",
+        "cron_job_id": 8946772,
+        "cron_execution_id": "8946772-2-11-266",
+        "cron_executed_at_epoch": 1796189400
+      }
+    },
+    "next_midnight": "Future publication at UTC midnight is dependent on source availability and dispatch time. Retry quarter-hourly until complete."
+  }
+}
