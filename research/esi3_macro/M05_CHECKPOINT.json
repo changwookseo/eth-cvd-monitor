@@ -1,0 +1,56 @@
+{
+  "stage": "M05",
+  "status": "VALIDATED_EXPLORATORY_REUSED_SAMPLE",
+  "input_commit": "74af01e0418e852917db397c5b20cc188eb7b516",
+  "results_commit": "eeb0c0392b2d210db78029f58d6ddf174f66524e",
+  "remote_replay": "Five tests passed and five JSON SHA-256 values matched after regeneration.",
+  "method": "m05_conditional/README.md",
+  "inputs": "m05_conditional/input_manifest.json",
+  "calibration": "m05_conditional/calibration.json",
+  "results": "m05_conditional/results.json",
+  "paired_rows": "m05_conditional/comparison_rows.json",
+  "hashes": "m05_conditional/results.sha256",
+  "execution_log": "m05_conditional/execution.log",
+  "cohort": {
+    "train": 54,
+    "validation": 37,
+    "purged": 5
+  },
+  "new_out_of_sample_n": 0,
+  "m04_always_on_comparison_preserved": {
+    "baseline_brier": 0.2703499519987662,
+    "augmented_brier": 0.32105088687296063,
+    "delta_brier_ci95": [
+      0.02886581808744586,
+      0.07612707476577019
+    ]
+  },
+  "a_to_h": {
+    "artifact_id": 15518063856,
+    "workflow_run_id": 46709147274,
+    "archive_origins": [
+      "2026-11-29"
+    ],
+    "distinct_origin_count": 1,
+    "last_eth_close_boundary": "2026-12-02T00:00:00+00:00",
+    "outcome_window_mature_by_horizon": {
+      "1": true,
+      "7": false,
+      "30": false
+    },
+    "verified_rowwise_historical_probability_panel": false,
+    "trainable_and_validatable_same_target_origin_count": 0,
+    "paired_brier_delta": null,
+    "status": "insufficient_a_to_h_rowwise_archival_evidence",
+    "aggregate_historical_audit_present": true
+  },
+  "adoption": {
+    "A": "reject_price_and_probability_candidate",
+    "B": "reject_price_and_probability_candidate",
+    "C": "reject_price_and_probability_candidate",
+    "D": "reject_price_and_probability_candidate",
+    "E": "retain_as_unvalidated_research_annotation_only",
+    "F": "retain_as_unvalidated_research_annotation_only"
+  },
+  "next": "Wait for user direction before M06. Price and probability candidates A\u2013D rejected for this cohort. E/F are research annotations only."
+}
