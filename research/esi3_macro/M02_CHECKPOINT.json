@@ -1,0 +1,25 @@
+{
+  "stage": "M02",
+  "status": "PARTIAL_POINT_IN_TIME_VERIFIED",
+  "window_start": "2026-06-05",
+  "window_end_inclusive": "2026-12-01",
+  "window_days": 180,
+  "source_window_rule": {
+    "base_sha": "aaf637ec879dec6814032c125e99783fe1cc613a",
+    "last_closed_day": "research/esi3/data/completed_daily_audit.json",
+    "lookback_rule": "eth_180d_collect.py",
+    "separate_run_id_confirmed": false
+  },
+  "manifest": "m02_collection/manifest.json",
+  "results": "m02_collection/validation_results.json",
+  "collection_log": "m02_collection/collection.log",
+  "validation_log": "m02_collection/validation.log",
+  "pending": [
+    "point-in-time DXY and ETF flow vintage/publication evidence",
+    "actual availability of Coinbase technical warm-up and evaluation bars",
+    "BOJ publication timing and contemporaneous expectations",
+    "geopolitical event selection and as-of publication evidence",
+    "source-specific holiday vs unexplained daily blanks and delayed terminal observations"
+  ],
+  "next": "Resume unresolved M02 input verification. Wait before starting M03."
+}
