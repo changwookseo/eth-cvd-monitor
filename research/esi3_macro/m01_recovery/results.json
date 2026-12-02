@@ -1,0 +1,172 @@
+{
+  "recovered_cases": [
+    {
+      "original_case": {
+        "case": "old but labeled verified",
+        "key": "us10y",
+        "sample": {
+          "source": "https://fred.stlouisfed.org/series/DGS10",
+          "observed_at": "2020-01-01T00:00:00Z",
+          "published_at": "2020-01-02T00:00:00Z",
+          "fetched_at": "2026-12-02T06:40:07Z",
+          "value": 4.93,
+          "unit": "percent",
+          "status": "VERIFIED"
+        },
+        "expected_accepted": false,
+        "actual_accepted": true,
+        "passed": false,
+        "rejection": null
+      },
+      "blocked": true,
+      "reason": "stale data"
+    },
+    {
+      "original_case": {
+        "case": "numeric string",
+        "key": "us10y",
+        "sample": {
+          "source": "https://fred.stlouisfed.org/series/DGS10",
+          "observed_at": "2026-12-01T04:59:59+00:00",
+          "published_at": "2026-12-01T21:16:00+00:00",
+          "fetched_at": "2026-12-02T06:40:07Z",
+          "value": "4.93",
+          "unit": "percent",
+          "status": "VERIFIED"
+        },
+        "expected_accepted": false,
+        "actual_accepted": true,
+        "passed": false,
+        "rejection": null
+      },
+      "blocked": true,
+      "reason": "finite numeric value required"
+    },
+    {
+      "original_case": {
+        "case": "boolean",
+        "key": "us10y",
+        "sample": {
+          "source": "https://fred.stlouisfed.org/series/DGS10",
+          "observed_at": "2026-12-01T04:59:59+00:00",
+          "published_at": "2026-12-01T21:16:00+00:00",
+          "fetched_at": "2026-12-02T06:40:07Z",
+          "value": true,
+          "unit": "percent",
+          "status": "VERIFIED"
+        },
+        "expected_accepted": false,
+        "actual_accepted": true,
+        "passed": false,
+        "rejection": null
+      },
+      "blocked": true,
+      "reason": "finite numeric value required"
+    },
+    {
+      "original_case": {
+        "case": "non-string source",
+        "key": "us10y",
+        "sample": {
+          "source": 5,
+          "observed_at": "2026-12-01T04:59:59+00:00",
+          "published_at": "2026-12-01T21:16:00+00:00",
+          "fetched_at": "2026-12-02T06:40:07Z",
+          "value": 4.93,
+          "unit": "percent",
+          "status": "VERIFIED"
+        },
+        "expected_accepted": false,
+        "actual_accepted": true,
+        "passed": false,
+        "rejection": null
+      },
+      "blocked": true,
+      "reason": "unverified or invalid record"
+    },
+    {
+      "original_case": {
+        "case": "nested excluded data and unsupported timeframe",
+        "key": "rsi",
+        "sample": {
+          "source": "https://fred.stlouisfed.org/series/DGS10",
+          "observed_at": "2026-12-01T04:59:59+00:00",
+          "published_at": "2026-12-01T21:16:00+00:00",
+          "fetched_at": "2026-12-02T06:40:07Z",
+          "value": {
+            "timeframe": "1h",
+            "rsi": 60,
+            "oi": 1
+          },
+          "unit": "index",
+          "status": "VERIFIED"
+        },
+        "expected_accepted": false,
+        "actual_accepted": true,
+        "passed": false,
+        "rejection": null
+      },
+      "blocked": true,
+      "reason": "technical timeframe must be 1d or 1w"
+    },
+    {
+      "original_case": {
+        "case": "duplicate JSON member last wins",
+        "sample_json": "{\"us10y\":{\"source\": \"https://fred.stlouisfed.org/series/DGS10\", \"observed_at\": \"2026-12-01T04:59:59+00:00\", \"published_at\": \"2026-12-01T21:16:00+00:00\", \"fetched_at\": \"2026-12-02T06:40:07Z\", \"value\": 4.93, \"unit\": \"percent\", \"status\": \"VERIFIED\"},\"us10y\":{\"source\": \"https://fred.stlouisfed.org/series/DGS10\", \"observed_at\": \"2026-12-01T04:59:59+00:00\", \"published_at\": \"2026-12-01T21:16:00+00:00\", \"fetched_at\": \"2026-12-02T06:40:07Z\", \"value\": 5, \"unit\": \"percent\", \"status\": \"VERIFIED\"}}",
+        "expected_accepted": false,
+        "actual_accepted": true,
+        "accepted_record": {
+          "source": "https://fred.stlouisfed.org/series/DGS10",
+          "observed_at": "2026-12-01T04:59:59+00:00",
+          "published_at": "2026-12-01T21:16:00+00:00",
+          "fetched_at": "2026-12-02T06:40:07Z",
+          "value": 5,
+          "unit": "percent",
+          "status": "VERIFIED"
+        },
+        "passed": false
+      },
+      "blocked": true,
+      "reason": "duplicate JSON member: us10y"
+    }
+  ],
+  "tests": [
+    "test_m01_context.GateTests.test_gate",
+    "test_m01_recovery.RecoveryTests.test_all_six_saved_failures",
+    "test_m01_recovery.RecoveryTests.test_historical_exact_vintage_and_capture",
+    "test_m01_recovery.RecoveryTests.test_nonfinite_and_invalid_values",
+    "test_m01_recovery.RecoveryTests.test_real_sample_and_all_freshness_boundaries"
+  ],
+  "tests_ran": 5,
+  "failures": [],
+  "stored_market_sample": {
+    "baseline": {},
+    "external_context": {
+      "us10y": {
+        "source": "https://fred.stlouisfed.org/series/DGS10",
+        "observed_at": "2026-12-01T04:59:59+00:00",
+        "published_at": "2026-12-01T21:16:00+00:00",
+        "fetched_at": "2026-12-02T06:40:07Z",
+        "value": 4.93,
+        "unit": "percent",
+        "status": "VERIFIED"
+      }
+    },
+    "rejected": {},
+    "missing": [
+      "boj",
+      "dxy",
+      "eth_etf",
+      "fed",
+      "geopolitics",
+      "macd",
+      "oil",
+      "rsi",
+      "sma",
+      "us_economic",
+      "usdjpy"
+    ],
+    "interpretation_policy": "default deny; no writes to baseline; technical indicators descriptive only; no score or probability adjustment; BOJ expected policy neutral unless surprise and reaction verified",
+    "probability_adjustment": null
+  }
+}

@@ -31,5 +31,32 @@
     "UNAVAILABLE"
   ],
   "policy": "default deny; no writes to baseline; technical indicators descriptive only; no score or probability adjustment; BOJ expected policy neutral unless surprise and reaction verified",
-  "next": "M02"
+  "next": "M02",
+  "freshness": {
+    "fed": 1344,
+    "us_economic": 1080,
+    "us10y": 120,
+    "dxy": 120,
+    "boj": 1680,
+    "usdjpy": 240,
+    "oil": 240,
+    "geopolitics": 168,
+    "eth_etf": 120,
+    "rsi": {
+      "1d": 48,
+      "1w": 192
+    },
+    "macd": {
+      "1d": 48,
+      "1w": 192
+    },
+    "sma": {
+      "1d": 48,
+      "1w": 192
+    }
+  },
+  "freshness_unit": "elapsed hours at evaluation cutoff; limits are inclusive research defaults",
+  "freshness_anchor": "published_at for fed, us_economic, boj, geopolitics; observed_at otherwise",
+  "historical_policy": "Require exact-vintage archive URL, vintage ID, and source SHA-256 in publication_evidence. Collectors must verify the evidence against source bytes and carry the release time of that vintage as published_at. fetched_at can follow the replay cutoff only in explicit historical mode. Current revised tables are not publication evidence.",
+  "input_policy": "Pass raw JSON through load_records (or directly to combine) to reject duplicate members before decoding. A Python dict must already be deduplicated by its producer."
 }

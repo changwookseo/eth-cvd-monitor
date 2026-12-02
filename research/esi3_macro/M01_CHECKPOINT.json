@@ -1,6 +1,6 @@
 {
   "stage": "M01",
-  "status": "IMPLEMENTED_READBACK_VERIFIED_TEST_PENDING",
+  "status": "VALIDATED",
   "files": [
     "M01_INPUT_CONTRACT.json",
     "m01_context.py",
@@ -11,11 +11,14 @@
     "ab7ab4c6b27e90cbd0141a86098185ea35069104",
     "91e7511cfcb0b3998c039bf42b62b55bb1baf2c0"
   ],
-  "execution": "python -m unittest test_m01_context.py from research/esi3_macro",
+  "execution": "python m01_recovery/verify.py",
   "limitations": [
-    "Python test not executed in this turn",
-    "No live source records or report rendering yet",
-    "Record schema and freshness/series granularity need validation before M02 production use"
+    "Historical provenance must be checked by collectors against the archived exact vintage.",
+    "Freshness caps are research defaults, not proof of a source-specific holiday or release schedule."
   ],
-  "next": "Execute saved tests and validate real input schema before M02"
+  "next": "M02 historical collection and point-in-time verification",
+  "results": "m01_recovery/results.json",
+  "log": "m01_recovery/execution.log",
+  "recovered_prior_failures": 6,
+  "tests_passed": 5
 }
