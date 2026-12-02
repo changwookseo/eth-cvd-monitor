@@ -33,7 +33,7 @@ else
     printf 'verified_evidence_inbox=unconfigured\n' >>"$log"
 fi
 python3 "$area/official_feeds.py" >>"$log" 2>&1
-python3 "$area/collect.py" collect --repo "$PWD" >>"$log" 2>&1
+python3 "$area/collect.py" collect --daily-research --repo "$PWD" >>"$log" 2>&1
 python3 "$area/collect.py" audit >>"$log" 2>&1
 git add -- "$area/ledger"
 if git diff --cached --quiet; then

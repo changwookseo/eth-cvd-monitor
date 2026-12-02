@@ -55,9 +55,12 @@ def validate(kind, meta, seen):
         origin = timestamp(meta["origin_at"])
         cutoff = timestamp(meta["input_cutoff_at"])
         generated = timestamp(meta["generated_at"])
-        if (not origin <= cutoff <= generated <= seen or meta.get("provenance") != "original"
-                or not meta.get("original_qualification_evidence")):
-            reject("only verified original forecast envelopes are eligible")
+        original = meta.get("provenance") == "original" and meta.get("original_qualification_evidence")
+        research = (meta.get("provenance") == "macro_research_limited"
+                    and meta.get("publication_commit") and meta.get("first_remote_verified_at")
+                    and generated <= timestamp(meta["first_remote_verified_at"]) <= seen)
+        if not origin <= cutoff <= generated <= seen or not (original or research):
+            reject("forecast qualification or chronology is invalid")
         keys = set()
         for item in meta["targets"]:
             k = (item["target_id"], item["definition_id"], item["horizon_days"])
@@ -220,6 +223,7 @@ class Store:
                 origin = timestamp(row["meta"]["origin_at"])
                 if origin == midnight(origin):
                     daily_issued.append({"forecast_id": row["id"], "slot": origin.isoformat(),
+                                         "provenance": row["meta"].get("provenance"),
                                          "first_seen_at": row["first_seen_at"],
                                          "first_seen_after_slot": timestamp(row["first_seen_at"]) > origin})
         waiting = [
@@ -244,7 +248,10 @@ class Store:
                           if row["meta"].get(k))
             return max(clocks) < at if strict else max(clocks) <= at
 
-        match = [r for r in receipts if r["kind"] == "forecast" and available(r)]
+        eligible = [r for r in receipts if r["kind"] == "forecast" and available(r)]
+        match = [r for r in eligible if r["meta"].get("provenance") == "original"]
+        research = max((r for r in eligible if r["meta"].get("provenance") == "macro_research_limited"),
+                       key=lambda row: (timestamp(row["meta"]["origin_at"]), row["first_seen_at"]), default=None)
         previous = max(match, key=lambda r: (timestamp(r["meta"]["origin_at"]), r["first_seen_at"]), default=None)
         anchor = midnight(at) if name == "daily_09_kst" else at
         # A daily output must represent the report's exact nominal daily origin.
@@ -280,6 +287,7 @@ class Store:
                 "eth_only_forecast_id": comparison["id"] if comparison else None,
                 "macro_auxiliary": {"same_forecast_id": comparison["id"] if comparison else None,
                                     "event_evidence_ids_asof": [r["id"] for r in history]},
+                **({"macro_research_baseline_id": research["id"]} if research else {}),
                 "market_observations": {source: {"receipt_id": r[1], "age_seconds": (at-r[0]).total_seconds()}
                                         for source,r in market.items()},
                 **({"raw_market_response": response} if response is not None else {})}
@@ -301,7 +309,7 @@ class Store:
             if len(body) != row["size"] or digest(body) != row["sha256"]:
                 reject("archive digest mismatch")
         for slot in self.rows("slots"):
-            ids = [slot["forecast_id"], slot["prior_forecast_id"], *slot["macro_auxiliary"]["event_evidence_ids_asof"],
+            ids = [slot["forecast_id"], slot["prior_forecast_id"], slot.get("macro_research_baseline_id"), *slot["macro_auxiliary"]["event_evidence_ids_asof"],
                    *(m["receipt_id"] for m in slot["market_observations"].values())]
             reaction = slot.get("raw_market_response", {}).get("matched_raw_observations", {})
             ids.extend(ident for link in reaction.values() for ident in (link["before_id"], link["after_id"]))

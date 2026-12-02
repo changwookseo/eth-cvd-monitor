@@ -18,7 +18,7 @@ def import_packets(store, inbox):
         payload = path.with_suffix(".payload").read_bytes()
         if digest(payload) != packet["sha256"]:
             raise ValueError(f"{path.name}: payload digest mismatch")
-        if kind == "forecast" and not (meta.get("published_at") and meta.get("source_commit")
+        if kind == "forecast" and not (meta.get("provenance") == "original" and meta.get("published_at") and meta.get("source_commit")
                                        and meta.get("publication_evidence")):
             raise ValueError(f"{path.name}: original publication timestamp and commit required")
         if kind == "event" and meta["event_type"] == "breaking" and not meta.get("release_at"):

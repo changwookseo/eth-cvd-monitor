@@ -78,6 +78,8 @@ def observe_branch(store, repo):
         key, added = store.capture(kind, payload, meta, now())
         print(json.dumps({"path": path, "commit": commit, "kind": kind, "receipt": key, "created": added}))
 
+    return commit
+
 
 def archived_report(store, archive, metadata):
     artifact, = json.loads(Path(metadata).read_bytes())["artifacts"]
@@ -154,6 +156,7 @@ def main():
     commands = cli.add_subparsers(dest="command", required=True)
     collect = commands.add_parser("collect")
     collect.add_argument("--repo", type=Path, default=HERE.parents[2])
+    collect.add_argument("--daily-research", action="store_true")
     commands.add_parser("audit")
     commands.add_parser("seal")
     arc = commands.add_parser("archive-report")
@@ -170,7 +173,13 @@ def main():
     store = Store(args.store)
     with store.locked():
         if args.command == "collect":
-            observe_branch(store, args.repo)
+            upstream = observe_branch(store, args.repo)
+            if args.daily_research:
+                from daily_supply.produce import daily
+                try:
+                    daily(store, args.repo.resolve(), upstream, now)
+                except (ValueError, TypeError, KeyError, OSError, subprocess.SubprocessError) as error:
+                    print(json.dumps({"research_daily": "blocked", "reason": str(error)}))
             seed_calendar(store, now())
             fetch_due_statement(store, now())
         elif args.command == "archive-report":
