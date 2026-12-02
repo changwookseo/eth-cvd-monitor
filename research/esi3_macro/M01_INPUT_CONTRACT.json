@@ -1,0 +1,35 @@
+{
+  "stage": "M01",
+  "base_sha": "aaf637ec879dec6814032c125e99783fe1cc613a",
+  "allowed": {
+    "fed": "policy",
+    "us_economic": "release",
+    "us10y": "percent",
+    "dxy": "index",
+    "boj": "policy",
+    "usdjpy": "JPY/USD",
+    "oil": "USD/barrel",
+    "geopolitics": "event",
+    "eth_etf": "USD",
+    "rsi": "index",
+    "macd": "price_units",
+    "sma": "price_units"
+  },
+  "required_record_fields": [
+    "source",
+    "observed_at",
+    "published_at",
+    "fetched_at",
+    "value",
+    "unit",
+    "status"
+  ],
+  "statuses": [
+    "VERIFIED",
+    "PROVISIONAL",
+    "STALE",
+    "UNAVAILABLE"
+  ],
+  "policy": "default deny; no writes to baseline; technical indicators descriptive only; no score or probability adjustment; BOJ expected policy neutral unless surprise and reaction verified",
+  "next": "M02"
+}
