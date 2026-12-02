@@ -283,6 +283,18 @@ def integrate(date):
     tangent_archive=json.loads((ROOT/"STAGE3_TANGENT_AUDIT_20261201.json").read_text())
     tangent_names=tangent_archive["names"]
     safe_rules=next(g["rules"] for g in tangent_archive["results"] if g["name"]=="price+flow")
+    def price_flow_hits(vector):
+        hits = []
+        for index, rule in enumerate(safe_rules):
+            terms = (rule["r"], rule["s"])
+            if all(
+                (value := vector.get(tangent_names[term["j"]])) is not None
+                and term["sign"] * (value - term["v"]) > 1e-12
+                for term in terms
+            ):
+                hits.append(index)
+        return hits
+
     audit_rows=[]
     for event in events:
         dt=event["date"]
@@ -290,7 +302,7 @@ def integrate(date):
         j=index[dt]
         v,rx=existing_vectors(s[:j+1],f[:j+1],event["direction"])
         result=evaluate_saved_rules(v,rx)
-        precision_hits=[k for k,rule in enumerate(safe_rules) if all(v.get(tangent_names[t["j"]]) is not None and t["sign"]*(v[tangent_names[t["j"]]]-t["v"])>1e-12 for t in (rule["r"],rule["s"]))]
+        precision_hits = price_flow_hits(v)
         audit_rows.append({"date":dt,"direction":event["direction"],"historical_status":historical.get(dt,{}).get("status"),"historical_early":historical.get(dt,{}).get("early"),"precision_hits":precision_hits,"tangent_hits":result["tangent"]["hits"],"reaction_hits":result["reaction"]["hits"],"unknown":result["reaction"]["unknown"],"missing_inputs":result["missing_reaction_inputs"]})
     hits=[v for v in audit_rows if v["tangent_hits"] or v["reaction_hits"]]
     base["part7_filter_audit"]={"status":"DIAGNOSTIC_NOT_ADOPTED","n":len(audit_rows),"hits":len(hits),"protected_hits":sum(v["historical_status"] in ("normal","duplicate") for v in hits),"error_hits":sum(v["historical_status"] in ("late","early","other") for v in hits),"rows":audit_rows}
@@ -310,10 +322,22 @@ def integrate(date):
     }
     spot_match = spot_error_condition(s, i, signal["direction"]) if signal else None
     selected = signal if spot_match is False else None
+    current_price_flow = None
+    if signal:
+        vector, _ = existing_vectors(s, f, signal["direction"])
+        current_price_flow = {
+            "source": "STAGE3_TANGENT_AUDIT_20261201.json",
+            "group": "price+flow",
+            "rule_count": len(safe_rules),
+            "tolerance": 1e-12,
+            "hits": price_flow_hits(vector),
+            "used_for_filter": False,
+        }
     base["part5"]["selected_signal"] = selected
     base["part5"]["signal_assessment"] = {
         "ewma_candidate": signal,
         "part3_spot_error_condition": spot_match,
+        "part3_price_flow_diagnostics": current_price_flow,
         "part3_pair_diagnostics": base["part3_pair_diagnostics"][str(signal["direction"])] if signal else None,
         "full_error_filter_complete": False,
         "observed_reversal_today": start == i and i > 14 and trends[i - 1] == -d,
