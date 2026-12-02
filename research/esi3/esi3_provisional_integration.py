@@ -6,9 +6,9 @@ from pathlib import Path
 from esi3_asof import run
 from stage3_features import load
 from recovered_execution_model import num
-from esi3_recovered_parts import flow_alignment, market_shape, market_state, spot_error_condition, touch_reactions, futures_flow_acceleration
+from esi3_recovered_parts import flow_alignment, market_shape, market_state, spot_error_condition, touch_reactions, futures_flow_acceleration, touch_close_position, matured_invalidation
 ROOT=Path(__file__).parent
-def integrate(date):
+def integrate(date, *, historical_signal_audit=True):
     base=run(date)
     s,_=load("binance_spot_daily.csv")
     s=[r for r in s if r["open_utc"][:10]<=date]
@@ -268,18 +268,7 @@ def integrate(date):
             last[sd]=j
         prev=ew
     signal=events[-1] if events and events[-1]["date"]==date else None
-    # Historical signal-date audit only: saved labels are never live filters.
-    original_rows=json.loads((ROOT/"PART5_1_SPOT_RULE_RESTORED_UNION_20261201.json").read_text())["rows"]
-    from datetime import date as calendar_date,timedelta
-    ranges=[("2020-03-06","2024-12-31"),("2025-01-01","2026-11-29")]
-    eligible={e["date"] for e in events if any(a<=e["date"] and calendar_date.fromisoformat(e["date"])+timedelta(days=10)<=calendar_date.fromisoformat(min(b,date)) for a,b in ranges)}
-    expected={v["date"] for v in original_rows if any(a<=v["date"] and calendar_date.fromisoformat(v["date"])+timedelta(days=10)<=calendar_date.fromisoformat(min(b,date)) for a,b in ranges)}
-    base["part2_signal_audit"]={"expected":len(expected),"actual":len(eligible),"matched":len(expected&eligible),"missing":sorted(expected-eligible),"extra":sorted(eligible-expected),"scope":"historical audit only"}
-    # PART7-3: evaluate saved tangent/reaction rules on actual causal signal prefixes.
     from esi3_asof import existing_vectors
-    from esi3_rule_adapter import run as evaluate_saved_rules
-    historical={v["date"]:v for v in original_rows}
-    index={v["open_utc"][:10]:j for j,v in enumerate(s)}
     tangent_archive=json.loads((ROOT/"STAGE3_TANGENT_AUDIT_20261201.json").read_text())
     tangent_names=tangent_archive["names"]
     safe_rules=next(g["rules"] for g in tangent_archive["results"] if g["name"]=="price+flow")
@@ -295,19 +284,32 @@ def integrate(date):
                 hits.append(index)
         return hits
 
-    audit_rows=[]
-    for event in events:
-        dt=event["date"]
-        if dt not in eligible:continue
-        j=index[dt]
-        v,rx=existing_vectors(s[:j+1],f[:j+1],event["direction"])
-        result=evaluate_saved_rules(v,rx)
-        precision_hits = price_flow_hits(v)
-        audit_rows.append({"date":dt,"direction":event["direction"],"historical_status":historical.get(dt,{}).get("status"),"historical_early":historical.get(dt,{}).get("early"),"precision_hits":precision_hits,"tangent_hits":result["tangent"]["hits"],"reaction_hits":result["reaction"]["hits"],"unknown":result["reaction"]["unknown"],"missing_inputs":result["missing_reaction_inputs"]})
-    hits=[v for v in audit_rows if v["tangent_hits"] or v["reaction_hits"]]
-    base["part7_filter_audit"]={"status":"DIAGNOSTIC_NOT_ADOPTED","n":len(audit_rows),"hits":len(hits),"protected_hits":sum(v["historical_status"] in ("normal","duplicate") for v in hits),"error_hits":sum(v["historical_status"] in ("late","early","other") for v in hits),"rows":audit_rows}
-    ph=[v for v in audit_rows if v["precision_hits"]]
-    base["part7_filter_audit"]["saved_precision_replay"]={"rules":len(safe_rules),"tolerance":1e-12,"hits":len(ph),"protected":sum(v["historical_status"] in ("normal","duplicate") for v in ph),"errors":sum(v["historical_status"] in ("late","early","other") for v in ph),"expected_hits":78}
+    base["part7_filter_audit"] = {"status": "HISTORICAL_SIGNAL_AUDIT_SKIPPED"}
+    if historical_signal_audit:
+        # Historical signal-date audit only: saved labels are never live filters.
+        original_rows=json.loads((ROOT/"PART5_1_SPOT_RULE_RESTORED_UNION_20261201.json").read_text())["rows"]
+        from datetime import date as calendar_date,timedelta
+        ranges=[("2020-03-06","2024-12-31"),("2025-01-01","2026-11-29")]
+        eligible={e["date"] for e in events if any(a<=e["date"] and calendar_date.fromisoformat(e["date"])+timedelta(days=10)<=calendar_date.fromisoformat(min(b,date)) for a,b in ranges)}
+        expected={v["date"] for v in original_rows if any(a<=v["date"] and calendar_date.fromisoformat(v["date"])+timedelta(days=10)<=calendar_date.fromisoformat(min(b,date)) for a,b in ranges)}
+        base["part2_signal_audit"]={"expected":len(expected),"actual":len(eligible),"matched":len(expected&eligible),"missing":sorted(expected-eligible),"extra":sorted(eligible-expected),"scope":"historical audit only"}
+        # PART7-3: evaluate saved tangent/reaction rules on actual causal signal prefixes.
+        from esi3_rule_adapter import run as evaluate_saved_rules
+        historical={v["date"]:v for v in original_rows}
+        index={v["open_utc"][:10]:j for j,v in enumerate(s)}
+        audit_rows=[]
+        for event in events:
+            dt=event["date"]
+            if dt not in eligible:continue
+            j=index[dt]
+            v,rx=existing_vectors(s[:j+1],f[:j+1],event["direction"])
+            result=evaluate_saved_rules(v,rx)
+            precision_hits = price_flow_hits(v)
+            audit_rows.append({"date":dt,"direction":event["direction"],"historical_status":historical.get(dt,{}).get("status"),"historical_early":historical.get(dt,{}).get("early"),"precision_hits":precision_hits,"tangent_hits":result["tangent"]["hits"],"reaction_hits":result["reaction"]["hits"],"unknown":result["reaction"]["unknown"],"missing_inputs":result["missing_reaction_inputs"]})
+        hits=[v for v in audit_rows if v["tangent_hits"] or v["reaction_hits"]]
+        base["part7_filter_audit"]={"status":"DIAGNOSTIC_NOT_ADOPTED","n":len(audit_rows),"hits":len(hits),"protected_hits":sum(v["historical_status"] in ("normal","duplicate") for v in hits),"error_hits":sum(v["historical_status"] in ("late","early","other") for v in hits),"rows":audit_rows}
+        ph=[v for v in audit_rows if v["precision_hits"]]
+        base["part7_filter_audit"]["saved_precision_replay"]={"rules":len(safe_rules),"tolerance":1e-12,"hits":len(ph),"protected":sum(v["historical_status"] in ("normal","duplicate") for v in ph),"errors":sum(v["historical_status"] in ("late","early","other") for v in ph),"expected_hits":78}
     overlap_source = "STAGE3_TANGENT_OVERLAP_20261201.json"
     overlap_archive = json.loads((ROOT / overlap_source).read_text())
     overlap = overlap_archive["result"]
@@ -347,10 +349,16 @@ def integrate(date):
         market_state(observed_shape, s, i, d, observed_shape["m7"])
         if observed_shape is not None else None
     )
+    if d:
+        forward, reverse = ("resistance", "support") if d == 1 else ("support", "resistance")
+        spatial_context = {"forward_atr": space[forward], "reverse_atr": space[reverse]}
+    else:
+        spatial_context = {"forward_atr": None, "reverse_atr": None}
     base["part5"]["state_signal_join"] = {
         "status": "HISTORICAL_RECONSTRUCTION_APPLIED_ASOF",
         "sources": ["PART5_1_CURRENT_DATE_JOIN_20261201.json", "PART5_2_STATE_SIGNAL_JOIN_20261201.json"],
         "state": joined_state,
+        "spatial_context": spatial_context,
         "flow_alignment": base["part5"]["current_flow_alignment"],
         "futures_acceleration": futures_flow_acceleration(f, i, d) if d else None,
         "signal_assessment": base["part5"]["signal_assessment"],
@@ -363,15 +371,42 @@ def integrate(date):
         "source": "PART5_2_3_TOUCH_BREAK_LINK_20261201.json",
         "events": reactions,
     }
+    # Mature outcomes are observations at this close and have no decision role.
+    touch_index = i - 3
+    mature_touches = touch_reactions(c, h, l, tr, f, trends, touch_index, spatial_features)
+    for event in mature_touches:
+        event["origin_date"] = s[event.pop("origin_index")]["open_utc"][:10]
+        event["touch_date"] = s[touch_index]["open_utc"][:10]
+        position = touch_close_position(c[i], event["direction"], event["level"], 0.25 * event["origin_atr"])
+        event["outcome"] = "break" if position == "outside" else position
+    invalidation = matured_invalidation(trends, i)
+    if invalidation is not None:
+        invalidation["origin_date"] = s[invalidation.pop("origin_index")]["open_utc"][:10]
+    base["part5"]["observed_endpoints"] = {
+        "used_for_forecast": False,
+        "touch_day3": {"source": "PART5_2_3_TOUCH_BREAK_LINK_20261201.json", "events": mature_touches},
+        "invalidation_day7": {"source": "PART5_2_4_INVALIDATION_20261201.json", "event": invalidation},
+    }
     base["part6"]["status"]="USER_APPROVED_CONDITIONAL_RECONSTRUCTION"
     base["part6"]["probabilities"]={"ABCD":candidate,"EFGH":extra}
     base["part6"]["acceptance_run"]=46775113874
     base["part7"]={"status":"PARTIAL_CAUSAL_CONNECTION","part2_signal":signal,"part5_signal_assessment":base["part5"]["signal_assessment"],"part5_touch_reactions":base["part5"]["touch_reactions"],"last_part2_signal":events[-1] if events else None,"part3_selected_diagnostics":base["rule_result"].get(str(signal["direction"])) if signal else None,"part4_state":base["part4_observed"],"part5_flow_alignment":base["part5"]["current_flow_alignment"],"part6_targets":targets,"part6_probabilities":base["part6"]["probabilities"],"final_prediction":None,"blocker":"Original reaction inputs and certified PART3 filtering/PART5 decision linkage not yet recovered; no final integrated forecast."}
+    base["part7"]["unavailable_components"] = {
+        "inventory": "ETH_ESI3_FINAL_INTEGRATION_PROGRESS.json",
+        "inventory_key": "unresolved_function_inventory",
+        "ids": [
+            "part3_pair_spatial_inputs", "part3_final_tangent_spatial_inputs",
+            "part3_reaction_inputs", "part3_filter_orchestration",
+            "part4_original_state_m7", "part5_original_breakout", "part5_final_decision",
+        ],
+    }
     base["status"]="PROVISIONAL_INTEGRATION_NOT_CANONICAL"
     return base
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--date",required=True);a=p.parse_args()
-    result=integrate(a.date)
+    p=argparse.ArgumentParser();p.add_argument("--date",required=True)
+    p.add_argument("--skip-historical-signal-audit", action="store_true")
+    a=p.parse_args()
+    result=integrate(a.date, historical_signal_audit=not a.skip_historical_signal_audit)
     out=ROOT/("ESI3_ASOF_PROVISIONAL_"+a.date+".json")
     out.write_text(json.dumps(result,indent=2,allow_nan=False))
     print(json.dumps(result,indent=2,allow_nan=False))

@@ -110,3 +110,8 @@ STAGE3_TANGENT_AUDIT_20261201.json blob 8b1870859f7876d4de59022d5859a7270876a120
 - PART 3의 106개 가격·수급 규칙과 125개 공간·선행 포함 규칙은 각각 저장된 규칙 그룹이다. 반응 규칙은 16개다. 시점별 실행은 원본 연구의 접선 제거 60건, 반응 제거 23건, 중복 15건, 순제거 68건, 잔여 57건을 과거 연구 참조로 출력한다. [접선 원본](STAGE3_TANGENT_AUDIT_20261201.json) · [57건 산출 기록](STAGE3_TANGENT_OVERLAP_20261201.json)
 - PART 5-1의 재구성 기록은 방향 보정한 ATR 정규화 일별 로그 수익률의 7일 평균을 `m7`로 사용한다. 기존 시장 형태 함수의 해당 값을 PART 5 당일 상태·수급·신호 진단에 연결했다. 원래 PART 4-6 계산식의 확인 상태와 기존 PART 4 후보 출력은 유지한다. [PART 5-1 결합 기록](PART5_1_CURRENT_DATE_JOIN_20261201.json) · [PART 5-2 결합 기록](PART5_2_STATE_SIGNAL_JOIN_20261201.json)
 - PART 5 당일 진단에는 기존 3일 거래량 가중 선물 CVD의 방향 보정 가속도가 포함된다. 최종 판정은 원본 실행 정의 확인이 필요하다. [PART 5 확률 체크포인트](PART5_3_PROBABILITY_CHECKPOINT_20261201.json)
+
+## 18. 실행 가능한 PART 5 관측 종점
+- 당일 결합 진단에 관측 추세 방향의 전방·후방 피벗 거리를 ATR 단위로 연결했다.
+- 접촉 3일 뒤 종가 위치는 원점의 0.25 ATR 접촉 밴드로 관측 종료일에 판정한다. 7일 추세 관측 창은 최초 반대 확인일과 종점의 반대 상태 또는 복귀 여부를 기록한다. 두 출력은 관측 사실이며 미래 판정에는 사용하지 않는다. [접촉 기록](PART5_2_3_TOUCH_BREAK_LINK_20261201.json) · [무효화 관측 기록](PART5_2_4_INVALIDATION_20261201.json)
+- `--skip-historical-signal-audit`로 과거 EWMA 대조를 생략하고 현재 경로를 실행할 수 있다. 미확보 입력·산식·임계값은 [진행 기록](ETH_ESI3_FINAL_INTEGRATION_PROGRESS.json)의 `unresolved_function_inventory`에 기록한다.

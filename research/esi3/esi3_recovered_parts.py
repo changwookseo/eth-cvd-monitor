@@ -87,6 +87,26 @@ def futures_flow_acceleration(futures, i, direction):
     return acceleration if math.isfinite(acceleration) else None
 
 
+def touch_close_position(close, direction, level, tolerance):
+    offset = direction * (close - level)
+    if offset > tolerance:
+        return "outside"
+    if offset < -tolerance:
+        return "inside"
+    return "boundary"
+
+
+def matured_invalidation(trends, i):
+    """Describe the completed PART5-2-4 seven-session observation window."""
+    origin = i - 7
+    direction = trends.get(origin)
+    if direction not in (-1, 1):
+        return None
+    first_flip = next((j - origin for j in range(origin + 1, i + 1) if trends[j] == -direction), None)
+    outcome = "oppositeAtEnd" if trends[i] == -direction else "flipThenReturn" if first_flip is not None else "noFlip"
+    return {"origin_index": origin, "outcome": outcome, "first_flip_day": first_flip}
+
+
 def touch_reactions(close, high, low, true_ranges, futures, trends, i, spatial_features):
     """PART5-2-3 first touch through today's close, using the origin ATR band."""
     reactions = {}
@@ -108,14 +128,12 @@ def touch_reactions(close, high, low, true_ranges, futures, trends, i, spatial_f
         key = (direction, level)
         if key in reactions:
             continue
-        signed_close = direction * (close[i] - level)
-        position = "outside" if signed_close > tolerance else "inside" if signed_close < -tolerance else "boundary"
         reactions[key] = {
             "origin_index": origin,
             "direction": direction,
             "level": level,
             "origin_atr": atr,
-            "close_position": position,
+            "close_position": touch_close_position(close[i], direction, level, tolerance),
             "futures_acceleration": futures_flow_acceleration(futures, i, direction),
         }
     return list(reactions.values())
