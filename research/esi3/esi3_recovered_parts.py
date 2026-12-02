@@ -139,7 +139,7 @@ def touch_reactions(close, high, low, true_ranges, futures, trends, i, spatial_f
     return list(reactions.values())
 
 
-def pair_rule_matches(spot, futures, features, direction, rules):
+def pair_rule_matches(spot, futures, features, direction, rules, space=None):
     """Evaluate published safe PART3 pairs from close-available inputs."""
     vector = {}
     for offset, rows in ((0, spot), (4, futures)):
@@ -161,6 +161,10 @@ def pair_rule_matches(spot, futures, features, direction, rules):
         daily = [observed("funding_daily_sum", lag) for lag in range(window)]
         if all(value is not None for value in daily):
             vector[index] = 100 * direction * sum(daily) / window
+
+    if space is not None:
+        primary, opposite = ("support", "resistance") if direction == 1 else ("resistance", "support")
+        vector.update({16: space[primary], 17: space[opposite]})
 
     hits, unknown = [], []
     for index, rule in enumerate(rules):

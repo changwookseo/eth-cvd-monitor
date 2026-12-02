@@ -4,12 +4,13 @@ No operational prediction; historical statistics are not current probabilities.
 import json,argparse
 from pathlib import Path
 from esi3_asof import run
+from esi3_limited_reconstruction import breakout_candidate, error_correction, final_decision
 from stage3_features import load
 from recovered_execution_model import num
 from esi3_recovered_parts import flow_alignment, market_shape, market_state, spot_error_condition, touch_reactions, futures_flow_acceleration, touch_close_position, matured_invalidation
 ROOT=Path(__file__).parent
 def integrate(date, *, historical_signal_audit=True):
-    base=run(date)
+    base=run(date, reconstruct=True)
     s,_=load("binance_spot_daily.csv")
     s=[r for r in s if r["open_utc"][:10]<=date]
     f,_=load("binance_futures_daily.csv")
@@ -33,8 +34,7 @@ def integrate(date, *, historical_signal_audit=True):
     base["part4_observed"]={"direction":d,"confirmation_date":s[start]["open_utc"][:10] if start is not None else None,"extreme_date":s[ext]["open_utc"][:10],"prior_atr14":atr,"spot":flow(s),"futures":flow(f)}
     i = len(c) - 1
     observed_shape = market_shape(c, tr, i, start, d) if start is not None else None
-    # Keep the saved PART4-6 candidate input until the original m7 convention is recovered.
-    state = market_state(observed_shape, s, i, d, d * (c[i] - c[i - 7]) / atr)
+    state = market_state(observed_shape, s, i, d, observed_shape["m7"]) if observed_shape is not None else None
     base["part4_observed"]["market_shape"] = observed_shape
     if state is not None:
         base["part4_observed"]["state_candidate"] = {
@@ -44,6 +44,7 @@ def integrate(date, *, historical_signal_audit=True):
             "spot_net7_change_candidate": state["spot_net7_change"],
             "spot15_imbalance": state["spot15_imbalance"],
             "certified": False,
+            "provenance": "PART5_1_CURRENT_DATE_JOIN_20261201.json",
         }
     else:
         base["part4_observed"]["state_candidate"] = None
@@ -323,7 +324,11 @@ def integrate(date, *, historical_signal_audit=True):
         "counts": {key: overlap[key] for key in ("tangent", "reaction", "overlap", "union", "remaining")},
     }
     spot_match = spot_error_condition(s, i, signal["direction"]) if signal else None
-    selected = signal if spot_match is False else None
+    correction = None
+    if signal:
+        key = str(signal["direction"])
+        correction = error_correction(spot_match, base["part3_pair_diagnostics"][key], base["rule_result"][key])
+    selected = signal if correction and correction["status"] == "retained" else None
     current_price_flow = None
     if signal:
         vector, _ = existing_vectors(s, f, signal["direction"])
@@ -341,7 +346,7 @@ def integrate(date, *, historical_signal_audit=True):
         "part3_spot_error_condition": spot_match,
         "part3_price_flow_diagnostics": current_price_flow,
         "part3_pair_diagnostics": base["part3_pair_diagnostics"][str(signal["direction"])] if signal else None,
-        "full_error_filter_complete": False,
+        "error_correction": correction,
         "observed_reversal_today": start == i and i > 14 and trends[i - 1] == -d,
     }
     # Saved PART5-1 reconstruction, independently of the provisional PART4-6 state.
@@ -362,10 +367,11 @@ def integrate(date, *, historical_signal_audit=True):
         "flow_alignment": base["part5"]["current_flow_alignment"],
         "futures_acceleration": futures_flow_acceleration(f, i, d) if d else None,
         "signal_assessment": base["part5"]["signal_assessment"],
-        "full_error_filter_complete": False,
+        "filter_provenance": "LIMITED_RECONSTRUCTION",
     }
     reactions = touch_reactions(c, h, l, tr, f, trends, i, spatial_features)
     for reaction in reactions:
+        reaction["breakout_assessment"] = breakout_candidate(reaction)
         reaction["origin_date"] = s[reaction.pop("origin_index")]["open_utc"][:10]
     base["part5"]["touch_reactions"] = {
         "source": "PART5_2_3_TOUCH_BREAK_LINK_20261201.json",
@@ -390,17 +396,28 @@ def integrate(date, *, historical_signal_audit=True):
     base["part6"]["status"]="USER_APPROVED_CONDITIONAL_RECONSTRUCTION"
     base["part6"]["probabilities"]={"ABCD":candidate,"EFGH":extra}
     base["part6"]["acceptance_run"]=46775113874
-    base["part7"]={"status":"PARTIAL_CAUSAL_CONNECTION","part2_signal":signal,"part5_signal_assessment":base["part5"]["signal_assessment"],"part5_touch_reactions":base["part5"]["touch_reactions"],"last_part2_signal":events[-1] if events else None,"part3_selected_diagnostics":base["rule_result"].get(str(signal["direction"])) if signal else None,"part4_state":base["part4_observed"],"part5_flow_alignment":base["part5"]["current_flow_alignment"],"part6_targets":targets,"part6_probabilities":base["part6"]["probabilities"],"final_prediction":None,"blocker":"Original reaction inputs and certified PART3 filtering/PART5 decision linkage not yet recovered; no final integrated forecast."}
-    base["part7"]["unavailable_components"] = {
-        "inventory": "ETH_ESI3_FINAL_INTEGRATION_PROGRESS.json",
-        "inventory_key": "unresolved_function_inventory",
-        "ids": [
-            "part3_pair_spatial_inputs", "part3_final_tangent_spatial_inputs",
-            "part3_reaction_inputs", "part3_filter_orchestration",
-            "part4_original_state_m7", "part5_original_breakout", "part5_final_decision",
-        ],
+    decision = final_decision(
+        d, joined_state["state"] if joined_state else None, base["part5"]["current_flow_alignment"],
+        signal, correction, reactions, base["part5"]["signal_assessment"]["observed_reversal_today"],
+    )
+    base["part5"]["decision"] = decision
+    base["part5"]["status"] = "LIMITED_RECONSTRUCTION"
+    base["part7"] = {
+        "status": "PART2_TO_PART6_RECONSTRUCTED_INTEGRATION",
+        "part2_signal": signal,
+        "last_part2_signal": events[-1] if events else None,
+        "part3_selected_diagnostics": base["rule_result"].get(str(signal["direction"])) if signal else None,
+        "part4_state": base["part4_observed"],
+        "part5_signal_assessment": base["part5"]["signal_assessment"],
+        "part5_touch_reactions": base["part5"]["touch_reactions"],
+        "part5_flow_alignment": base["part5"]["current_flow_alignment"],
+        "part6_targets": targets,
+        "part6_probabilities": base["part6"]["probabilities"],
+        "final_prediction": decision,
     }
-    base["status"]="PROVISIONAL_INTEGRATION_NOT_CANONICAL"
+    base["final_prediction"] = decision
+    base["status"] = "LIMITED_RECONSTRUCTION_EXECUTED"
+    base.pop("blocker", None)
     return base
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--date",required=True)

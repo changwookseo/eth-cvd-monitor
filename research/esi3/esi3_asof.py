@@ -3,12 +3,13 @@ import argparse,json
 from pathlib import Path
 from stage3_features import load,features
 from esi3_recovered_parts import pair_rule_matches
+from esi3_limited_reconstruction import reaction_inputs
 from stage3_extended import inputs,extend
 from esi3_rule_adapter import run as evaluate_rules
 from recovered_execution_model import imbalance,tangent,num
 from recovered_feature_bridge import features as spatial_bridge
 import math
-def existing_vectors(s,f,d):
+def existing_vectors(s,f,d, *, reconstruct_reaction=False):
     i=len(s)-1
     h=[num(r,"high") for r in s];l=[num(r,"low") for r in s];c=[num(r,"close") for r in s]
     tr=[max(h[j]-l[j],abs(h[j]-c[j-1]),abs(l[j]-c[j-1])) if j else h[j]-l[j] for j in range(len(c))]
@@ -24,10 +25,12 @@ def existing_vectors(s,f,d):
     space=spatial_bridge(h,l,c,atr,sp,fu,i,d)
     v.update({k:space[k] for k in ("support","resistance","width","position","spotLead","futureLead")})
     reaction={k:space[k] for k in ("support","resistance","width","position")}
+    if reconstruct_reaction:
+        reaction = reaction_inputs(c, s, f, atr, d, space)
     return v,reaction
 
 ROOT=Path(__file__).parent
-def run(date):
+def run(date, *, reconstruct=False):
     s,_=load("binance_spot_daily.csv");f,_=load("binance_futures_daily.csv")
     s=[r for r in s if r["open_utc"][:10]<=date]
     f=[r for r in f if r["open_utc"][:10]<=date]
@@ -39,11 +42,11 @@ def run(date):
     rule_result={}
     pair_diagnostics = {}
     for d in (-1,1):
-        v,reaction=existing_vectors(s,f,d)
+        v,reaction=existing_vectors(s,f,d,reconstruct_reaction=reconstruct)
         a=rows[-1].get('oi_eth');b=rows[-4].get('oi_eth')
         reaction['oi3']=100*(a/b-1) if a is not None and b is not None and b>0 else None
         rule_result[str(d)]=evaluate_rules(v,reaction)
-        pair_diagnostics[str(d)] = pair_rule_matches(s, f, rows, d, pair_rules)
+        pair_diagnostics[str(d)] = pair_rule_matches(s, f, rows, d, pair_rules, v if reconstruct else None)
     # Both directions are diagnostics, not a selected EWMA signal.
     return {"date":date,"available_utc":rows[-1]["available_utc"],
             "existing_features":rows[-1],
