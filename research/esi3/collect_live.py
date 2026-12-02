@@ -6,6 +6,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from .binance_transport import read_market_data
+from .collect_completed_daily import record_funding
 
 SYMBOL = {"symbol": "ETHUSDT"}
 BAR_MS = 300_000
@@ -90,6 +91,7 @@ def collect():
 
 if __name__ == "__main__":
     snapshot = collect()
+    record_funding(snapshot)
     temporary = OUT.with_suffix(".tmp")
     temporary.write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")
     temporary.replace(OUT)

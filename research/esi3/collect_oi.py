@@ -26,6 +26,11 @@ def day(d):
             if t.date()!=d or not math.isfinite(v) or v<=0 or t in samples: raise ValueError("invalid sample")
             samples[t]=v
         if not samples: raise ValueError("empty")
+        if len(samples) == 288:
+            start = datetime.combine(d, datetime.min.time(), timezone.utc)
+            expected = {start + timedelta(minutes=5 * i) for i in range(288)}
+            if samples.keys() != expected:
+                raise ValueError("invalid 5-minute OI slots")
         t=max(samples)
         if t.hour!=23 or t.minute<55: raise ValueError("missing end of day snapshot")
         return {"date":str(d),"timestamp":t.isoformat(),"oi":samples[t],"samples":len(samples),"sha256":sha}

@@ -1,0 +1,85 @@
+{
+  "status": "VERIFIED",
+  "checked_utc": "2026-12-02T05:26:16.116863+00:00",
+  "latest_closed_day_utc": "2026-12-01",
+  "files": {
+    "binance_spot_daily.csv": {
+      "rows_added": 2,
+      "first": "2026-11-30T00:00:00+00:00",
+      "last": "2026-12-01T00:00:00+00:00",
+      "sha256": "0a6e12f1af691dd169039b6299c0d2fcf5e25fdc111dc77eeeed470c85cf66ab",
+      "provenance": [
+        {
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1d/ETHUSDT-1d-2026-11-30.zip",
+          "sha256": "b643d28f5699434352f5384d54d1b8ea4dac7ed8717d2bdd143af6161d445881"
+        },
+        {
+          "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1d/ETHUSDT-1d-2026-12-01.zip",
+          "sha256": "f4819337bcafcb1c80810b6528cd84c1e506f0b96aeba7c51a1adb31aeb30dad"
+        }
+      ]
+    },
+    "binance_oi_daily.csv": {
+      "rows_added": 2,
+      "first": "2026-11-30",
+      "last": "2026-12-01",
+      "sha256": "62d58910931d4b0d21dcca4049865a95e62752659502c1ff4408ae83c4b88b53",
+      "provenance": [
+        {
+          "date": "2026-11-30",
+          "timestamp": "2026-11-30T23:55:00+00:00",
+          "oi": 2445811.484,
+          "samples": 288,
+          "sha256": "812038d7d27e2baed11fdee2cbec8d2b852b6cfac5985eb1cb0b084df106db72"
+        },
+        {
+          "url": "https://fapi.binance.com/futures/data/openInterestHist?symbol=ETHUSDT&period=5m&startTime=1796083200000&endTime=1796169599999&limit=500",
+          "sha256": "b99a2f6e56f37dd6c7660be330bb2ac45bee493798debf08b92bd534d2d758b6"
+        }
+      ]
+    },
+    "binance_futures_daily.csv": {
+      "rows_added": 2,
+      "first": "2026-11-30T00:00:00+00:00",
+      "last": "2026-12-01T00:00:00+00:00",
+      "sha256": "51ce601e25b98b656d82439a65a5fc0f0a4b2e3a508c162b680f0bc985230a03",
+      "provenance": [
+        {
+          "url": "https://fapi.binance.com/fapi/v1/klines?symbol=ETHUSDT&interval=1d&startTime=1795996800000&endTime=1796169599999&limit=2",
+          "sha256": "d4a90d7a6d471ca3a042c51abc7168976aab770f29cfdb638986e3d8dc0d0eec"
+        }
+      ]
+    },
+    "binance_funding_recent_events.csv": {
+      "rows_added": 6,
+      "first": "2026-11-30T00:00:00+00:00",
+      "last": "2026-12-01T16:00:00.007000+00:00",
+      "sha256": "b4d1ccabf28b9c0ee4236a28d86c833bdbfd880df095f2a307163a9046f29778",
+      "provenance": [
+        {
+          "status": "VERIFIED",
+          "source": "https://fapi.binance.com/fapi/v1/fundingRate",
+          "start": "2026-11-30T00:00:00+00:00",
+          "end_exclusive": "2026-12-02T00:00:00+00:00",
+          "rows": 6,
+          "expected": 6,
+          "missing": [],
+          "duplicates": 0,
+          "invalid": 0,
+          "errors": [],
+          "rate_min": "0.00003506",
+          "rate_max": "0.00010000",
+          "rate_abs_sanity_limit": "0.01",
+          "max_slot_offset_ms": 7,
+          "csv_sha256": "f40351d5cf784cf1feee2337886d042fc471f0168d2044fb9e8377ba8f1681ef",
+          "requests": [
+            {
+              "source": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1795996800000&endTime=1796169599999&limit=1000",
+              "transport": "Binance REST"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

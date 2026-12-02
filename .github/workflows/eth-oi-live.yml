@@ -2,6 +2,11 @@ name: ESI3 Binance live collection
 
 on:
   workflow_dispatch:
+    inputs:
+      refresh_daily:
+        description: Attempt daily catch-up immediately
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -20,7 +25,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Append completed UTC daily sessions
+        id: daily
+        continue-on-error: true
+        env:
+          REFRESH_DAILY: ${{ inputs.refresh_daily }}
+        run: |
+          # This research-only path is dispatched by the existing five-minute Cron.
+          # Offer a catch-up attempt at UTC midnight and every 15 minutes thereafter.
+          minute=$(date -u +%M)
+          if [[ "$REFRESH_DAILY" == true ]] || (( 10#$minute % 15 < 5 )); then
+            python -m research.esi3.collect_completed_daily
+          fi
+      - name: Collect spot flow from Binance and Kraken
+        id: spot
+        continue-on-error: true
+        run: python -m research.esi3.collect_spot_live
       - name: Collect research-only Binance data
+        id: futures
+        continue-on-error: true
         env:
           CRONJOB_API_KEY: ${{ secrets.CRONJOB_API_KEY }}
           ESI3_OI_CRON_JOB_ID: '8738287'
@@ -28,14 +51,22 @@ jobs:
           ESI3_FUTURES_BARS_CRON_JOB_ID: '8946772'
         run: python -m research.esi3.collect_live
       - name: Render research report from verified snapshot
+        if: steps.futures.outcome == 'success'
         run: python -m research.esi3.render_live_report
       - name: Save verified snapshot and report on the research branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add research/esi3/data/binance_live_latest.json research/esi3/data/binance_live_report.md
+          git add research/esi3/data/binance_spot_daily.csv research/esi3/data/binance_futures_daily.csv
+          git add research/esi3/data/binance_oi_daily.csv research/esi3/data/binance_funding_recent_events.csv
+          git add research/esi3/data/completed_daily_audit.json research/esi3/data/spot_live_latest.json
+          git add research/esi3/data/binance_funding_live_journal.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update ESI3 Binance live snapshot"
+            git commit -m "Update ESI3 collected market data"
             git pull --rebase origin research/eth-esi-3
             git push origin HEAD:research/eth-esi-3
           fi
+      - name: Report failed collectors after saving successful data
+        if: steps.daily.outcome == 'failure' || steps.spot.outcome == 'failure' || steps.futures.outcome == 'failure'
+        run: exit 1
