@@ -57,6 +57,6 @@
   },
   "freshness_unit": "elapsed hours at evaluation cutoff; limits are inclusive research defaults",
   "freshness_anchor": "published_at for fed, us_economic, boj, geopolitics; observed_at otherwise",
-  "historical_policy": "Require exact-vintage archive URL, vintage ID, and source SHA-256 in publication_evidence. Collectors must verify the evidence against source bytes and carry the release time of that vintage as published_at. fetched_at can follow the replay cutoff only in explicit historical mode. Current revised tables are not publication evidence.",
+  "historical_policy": "Require exact-vintage archive URL, vintage ID, and source SHA-256 in publication_evidence. Collectors must verify the evidence against source bytes and carry the release time of that vintage as published_at. fetched_at can follow the replay cutoff only in explicit historical mode. Current revised tables are not publication evidence. When an archive proves presence by a conservative bound but omits the actual time, set published_at to null and include available_by. Never represent a date-only bound as the actual publication time.",
   "input_policy": "Pass raw JSON through load_records (or directly to combine) to reject duplicate members before decoding. A Python dict must already be deduplicated by its producer."
 }

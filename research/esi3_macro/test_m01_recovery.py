@@ -67,6 +67,14 @@ class RecoveryTests(unittest.TestCase):
         self.assertIn("us10y", combine({}, {"us10y": record}, "2026-12-01T20:00:00Z",
                                       historical=True)["rejected"])
 
+    def test_historical_date_only_archive_bound(self):
+        evidence = {"url": "https://example.invalid/archive", "vintage": "date-only", "sha256": "0" * 64}
+        bound = "2026-12-02T06:00:00Z"
+        record = dict(REAL, publication_evidence=evidence, published_at=None, available_by=bound)
+        self.assertIn("us10y", combine({}, {"us10y": record}, bound, historical=True)["external_context"])
+        self.assertIn("us10y", combine({}, {"us10y": record}, "2026-12-02T05:59:59Z",
+                                      historical=True)["rejected"])
+
 
 if __name__ == "__main__":
     unittest.main()

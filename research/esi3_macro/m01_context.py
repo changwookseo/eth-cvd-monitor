@@ -96,6 +96,8 @@ def combine(baseline, records, asof, *, historical=False):
         fields = set(CONTRACT["required_record_fields"])
         if historical:
             fields.add("publication_evidence")
+            if isinstance(record, dict) and "available_by" in record:
+                fields.add("available_by")
         if not isinstance(record, dict) or set(record) != fields:
             rejected[key] = "invalid record schema"
             continue
@@ -103,10 +105,15 @@ def combine(baseline, records, asof, *, historical=False):
             if (record["status"] != "VERIFIED" or record["unit"] != CONTRACT["allowed"][key]
                     or not nonblank(record["source"])):
                 raise ValueError("unverified or invalid record")
-            observed, published, fetched = map(
-                timestamp, (record["observed_at"], record["published_at"], record["fetched_at"])
-            )
-            if not (observed <= published <= fetched and published <= cutoff
+            observed = timestamp(record["observed_at"])
+            fetched = timestamp(record["fetched_at"])
+            if historical and "available_by" in record:
+                if record["published_at"] is not None:
+                    raise ValueError("use an exact publication time or an archival availability bound")
+                available = timestamp(record["available_by"])
+            else:
+                available = timestamp(record["published_at"])
+            if not (observed <= available <= fetched and available <= cutoff
                     and (historical or fetched <= cutoff)):
                 raise ValueError("timestamp order or future data")
             if historical:
@@ -117,7 +124,7 @@ def combine(baseline, records, asof, *, historical=False):
                         or any(char not in "0123456789abcdef" for char in evidence["sha256"])):
                     raise ValueError("historical publication evidence required")
             hours, anchor = freshness(key, record["value"])
-            age = cutoff - (published if anchor == "published" else observed)
+            age = cutoff - (available if anchor == "published" else observed)
             if age > timedelta(hours=hours):
                 raise ValueError("stale data")
         except (ValueError, TypeError) as exc:
