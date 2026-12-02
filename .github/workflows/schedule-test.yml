@@ -1,16 +1,30 @@
-
-name: Schedule Test
-
+# Install only at .github/workflows/schedule-test.yml on research/eth-esi-3-macro.
+name: M07 MACRO capture
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "7-59/5 * * * *"
-
+  push:
+    branches: [research/eth-esi-3-macro]
+    paths: [".github/workflows/schedule-test.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: m07-macro-capture
+  cancel-in-progress: false
 jobs:
-  test:
+  collect:
+    if: github.repository == 'changwookseo/eth-cvd-monitor' && github.ref == 'refs/heads/research/eth-esi-3-macro'
     runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
     steps:
-      - name: Check scheduled execution
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: research/eth-esi-3-macro
+          fetch-depth: 0
+          filter: blob:none
+      - name: Capture and verify the research branch
         run: |
-          echo "GitHub Actions schedule test"
-          date -u
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          bash research/esi3_macro/prospective/automation/tick.sh
