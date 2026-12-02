@@ -23,3 +23,12 @@ A–H 전체 내부 계산 및 저장 유지. 6-1 상단, 6-2 하단 각각 1/7/
 시장 위치 개념도(실제 차트/예측 경로 아님)와 상태 카드. 8-1 시간 함수, 시장 형태, 현물, 선물, OI/펀딩, 공간, 목표 확률, 실시간 수급 최종 검증 표(결과 및 상승 관점 평가). 8-2 종합 해석: 추세 추진력, 현물 개선/악화 및 절대 강도, 선물 충돌과 OI/펀딩, 목표 확률 및 모델 의미, 실시간 위험 각각 수치·이유·근거·한계 상세 설명. 8-3 향후 상승 전환 관찰 조건 표(현재값 및 필요한 변화; 신규 확정 임계값 아님).
 ## 최종 결론
 시장 상태, 긍정적 변화, 주요 관찰 기간, 상단 목표와 최고 도달 확률, 하단 위험 가격, 실제 모델 최종 판정(불확정 포함), 종합 근거 문단. 출처 링크와 데이터 기준 시각 및 제한 사항. 보고서 작성 시 이 문서를 먼저 읽고 최신 실행 결과를 반영한다.
+
+## 필수 운영·복구 절차 (2026-12-02 사용자 승인)
+모든 호출 및 예약 보고서는 이 파일을 먼저 읽는다. 브랜치 HEAD 조회: https://api.github.com/repos/changwookseo/eth-cvd-monitor/branches/research/eth-esi-3 (슬래시 인코딩 금지). 실패 시 commits?sha=research%2Feth-esi-3&per_page=1, HEAD 고정 raw 파일 및 tree 경로로 재시도. 실제 도구 호출 없이 연결 장애라고 보고하지 않는다.
+1. 최신 HEAD, ETH_ESI3_FINAL_INTEGRATION_PROGRESS.json, ETH_ESI3_RECOVERY_RESUME_20261202.md 및 후속 체크포인트를 읽고 완료된 연구를 반복하지 않는다.
+2. research/esi3/data/의 binance_spot_daily.csv, binance_futures_daily.csv, binance_oi_daily.csv, binance_funding_recent_events.csv, completed_daily_audit.json, spot_live_latest.json, binance_live_latest.json, binance_funding_live_journal.json을 확인한다. ETH_ESI3_DATA_RECOVERY_20261202.json은 복구 증거이며 영구 최신값이 아니다. 최신 완결 UTC 일봉(09:00 KST)과 최신 완결 5분 구간을 대조한다.
+3. 데이터 지연/누락 시 기존 .github/workflows/eth-oi-live.yml 을 research/eth-esi-3 ref에서 workflow_dispatch(refresh_daily=true)로 실행할 수 있는지 확인하고 필요 시 실행한다. 기존 외부 5분 Cron, 15분 일별 재시도 유지. 중복 실행 중이면 완료를 확인한다. 실제 run ID, conclusion, 저장 커밋 및 원천 시각 확인. 실패 시 job 로그와 원인을 확인하고 기존 공식 Binance archive/REST, Kraken 수집 경로를 이용해 허용 범위에서 복구한다. main/ESI2 변경 금지. 권한 또는 외부 API 제한은 실제 오류와 시도 결과를 기록한다.
+4. 최신 완결 UTC 날짜로 .github/workflows/esi3-date-replay.yml workflow_dispatch(date=YYYY-MM-DD) 또는 기존 모델 진입점 research/esi3/esi3_provisional_integration.py --date YYYY-MM-DD --skip-historical-signal-audit 실행. 기존 A–H와 제한 복원 모델을 그대로 사용. 날짜 기본값/과거 JSON을 최신 결과로 사용 금지. Actions 아티팩트 ESI3_ASOF_*.json의 실제 내용 확인; 다운로드가 불가능하면 지원되는 실행 경로 또는 검증된 저장 결과를 사용하고 한계를 명시. 최신 결과 JSON은 연구 브랜치에 날짜·입력 SHA·실행 ID와 함께 저장하고 다시 조회한다. 보고서 양식 파일을 실행 결과로 덮어쓰지 않는다.
+5. 입력 일자, 중복, 누락, 단위, 펀딩 슬롯, OI 관측 수, 모델 출력 48개 확률, 최종 판정, 실시간 시각을 확인하고 PART 1~8 및 최종 결론을 작성한다. 모델의 indeterminate는 데이터 누락과 구별하고 임의 방향 확정 금지. 복구 실패 시 확인된 부분과 실제 오류, 재시도 결과만 표시하고 수치 조작 금지.
+6. 정본 양식 및 계산 모델 변경 없이 실행한다. 저장 성공은 커밋 SHA 및 재조회로 확인한다. 이 문서는 운영 지침이며 자동 실행 성공 자체를 보증하지 않는다.
