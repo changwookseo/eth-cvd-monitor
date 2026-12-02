@@ -170,10 +170,10 @@
   ],
   "latest_commit": {
     "base_sha": "6982e5602059c00e0158331b47328a441e610599",
-    "integration_sha": "8e98b68585598a03d7f90b043902325f268c5ff8",
+    "integration_sha": "21fd95bd870f97747037c86df073fc805cbe7c56",
     "conflicts": "동시 Binance 스냅샷 커밋의 두 데이터 파일 보존. 충돌 없이 rebase했고 검증한 코드와 동일.",
     "previous_saved_checkpoint_sha": "868c3a67661d1324b7e4983b2286174f58f2e984",
-    "pre_save_remote_sha": "1abeb8030ffc6c615eb175ffb4770372c34ae16a"
+    "pre_save_remote_sha": "eae3d7f846bbf31f47f2177345a705156c4d5c51"
   },
   "final_execution_success": false,
   "partial_execution": {
@@ -186,9 +186,15 @@
       "2025-01-03": "보조 접촉 기록과 동일 원점 2025-01-02, 수준 3442.5, 종가 안쪽. 최종 판정은 미복구."
     },
     "verification": "연구 브랜치 체크아웃에서 4일 전체 호출의 결과 JSON 직렬화, 분기 및 기존 PART6 비교 통과.",
-    "source_check": "2026-11-29 전체 실행에서 저장된 PART5 m7·상태·가속도, 과거 106/125/16 규칙 수와 잔여 57건, PART6 A–H 출력 보존 확인."
+    "source_check": "2026-11-29 전체 실행에서 저장된 PART5 m7·상태·가속도, 과거 106/125/16 규칙 수와 잔여 57건, PART6 A–H 출력 보존 확인.",
+    "current_signal_diagnostic": "2026-09-21: saved 106-rule group evaluated on as-of inputs, existing spot veto preserved.",
+    "actions_state_join": {
+      "run": 46812346866,
+      "conclusion": "success",
+      "sha": "eae3d7f846bbf31f47f2177345a705156c4d5c51"
+    }
   },
-  "last_updated_utc": "2026-12-02T04:46:59+00:00",
+  "last_updated_utc": "2026-12-02T04:48:08+00:00",
   "original_source_followup": {
     "search_cutoff_utc": "2026-12-02T04:46:42+00:00",
     "remote_refs_read_only": {
@@ -205,7 +211,8 @@
         "git log --all -m --full-history --diff-filter=DR -M",
         "git log --all -G <term> -- executable/documentation paths"
       ],
-      "additional_paths": "Repository PR and issues metadata, releases, tags, workspace attachments and download directories."
+      "additional_paths": "Repository PR and issues metadata, releases, tags, workspace attachments and download directories.",
+      "local_unreachable_commits": "6, all earlier versions of this integration’s rebased or amended commits."
     },
     "actions": {
       "esi3_workflows": 22,
@@ -352,7 +359,14 @@
           "space_lead": 125,
           "reaction": 16
         },
-        "evidence": "Published overlap counts are 60 tangent, 23 reaction, 15 common, 68 union, 57 remaining. Prior ATR14 and prior30 normalization were documented for a distinct walk-forward experiment. Exact inputs for the historical union remain unresolved."
+        "evidence": "Published overlap counts are 60 tangent, 23 reaction, 15 common, 68 union, 57 remaining. Prior ATR14 and prior30 normalization were documented for a distinct walk-forward experiment. Exact inputs for the historical union remain unresolved.",
+        "intermediate_precision_replay": {
+          "run": 46776049315,
+          "artifact": 15553303634,
+          "hits": 78,
+          "protected_hits": 0,
+          "note": "Diagnostic across 433 signals, distinct from the 57-residual historical union."
+        }
       },
       "part4": {
         "status": "original_unresolved",
