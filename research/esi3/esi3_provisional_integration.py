@@ -238,6 +238,36 @@ def integrate(date):
                 q=label_counts[str(w)];q["original"]+=x;q["candidate"]+=y
                 if x!=y:q["changed"].append({"date":dt,"direction":k,"original_level":a,"candidate_level":b,"extreme":ex,"original_hit":x,"candidate_hit":y})
     base["part6"]["original_daily_target_audit"]={"counts":counts,"differences":diff,"labels":label_counts}
+    # PART7: connect actual causal PART2 EWMA event to existing PART3 diagnostics.
+    ew=0.0;prev=0.0;td=0;te=14;last={};events=[]
+    for j in range(4,i+1):
+        old=td
+        if j>=14:
+            aj=sum(tr[j-14:j])/14
+            if td==0:
+                if c[j]-c[te]>=1.5*aj:td=1;te=j
+                elif c[te]-c[j]>=1.5*aj:td=-1;te=j
+            elif td==1:
+                if c[j]>=c[te]:te=j
+                elif c[te]-c[j]>=1.5*aj:td=-1;te=j
+            else:
+                if c[j]<=c[te]:te=j
+                elif c[j]-c[te]>=1.5*aj:td=1;te=j
+        y=logs[j-4:j+1]
+        acc=(2*y[0]-y[1]-2*y[2]-y[3]+2*y[4])/7
+        ew=.5*acc+.5*ew
+        sign=lambda x:(x>0)-(x<0)
+        sd=sign(ew)
+        if sd!=sign(prev) and sd==-old and j-last.get(sd,-100)>=4:
+            events.append({"date":s[j]["open_utc"][:10],"direction":sd})
+            last[sd]=j
+        prev=ew
+    signal=events[-1] if events and events[-1]["date"]==date else None
+    base["part5"]["selected_signal"]=signal
+    base["part6"]["status"]="USER_APPROVED_CONDITIONAL_RECONSTRUCTION"
+    base["part6"]["probabilities"]={"ABCD":candidate,"EFGH":extra}
+    base["part6"]["acceptance_run"]=46775113874
+    base["part7"]={"status":"PARTIAL_CAUSAL_CONNECTION","part2_signal":signal,"last_part2_signal":events[-1] if events else None,"part3_selected_diagnostics":base["rule_result"].get(str(signal["direction"])) if signal else None,"part4_state":base["part4_observed"],"part5_flow_alignment":base["part5"]["current_flow_alignment"],"part6_targets":targets,"part6_probabilities":base["part6"]["probabilities"],"final_prediction":None,"blocker":"Original reaction inputs and certified PART3 filtering/PART5 decision linkage not yet recovered; no final integrated forecast."}
     base["status"]="PROVISIONAL_INTEGRATION_NOT_CANONICAL"
     return base
 if __name__=="__main__":
