@@ -270,6 +270,21 @@ def integrate(date):
     eligible={e["date"] for e in events if any(a<=e["date"] and calendar_date.fromisoformat(e["date"])+timedelta(days=10)<=calendar_date.fromisoformat(min(b,date)) for a,b in ranges)}
     expected={v["date"] for v in original_rows if any(a<=v["date"] and calendar_date.fromisoformat(v["date"])+timedelta(days=10)<=calendar_date.fromisoformat(min(b,date)) for a,b in ranges)}
     base["part2_signal_audit"]={"expected":len(expected),"actual":len(eligible),"matched":len(expected&eligible),"missing":sorted(expected-eligible),"extra":sorted(eligible-expected),"scope":"historical audit only"}
+    # PART7-3: evaluate saved tangent/reaction rules on actual causal signal prefixes.
+    from esi3_asof import existing_vectors
+    from esi3_rule_adapter import run as evaluate_saved_rules
+    historical={v["date"]:v for v in original_rows}
+    index={v["open_utc"][:10]:j for j,v in enumerate(s)}
+    audit_rows=[]
+    for event in events:
+        dt=event["date"]
+        if dt not in eligible:continue
+        j=index[dt]
+        v,rx=existing_vectors(s[:j+1],f[:j+1],event["direction"])
+        result=evaluate_saved_rules(v,rx)
+        audit_rows.append({"date":dt,"direction":event["direction"],"historical_status":historical.get(dt,{}).get("status"),"historical_early":historical.get(dt,{}).get("early"),"tangent_hits":result["tangent"]["hits"],"reaction_hits":result["reaction"]["hits"],"unknown":result["reaction"]["unknown"],"missing_inputs":result["missing_reaction_inputs"]})
+    hits=[v for v in audit_rows if v["tangent_hits"] or v["reaction_hits"]]
+    base["part7_filter_audit"]={"status":"DIAGNOSTIC_NOT_ADOPTED","n":len(audit_rows),"hits":len(hits),"protected_hits":sum(v["historical_status"] in ("normal","duplicate") for v in hits),"error_hits":sum(v["historical_status"] in ("late","early","other") for v in hits),"rows":audit_rows}
     base["part5"]["selected_signal"]=signal
     base["part6"]["status"]="USER_APPROVED_CONDITIONAL_RECONSTRUCTION"
     base["part6"]["probabilities"]={"ABCD":candidate,"EFGH":extra}
