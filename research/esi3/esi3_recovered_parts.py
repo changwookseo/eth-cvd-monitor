@@ -43,7 +43,7 @@ def market_shape(close, true_ranges, i, start, direction):
 
 
 def market_state(shape, spot, i, direction, m7):
-    """PART4-6 fixed state rules using the existing provisional m7 input."""
+    """PART4-6 fixed state rules with the caller’s documented m7 convention."""
     if shape is None:
         return None
     change = direction * (
@@ -80,6 +80,13 @@ def flow_alignment(spot, futures, direction):
     return alignment
 
 
+def futures_flow_acceleration(futures, i, direction):
+    """Direction-adjusted second backward difference of weighted CVD3 / 2."""
+    now, prior, before = (imbalance(futures, j, 3) for j in (i, i - 1, i - 2))
+    acceleration = direction * (now - 2 * prior + before) / 2
+    return acceleration if math.isfinite(acceleration) else None
+
+
 def touch_reactions(close, high, low, true_ranges, futures, trends, i, spatial_features):
     """PART5-2-3 first touch through today's close, using the origin ATR band."""
     reactions = {}
@@ -103,15 +110,13 @@ def touch_reactions(close, high, low, true_ranges, futures, trends, i, spatial_f
             continue
         signed_close = direction * (close[i] - level)
         position = "outside" if signed_close > tolerance else "inside" if signed_close < -tolerance else "boundary"
-        now, prior, before = (imbalance(futures, j, 3) for j in (i, i - 1, i - 2))
-        acceleration = direction * (now - 2 * prior + before) / 2
         reactions[key] = {
             "origin_index": origin,
             "direction": direction,
             "level": level,
             "origin_atr": atr,
             "close_position": position,
-            "futures_acceleration": acceleration if math.isfinite(acceleration) else None,
+            "futures_acceleration": futures_flow_acceleration(futures, i, direction),
         }
     return list(reactions.values())
 

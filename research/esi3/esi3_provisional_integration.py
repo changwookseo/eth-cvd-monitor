@@ -6,7 +6,7 @@ from pathlib import Path
 from esi3_asof import run
 from stage3_features import load
 from recovered_execution_model import num
-from esi3_recovered_parts import flow_alignment, market_shape, market_state, spot_error_condition, touch_reactions
+from esi3_recovered_parts import flow_alignment, market_shape, market_state, spot_error_condition, touch_reactions, futures_flow_acceleration
 ROOT=Path(__file__).parent
 def integrate(date):
     base=run(date)
@@ -32,10 +32,10 @@ def integrate(date):
         return {str(w):{"buy":sum(num(r,"buy_eth") for r in rows[-w:]),"sell":sum(num(r,"sell_eth") for r in rows[-w:]),"cvd":sum(num(r,"cvd_eth") for r in rows[-w:])} for w in (1,3,7,15)}
     base["part4_observed"]={"direction":d,"confirmation_date":s[start]["open_utc"][:10] if start is not None else None,"extreme_date":s[ext]["open_utc"][:10],"prior_atr14":atr,"spot":flow(s),"futures":flow(f)}
     i = len(c) - 1
-    shape = market_shape(c, tr, i, start, d) if start is not None else None
+    observed_shape = market_shape(c, tr, i, start, d) if start is not None else None
     # Keep the saved PART4-6 candidate input until the original m7 convention is recovered.
-    state = market_state(shape, s, i, d, d * (c[i] - c[i - 7]) / atr)
-    base["part4_observed"]["market_shape"] = shape
+    state = market_state(observed_shape, s, i, d, d * (c[i] - c[i - 7]) / atr)
+    base["part4_observed"]["market_shape"] = observed_shape
     if state is not None:
         base["part4_observed"]["state_candidate"] = {
             "state": state["state"],
@@ -296,6 +296,18 @@ def integrate(date):
     base["part7_filter_audit"]={"status":"DIAGNOSTIC_NOT_ADOPTED","n":len(audit_rows),"hits":len(hits),"protected_hits":sum(v["historical_status"] in ("normal","duplicate") for v in hits),"error_hits":sum(v["historical_status"] in ("late","early","other") for v in hits),"rows":audit_rows}
     ph=[v for v in audit_rows if v["precision_hits"]]
     base["part7_filter_audit"]["saved_precision_replay"]={"rules":len(safe_rules),"tolerance":1e-12,"hits":len(ph),"protected":sum(v["historical_status"] in ("normal","duplicate") for v in ph),"errors":sum(v["historical_status"] in ("late","early","other") for v in ph),"expected_hits":78}
+    overlap_source = "STAGE3_TANGENT_OVERLAP_20261201.json"
+    overlap_archive = json.loads((ROOT / overlap_source).read_text())
+    overlap = overlap_archive["result"]
+    base["part7_filter_audit"]["historical_reference"] = {
+        "source": overlap_source,
+        "method": overlap_archive["method"],
+        "asof_eligible": False,
+        "price_flow_rule_count": len(safe_rules),
+        "space_lead_rule_count": len(next(g["rules"] for g in tangent_archive["results"] if g["name"] == "space+lead")),
+        "reaction_rule_count": len(overlap_archive["rules"]),
+        "counts": {key: overlap[key] for key in ("tangent", "reaction", "overlap", "union", "remaining")},
+    }
     spot_match = spot_error_condition(s, i, signal["direction"]) if signal else None
     selected = signal if spot_match is False else None
     base["part5"]["selected_signal"] = selected
@@ -305,6 +317,20 @@ def integrate(date):
         "part3_pair_diagnostics": base["part3_pair_diagnostics"][str(signal["direction"])] if signal else None,
         "full_error_filter_complete": False,
         "observed_reversal_today": start == i and i > 14 and trends[i - 1] == -d,
+    }
+    # Saved PART5-1 reconstruction, independently of the provisional PART4-6 state.
+    joined_state = (
+        market_state(observed_shape, s, i, d, observed_shape["m7"])
+        if observed_shape is not None else None
+    )
+    base["part5"]["state_signal_join"] = {
+        "status": "HISTORICAL_RECONSTRUCTION_APPLIED_ASOF",
+        "sources": ["PART5_1_CURRENT_DATE_JOIN_20261201.json", "PART5_2_STATE_SIGNAL_JOIN_20261201.json"],
+        "state": joined_state,
+        "flow_alignment": base["part5"]["current_flow_alignment"],
+        "futures_acceleration": futures_flow_acceleration(f, i, d) if d else None,
+        "signal_assessment": base["part5"]["signal_assessment"],
+        "full_error_filter_complete": False,
     }
     reactions = touch_reactions(c, h, l, tr, f, trends, i, spatial_features)
     for reaction in reactions:
