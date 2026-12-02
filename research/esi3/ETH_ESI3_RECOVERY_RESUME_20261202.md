@@ -25,3 +25,6 @@ Confirmation run 46775113874 SUCCESS on ff8b6fa21aa3ee006452286170a8f13d9a8921b6
 
 ## PART7-1 causal integration run
 Run 46775365136 SUCCESS, source dc4666647e747e1af1ff77bc68f3aa560f0e5d43, artifact 15553033620. As-of 2026-11-29: observed trend -1, confirmed Nov5, last EWMA candidate Nov26 +1, no current signal, state slowing candidate (not certified), both 7d flows nonaligned. Targets 1538/1822.06; accepted PART6 ABCD/EFGH outputs connected. Final prediction null. PART3 reaction inputs and PART5 decision linkage remain open. Next validate causal EWMA event sequence against saved STAGE3 replay and connect actual rule inputs; no repeat PART6 tuning.
+
+## PART7-2 signal audit complete
+Run 46775586718 SUCCESS, source 6e92a9825f83850b6539ce66c06d59cc0c214e0e. Historical EWMA date audit expected 433 actual 433 matched 433 missing 0 extra 0. Date sequence certified for saved evaluation windows; direction and error-filter execution not yet certified. Preserve PART2 generator and accepted PART6. Next apply existing PART3 rule evaluators to each causal signal, compare protected and error counts; no historical date filters.
