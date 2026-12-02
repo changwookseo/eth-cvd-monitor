@@ -1,0 +1,54 @@
+{
+  "stage": "M03",
+  "status": "VALIDATED_ON_M02_RESTRICTED_SAMPLE",
+  "input_commit": "cd0d21b04faaab2155cb05cb4ffaceed767e8ff5",
+  "results_commit": "71b429ee5bb9d70701d94265268716bd8a19208a",
+  "remote_replay": "Six Python tests passed and all seven regenerated JSON files matched stored SHA-256.",
+  "input_manifest": "m03_quantification/input_manifest.json",
+  "result_hashes": "m03_quantification/results.sha256",
+  "validation": "m03_quantification/validation_summary.json",
+  "log": "m03_quantification/execution.log",
+  "A": {
+    "status": "VALIDATED",
+    "daily_rows": 180,
+    "calendar_horizons": [
+      1,
+      3,
+      7,
+      15,
+      30
+    ],
+    "outputs": [
+      "m03_quantification/a_daily.json",
+      "m03_quantification/a_economic_events.json"
+    ],
+    "coverage": "DXY excluded; four verified ETF events and one complete three-day sum; no adjacent full-period pairs."
+  },
+  "B": {
+    "status": "VALIDATED",
+    "calendar_windows": [
+      30,
+      60,
+      90
+    ],
+    "minimum_unique_count": [
+      10,
+      20,
+      30
+    ],
+    "output": "m03_quantification/b_intensity.json",
+    "DGS10_computed_by_window": [
+      645,
+      504,
+      362
+    ],
+    "coverage": "Only DGS10 passed reference counts. Missing warmup, insufficiency, zero SD and outliers are explicit."
+  },
+  "C": {
+    "status": "VALIDATED",
+    "output": "m03_quantification/c_surprises.json",
+    "coverage": "Two BOJ surprises of 0 bp, neutral. No verified CPI/PCE/PAYEMS expectations, no timely verified Fed expectation, two BOJ actual timing gaps."
+  },
+  "comparison": "m03_quantification/comparison_keys.json",
+  "next": "Wait for user direction before M04. No directional weights or probability corrections applied."
+}
