@@ -275,6 +275,9 @@ def integrate(date):
     from esi3_rule_adapter import run as evaluate_saved_rules
     historical={v["date"]:v for v in original_rows}
     index={v["open_utc"][:10]:j for j,v in enumerate(s)}
+    tangent_archive=json.loads((ROOT/"STAGE3_TANGENT_AUDIT_20261201.json").read_text())
+    tangent_names=tangent_archive["names"]
+    safe_rules=next(g["rules"] for g in tangent_archive["results"] if g["name"]=="price+flow")
     audit_rows=[]
     for event in events:
         dt=event["date"]
@@ -282,9 +285,12 @@ def integrate(date):
         j=index[dt]
         v,rx=existing_vectors(s[:j+1],f[:j+1],event["direction"])
         result=evaluate_saved_rules(v,rx)
-        audit_rows.append({"date":dt,"direction":event["direction"],"historical_status":historical.get(dt,{}).get("status"),"historical_early":historical.get(dt,{}).get("early"),"tangent_hits":result["tangent"]["hits"],"reaction_hits":result["reaction"]["hits"],"unknown":result["reaction"]["unknown"],"missing_inputs":result["missing_reaction_inputs"]})
+        precision_hits=[k for k,rule in enumerate(safe_rules) if all(v.get(tangent_names[t["j"]]) is not None and t["sign"]*(v[tangent_names[t["j"]]]-t["v"])>1e-12 for t in (rule["r"],rule["s"]))]
+        audit_rows.append({"date":dt,"direction":event["direction"],"historical_status":historical.get(dt,{}).get("status"),"historical_early":historical.get(dt,{}).get("early"),"precision_hits":precision_hits,"tangent_hits":result["tangent"]["hits"],"reaction_hits":result["reaction"]["hits"],"unknown":result["reaction"]["unknown"],"missing_inputs":result["missing_reaction_inputs"]})
     hits=[v for v in audit_rows if v["tangent_hits"] or v["reaction_hits"]]
     base["part7_filter_audit"]={"status":"DIAGNOSTIC_NOT_ADOPTED","n":len(audit_rows),"hits":len(hits),"protected_hits":sum(v["historical_status"] in ("normal","duplicate") for v in hits),"error_hits":sum(v["historical_status"] in ("late","early","other") for v in hits),"rows":audit_rows}
+    ph=[v for v in audit_rows if v["precision_hits"]]
+    base["part7_filter_audit"]["saved_precision_replay"]={"rules":len(safe_rules),"tolerance":1e-12,"hits":len(ph),"protected":sum(v["historical_status"] in ("normal","duplicate") for v in ph),"errors":sum(v["historical_status"] in ("late","early","other") for v in ph),"expected_hits":78}
     base["part5"]["selected_signal"]=signal
     base["part6"]["status"]="USER_APPROVED_CONDITIONAL_RECONSTRUCTION"
     base["part6"]["probabilities"]={"ABCD":candidate,"EFGH":extra}
