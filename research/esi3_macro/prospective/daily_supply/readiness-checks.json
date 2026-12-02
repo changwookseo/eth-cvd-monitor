@@ -1,0 +1,30 @@
+{
+  "historical_audit_replay": {
+    "target_utc_day": "2026-12-01",
+    "reset_utc": "2026-12-02T00:00:00+00:00",
+    "audit_checked_utc": "2026-12-02T05:26:16.116863+00:00",
+    "ready": true,
+    "blockers": []
+  },
+  "current_snapshot": {
+    "target_utc_day": "2026-12-01",
+    "reset_utc": "2026-12-02T00:00:00+00:00",
+    "audit_checked_utc": "2026-12-02T05:26:16.116863+00:00",
+    "ready": true,
+    "blockers": []
+  },
+  "next_reset_without_new_audit": {
+    "target_utc_day": "2026-12-02",
+    "reset_utc": "2026-12-03T00:00:00+00:00",
+    "audit_checked_utc": "2026-12-02T05:26:16.116863+00:00",
+    "ready": false,
+    "blockers": [
+      "missing current closed-day verification",
+      "audit observation is outside the current completed-day window",
+      "file coverage does not reach the target close: binance_spot_daily.csv",
+      "file coverage does not reach the target close: binance_futures_daily.csv",
+      "file coverage does not reach the target close: binance_oi_daily.csv",
+      "file coverage does not reach the target close: binance_funding_recent_events.csv"
+    ]
+  }
+}
