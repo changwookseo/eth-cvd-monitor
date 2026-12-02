@@ -16,3 +16,6 @@ Run 46774164317 on 6f7f7e8d9868d72091ddf9c3b09b391de772cf56 succeeded. 2495 date
 
 ## Learning convention audit
 Runs 46774426754 (origin44 zero counter), 46774537002 (origin45 zero counter), 46774635179 (reverse maturity order) do not reproduce original weights. Restore verified baseline origin45 one-based chronological order. Stop blind parameter changes; recover original training source or exact saved convention before further modification. PART7 remains incomplete.
+
+## User-approved E-H selection
+User approves minimax absolute weight error candidate (origin45, zero-based steps, chronological maturity). Prior run 46774537002 max errors 0.00009223139954117089 / 0.0002290533575226121 / 0.00012498967077170797. Selected source commit ff8b6fa21aa3ee006452286170a8f13d9a8921b6, blob 0afb0e063129120ea5a50aa12ee27a5cb0e491ed identical to prior tested candidate. Confirmation replay pending; adopt only if target/labels and all accuracy metrics preserved and weight errors reproduced. Original weights retained separately; approximate reconstruction not exact. Then proceed PART7.
