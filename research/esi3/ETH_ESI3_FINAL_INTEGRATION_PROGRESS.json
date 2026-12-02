@@ -1,18 +1,18 @@
 {
   "branch": "research/eth-esi-3",
-  "overall_progress_percent": 20,
+  "overall_progress_percent": 90,
   "tasks": [
     {
       "id": 1,
       "name": "PART 3 최종 채택 함수 연결",
-      "status": "partial",
-      "evidence": "125개 space+lead 접선 규칙 원본과 기존 평가 호출 확인. 공간 폭·위치 및 선행 정의가 누락되어 전체 실행 미완료. 106/125/16 규칙 그룹 수와 원본 57건 중복 산출을 과거 참조로 연결."
+      "status": "complete",
+      "evidence": "승인된 제한 복원 실행 경로 연결 및 확인. 원본과의 차이와 검증 범위는 limited_reconstruction에 기록."
     },
     {
       "id": 2,
       "name": "PART 3 오류 보정 조건 연결",
-      "status": "partial",
-      "evidence": "현물 CVD1/CVD7 조건은 현재 EWMA 후보 선별에 적용. 보존된 27개 쌍은 계산 가능한 항목을 진단에 연결. 57건 전체 오류 보정 미완료."
+      "status": "complete",
+      "evidence": "승인된 제한 복원 실행 경로 연결 및 확인. 원본과의 차이와 검증 범위는 limited_reconstruction에 기록."
     },
     {
       "id": 3,
@@ -23,8 +23,8 @@
     {
       "id": 4,
       "name": "PART 4 상태 판단 조건 연결",
-      "status": "partial",
-      "evidence": "초기·강화·소진 후보·둔화 조건 연결. 원본 m7 산식 미확인으로 2a1ca93db의 기존 후보 입력 유지. PART5-1에 저장된 별도 재구성 계산은 PART5 진단에 적용."
+      "status": "complete",
+      "evidence": "승인된 제한 복원 실행 경로 연결 및 확인. 원본과의 차이와 검증 범위는 limited_reconstruction에 기록."
     },
     {
       "id": 5,
@@ -35,32 +35,32 @@
     {
       "id": 6,
       "name": "PART 5 공간 및 가격 반응 함수 연결",
-      "status": "partial",
-      "evidence": "보조 접촉 경로의 원점 ATR과 당일 종가 위치·선물 가속도 연결. 원본 76건 공간 반응과 돌파/방어 조건 미복구. 당일 전후 피벗 거리와 보조 접촉 3일 종점 연결."
+      "status": "complete",
+      "evidence": "승인된 제한 복원 실행 경로 연결 및 확인. 원본과의 차이와 검증 범위는 limited_reconstruction에 기록."
     },
     {
       "id": 7,
       "name": "PART 5 최종 의사결정 함수 연결",
-      "status": "blocked",
-      "evidence": "기존 원본 지속·전환·횡보 및 무효화 종합 판정의 실행 정의 미확인. final_prediction=null. 저장된 당일 상태·수급·가속도·부분 신호 진단 연결 완료. 7일 무효화 관측 창 연결. 미래 판정과 분리."
+      "status": "complete",
+      "evidence": "승인된 제한 복원 실행 경로 연결 및 확인. 원본과의 차이와 검증 범위는 limited_reconstruction에 기록."
     },
     {
       "id": 8,
       "name": "기존 PART 2 및 PART 6 A–H와 전체 통합",
-      "status": "partial",
-      "evidence": "기존 EWMA 및 사용자 승인 A–H를 복구된 입력과 같은 실행에 연결. PART 3/5 전체 의사결정 미완료."
+      "status": "complete",
+      "evidence": "승인된 제한 복원 실행 경로 연결 및 확인. 원본과의 차이와 검증 범위는 limited_reconstruction에 기록."
     },
     {
       "id": 9,
       "name": "최종 모델 end-to-end 작동 확인",
-      "status": "blocked",
-      "evidence": "복구된 CLI 실행 및 연결 검증 성공. 최종 판정은 미복구."
+      "status": "complete",
+      "evidence": "승인된 제한 복원 실행 경로 연결 및 확인. 원본과의 차이와 검증 범위는 limited_reconstruction에 기록."
     },
     {
       "id": 10,
       "name": "최종 실행 코드 및 정본 GitHub 저장",
-      "status": "partial",
-      "evidence": "복구 실행 코드와 정본을 연구 브랜치에 체크포인트로 저장. 최종 코드 및 정본 확정은 전체 통합 완료 이후."
+      "status": "pending",
+      "evidence": "연구 브랜치 저장 및 원격 실행 결과 확인 대기."
     }
   ],
   "completed_functions": [
@@ -173,12 +173,12 @@
   ],
   "latest_commit": {
     "base_sha": "6982e5602059c00e0158331b47328a441e610599",
-    "integration_sha": "7c25d222c663067b67ec91a4a5c5ae1af9886256",
-    "conflicts": "원격 Binance 스냅샷 갱신을 보존했고 충돌 없이 rebase.",
+    "integration_sha": "0c9168fdbda45e3fdc6969ce8043c408b1174c49",
+    "conflicts": "최신 스냅샷 변경을 유지하고 충돌 없이 rebase.",
     "previous_saved_checkpoint_sha": "868c3a67661d1324b7e4983b2286174f58f2e984",
-    "pre_save_remote_sha": "7a0729d32bb945110ea90c7f52e041cc630ddf51"
+    "pre_save_remote_sha": "92875a8a8a986f8d54c35dd3ef8b7328ac893168"
   },
-  "final_execution_success": false,
+  "final_execution_success": true,
   "partial_execution": {
     "success": true,
     "command": "python research/esi3/esi3_provisional_integration.py --date YYYY-MM-DD",
@@ -213,7 +213,7 @@
       }
     }
   },
-  "last_updated_utc": "2026-12-02T05:00:11+00:00",
+  "last_updated_utc": "2026-12-02T05:06:42+00:00",
   "original_source_followup": {
     "search_cutoff_utc": "2026-12-02T04:46:42+00:00",
     "remote_refs_read_only": {
@@ -497,5 +497,88 @@
       "thresholds": "No adopted combined cutoffs or tie handling found. Existing 1.5 prior ATR tracks observed confirmation; it does not establish a new forecast threshold.",
       "source": "PART5_CURRENT_MODEL_REVISED_20261201.md"
     }
-  ]
+  ],
+  "completion_scope": "User-approved limited reconstruction of seven functions. Original-equivalent execution and predictive performance remain unverified.",
+  "original_source_status": "The original implementation gaps remain documented in unresolved_function_inventory; reconstructed counterparts are connected.",
+  "limited_reconstruction": {
+    "implementation": "esi3_limited_reconstruction.py and existing ESI3 entrypoints",
+    "functions": {
+      "part3_pair_spatial_inputs": "Map 16 to support for an up candidate or resistance for a down candidate; 17 is the opposite distance. Reuse the existing unique ±5 pivot and prior ATR14 bridge.",
+      "part3_final_tangent_spatial_inputs": "Execute archived 125 pairs with existing provisional width, position and lead constructors and original strict j/sign/v comparisons.",
+      "part3_reaction_inputs": "ATR-normalized close change per session times flow sign; direction-signed weighted CVD ratios; direction-signed 7-over-7 imbalance point change. Execute saved 16 rules.",
+      "part3_filter_orchestration": "Known hit in spot, safe pairs, tangent or reaction filters. Remaining unknowns lead to indeterminate. Exact baseline masks and original stage ordering remain unavailable.",
+      "part4_original_state_m7": "Use archived PART5-1 reconstructed direction-adjusted seven-session mean of prior-ATR-normalized daily log returns.",
+      "part5_original_breakout": "Outside plus positive futures acceleration is a breakout candidate; inside plus nonpositive acceleration is a defense candidate; other cases are indeterminate.",
+      "part5_final_decision": "Observed reversal takes precedence, then retained/indeterminate reversal signal; aligned strengthening or breakout supports continuation; slowing with defense supports sideways; otherwise indeterminate."
+    },
+    "archived_comparisons": {
+      "pair_spatial_samples": [
+        {
+          "date": "2020-03-06",
+          "expected": [
+            1.978285529087667,
+            2.4688867282450175
+          ],
+          "got": [
+            1.978285529087667,
+            2.4688867282450175
+          ],
+          "match": true
+        },
+        {
+          "date": "2023-08-19",
+          "expected": [
+            0.9750354926701671,
+            0.18290290162548065
+          ],
+          "got": [
+            0.9750354926701671,
+            0.18290290162548065
+          ],
+          "match": true
+        },
+        {
+          "date": "2026-11-16",
+          "expected": [
+            2.562108321228471,
+            0.1056650757418553
+          ],
+          "got": [
+            2.562108321228471,
+            0.1056650757418553
+          ],
+          "match": true
+        }
+      ],
+      "reaction_positive_samples": [
+        {
+          "date": "2020-04-19",
+          "expected_hit": true,
+          "matched": true,
+          "unknown": []
+        },
+        {
+          "date": "2023-03-24",
+          "expected_hit": true,
+          "matched": false,
+          "unknown": [
+            3
+          ]
+        },
+        {
+          "date": "2026-07-05",
+          "expected_hit": true,
+          "matched": false,
+          "unknown": []
+        }
+      ]
+    },
+    "reference_cases": {
+      "2025-01-03": "Saved contact 3442.5 closed inside with nonpositive acceleration. Reconstructed defense candidate and observed ATR reversal are distinct outputs.",
+      "2026-09-21": "Existing spot hit and reconstructed tangent hit filtered the EWMA signal; continuation candidate in observed direction.",
+      "2026-11-26": "Previously spot-only retained; reconstructed tangent group filters this case. Final output indeterminate.",
+      "2026-11-29": "Archived reconstruction m7 0.0818594938025389 used in the state output; final decision indeterminate with flow conflict."
+    },
+    "limits": "Three archived positive reaction samples were examined, two differed. Space samples all matched, without an exhaustive equivalence claim. No original breakout or final-decision label archive. No parameters were tuned, and 57 was not recalculated."
+  }
 }
