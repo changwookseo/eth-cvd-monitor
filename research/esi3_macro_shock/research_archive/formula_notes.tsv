@@ -1,0 +1,33 @@
+M01|available|입력 계약, 허용 목록, 원본 보전, 숫자·공개 시각·신선도 검사; 초기 실패 근거와 복구 코드 모두 보존|m01_context.py,M01_INPUT_CONTRACT.json
+M02|partial|최초 공개 시각·빈티지, RSI/MACD/SMA 계산과 시점 적격성은 별도로 저장|m02_remaining/technicals.py,m02_remaining/validation_results.json
+M03|available|delta, market_change, etf_window, zscore, expected_difference; 창 길이와 단위는 원본 함수 참조|m03_quantification/run.py
+M04|partial|Pearson/Spearman, 블록 재표집, Holm, 비중첩, A–H 역사 패널 결측|m04_lag/statistics_m04.py,m04_lag/explanation.py
+M05|available|flags, losses, Holm; 강도·지속·일치·충돌 및 적용 제외 조건|m05_conditional/run.py,m05_conditional/protocol.json
+M06|available|가격 보정 채택 감사; 실행 가능한 보정 함수 채택 기록 없음|m06_adoption/audit.py,m06_adoption/decision.json
+M07|partial|실제 발행과 제한 복원 분리; 시점 매칭·만기 검증, 3일 방향 미연결|prospective/daily_supply/FINAL_M07.md,prospective/daily_supply/transition.py
+M07-2|partial|완료 분봉 경계, 엄격한 OI·펀딩 직전 조회, 발표 전 증거와 대조군|m07_event_validation/02_lead/market.py
+M07-4|available|최초 충격, FOMC 성명과 회견, 발표 이후 고정 시간 반응|m07_event_validation/04_shock/shock.py
+M08|not_executed|공개된 것은 진입 점검 계약이며 M08 성능 실행과 구분|prospective/m08_gate.py,prospective/daily_supply/M08_ENTRY_STATUS.json
+R3|partial|원자료 공개 시점과 제한 복원·사후 자료를 분리|live_r3/build.py,live_r3/replay.py
+R4|partial|event_stats, macro_lag, combined, Holm; 독립 짝 미충족|live_r4/analyze.py,live_r4/R4B_RESULTS.json
+R5|available|읽기 전용 운영 보고서 및 호출 규칙|live_r5/operate.py,live_r5/CALL_RULES.md
+S01|design_only|분류와 충격 상태 설계·확인|s01/lifecycle.py,s01/DESIGN.md
+S02|partial|실제 발표 시각 기준 시장 조인 및 결측·정본 예측 구분|s02/build_panel.py
+S03|available|A 절대 가격 충격, B 사전 변동성 상대 충격, C 수급·시장 반응 결합 후보|s03/METHOD.md,s03/analyze.py
+S04|available|일정·선형·지수·비선형, 고정·가변 분모와 우측 검열|s04/METHOD.md,s04/analyze.py
+S05|available|가격·CVD·OI 회복, 관측 시점 이후의 별도 검증 목표|s05/METHOD.md,s05/INTERFACE.md,s05/analyze.py
+S06|available|read-only prepare/eligible_shock; 결측 또는 만료시 기준 복귀|s06/bridge.py,s06/INTERFACE.md,s06/S07_ADMISSION.md
+S07|partial|A~G 결합 비교, 제한 복원과 실제 정본 발행 구분|s07/compare.py,s07/replay.py,s06/bridge.py
+S07-A|available|A는 원래 기준값 유지|s06/bridge.py
+S07-B|available|B 입력 z|s06/bridge.py
+S07-C|available|C 입력 z×u|s06/bridge.py
+S07-D|available|D 입력 z×v|s06/bridge.py
+S07-E|available|E 입력 z×(1+v)/2|s06/bridge.py
+S07-F|available|F 입력 z×(1+u+v)/3|s06/bridge.py
+S07-G|available|반대 충격 경보, 기준 확률·목표 보존|s06/bridge.py,s08/audit.py
+S08|partial|동결 EWMA 판정 호출, k−i>10 및 i<e−3; 실제 비교 짝은 미확보|s08/audit.py,s08/S08_REPORT.md
+S07-8-1|available|N=공격 매도−공격 매수, A=−1000R/N, J=N/총량, C=로그수익률/(사전 SD×√기간)|s07_8_1/analyze.py,s07_8_1/REPORT.md
+S07-8-2|partial|고정 logit(A)+표준화 파생 입력×β; OI는 이전 시각, 선물 CVD는 완료 구간, 청산량 결합 미산출|s07_8_2/analyze.py,s07_8_2/REPORT.md
+S07-8-3|available|연속 완화·속도·기울기·두 길이 동시 완화·관측 이후 재확대; 독립 후보는 15분 B|s07_8_3/analyze.py,s07_8_3/REPORT.md
+S07-8-4|partial|동결 A/B, 저장 일봉 지지선 거리 (종가−지지선)/직전 ATR14; 재시험 원본 미확보|s07_8_4/analyze.py,s07_8_4/source_manifest.json
+S07-8-5|available|가격 방어 잔차 변화와 예측 전 상태의 기술 집계; 새 분류 모형 적합 없음|s07_8_5/analyze.py,s07_8_5/REPORT.md

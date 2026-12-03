@@ -1,0 +1,884 @@
+[
+  {
+    "study_id": "M00",
+    "revision": 1,
+    "availability": "design_only",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/ETH_ESI_3_0_MACRO_RESEARCH_CANONICAL.md"
+    ],
+    "implementation_refs": [],
+    "variables_and_parameters": "Exact inputs and settings are preserved in the linked method/code and the full source inventory.",
+    "formula_source_refs": [],
+    "missing_original": null
+  },
+  {
+    "study_id": "M01",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/M01_INPUT_CONTRACT.json",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m01_run_20261202/README.md"
+    ],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m01_context.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/test_m01_context.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/test_m01_recovery.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m01_recovery/verify.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m01_run_20261202/run_audit.py"
+    ],
+    "variables_and_parameters": "입력 계약, 허용 목록, 원본 보전, 숫자·공개 시각·신선도 검사; 초기 실패 근거와 복구 코드 모두 보존",
+    "formula_source_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m01_context.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/M01_INPUT_CONTRACT.json"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "M02",
+    "revision": 1,
+    "availability": "partial",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m02_collection/README.md",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m02_remaining/README.md",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m02_source_research/README.md"
+    ],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m02_collection/collect.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m02_collection/verify.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m02_remaining/collect_evidence.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m02_remaining/technicals.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m02_remaining/verify.py"
+    ],
+    "variables_and_parameters": "최초 공개 시각·빈티지, RSI/MACD/SMA 계산과 시점 적격성은 별도로 저장",
+    "formula_source_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m02_remaining/technicals.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m02_remaining/validation_results.json"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "M03",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m03_quantification/README.md"
+    ],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m03_quantification/run.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m03_quantification/test_run.py"
+    ],
+    "variables_and_parameters": "delta, market_change, etf_window, zscore, expected_difference; 창 길이와 단위는 원본 함수 참조",
+    "formula_source_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m03_quantification/run.py"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "M04",
+    "revision": 1,
+    "availability": "partial",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m04_lag/README.md"
+    ],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m04_lag/explanation.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m04_lag/prepare.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m04_lag/run.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m04_lag/statistics_m04.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m04_lag/test_m04.py"
+    ],
+    "variables_and_parameters": "Pearson/Spearman, 블록 재표집, Holm, 비중첩, A–H 역사 패널 결측",
+    "formula_source_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m04_lag/statistics_m04.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m04_lag/explanation.py"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "M05",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m05_conditional/README.md",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m05_conditional/calibration.json",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m05_conditional/protocol.json"
+    ],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m05_conditional/run.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m05_conditional/test_m05.py"
+    ],
+    "variables_and_parameters": "flags, losses, Holm; 강도·지속·일치·충돌 및 적용 제외 조건",
+    "formula_source_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m05_conditional/run.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m05_conditional/protocol.json"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "M06",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m06_adoption/README.md"
+    ],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m06_adoption/audit.py"
+    ],
+    "variables_and_parameters": "가격 보정 채택 감사; 실행 가능한 보정 함수 채택 기록 없음",
+    "formula_source_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m06_adoption/audit.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m06_adoption/decision.json"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "M07",
+    "revision": 1,
+    "availability": "partial",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/ETH_ESI_3_0_MACRO_RESEARCH_REVISION_M07.md",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/ETH_ESI_3_0_MACRO_RESUME_20261202.md",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_availability/ASSESSMENT.md",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_availability/PROSPECTIVE_DESIGN.md",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_core_link/README.md"
+    ],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_core_link/pin_sources.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_core_link/replay_original.js",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_core_link/run.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_core_link/verify.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/prospective/bls_probe.py"
+    ],
+    "variables_and_parameters": "실제 발행과 제한 복원 분리; 시점 매칭·만기 검증, 3일 방향 미연결",
+    "formula_source_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/prospective/daily_supply/FINAL_M07.md",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/prospective/daily_supply/transition.py"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "M07-1",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/01_events/collect.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/01_events/collect_schedule.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/01_events/run.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/01_events/schedule_proof.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/01_events/supplement.py"
+    ],
+    "variables_and_parameters": "Exact inputs and settings are preserved in the linked method/code and the full source inventory.",
+    "formula_source_refs": [],
+    "missing_original": null
+  },
+  {
+    "study_id": "M07-2",
+    "revision": 1,
+    "availability": "partial",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/02_lead/README.md"
+    ],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/02_lead/collect.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/02_lead/market.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/02_lead/run.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/02_lead/supplement.py"
+    ],
+    "variables_and_parameters": "완료 분봉 경계, 엄격한 OI·펀딩 직전 조회, 발표 전 증거와 대조군",
+    "formula_source_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/02_lead/market.py"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "M07-3",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/03_expectations/README.md"
+    ],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/03_expectations/run.py"
+    ],
+    "variables_and_parameters": "Exact inputs and settings are preserved in the linked method/code and the full source inventory.",
+    "formula_source_refs": [],
+    "missing_original": null
+  },
+  {
+    "study_id": "M07-4",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/04_shock/README.md"
+    ],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/04_shock/run.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/04_shock/shock.py"
+    ],
+    "variables_and_parameters": "최초 충격, FOMC 성명과 회견, 발표 이후 고정 시간 반응",
+    "formula_source_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/04_shock/shock.py"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "M07-5",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/05_reset/README.md"
+    ],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/05_reset/run.py"
+    ],
+    "variables_and_parameters": "Exact inputs and settings are preserved in the linked method/code and the full source inventory.",
+    "formula_source_refs": [],
+    "missing_original": null
+  },
+  {
+    "study_id": "M07-6",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/06_outcomes/README.md"
+    ],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/06_outcomes/run.py"
+    ],
+    "variables_and_parameters": "Exact inputs and settings are preserved in the linked method/code and the full source inventory.",
+    "formula_source_refs": [],
+    "missing_original": null
+  },
+  {
+    "study_id": "M07-7",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/07_unscheduled/README.md"
+    ],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/07_unscheduled/run.py"
+    ],
+    "variables_and_parameters": "Exact inputs and settings are preserved in the linked method/code and the full source inventory.",
+    "formula_source_refs": [],
+    "missing_original": null
+  },
+  {
+    "study_id": "M07-8",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_availability/ASSESSMENT.md",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_availability/PROSPECTIVE_DESIGN.md",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_core_link/README.md",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/08_integration/README.md"
+    ],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_core_link/pin_sources.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_core_link/replay_original.js",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_core_link/run.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_core_link/verify.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/m07_event_validation/08_integration/run.py"
+    ],
+    "variables_and_parameters": "Exact inputs and settings are preserved in the linked method/code and the full source inventory.",
+    "formula_source_refs": [],
+    "missing_original": null
+  },
+  {
+    "study_id": "M08",
+    "revision": 1,
+    "availability": "not_executed",
+    "original_definition_refs": [],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/prospective/m08_gate.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/prospective/test_m08_gate.py"
+    ],
+    "variables_and_parameters": "공개된 것은 진입 점검 계약이며 M08 성능 실행과 구분",
+    "formula_source_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/prospective/m08_gate.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/prospective/daily_supply/M08_ENTRY_STATUS.json"
+    ],
+    "missing_original": "M08 진입 기준 미충족"
+  },
+  {
+    "study_id": "M09",
+    "revision": 1,
+    "availability": "not_executed",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/ETH_ESI_3_0_MACRO_RESEARCH_CANONICAL.md"
+    ],
+    "implementation_refs": [],
+    "variables_and_parameters": "Exact inputs and settings are preserved in the linked method/code and the full source inventory.",
+    "formula_source_refs": [],
+    "missing_original": "승인과 선행 검증 필요"
+  },
+  {
+    "study_id": "R1",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r1/R1_SCOPE.md",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r1/R3_R4_DESIGN.md"
+    ],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r1/snapshot.py"
+    ],
+    "variables_and_parameters": "Exact inputs and settings are preserved in the linked method/code and the full source inventory.",
+    "formula_source_refs": [],
+    "missing_original": null
+  },
+  {
+    "study_id": "R2",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r2/CALL_RULES.md",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r2/OPERATING_REPORT.md"
+    ],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r2/report.py"
+    ],
+    "variables_and_parameters": "Exact inputs and settings are preserved in the linked method/code and the full source inventory.",
+    "formula_source_refs": [],
+    "missing_original": null
+  },
+  {
+    "study_id": "R3",
+    "revision": 1,
+    "availability": "partial",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r3/R3_REPORT.md"
+    ],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r3/build.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r3/collect_r3.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r3/replay.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r3/validate.py"
+    ],
+    "variables_and_parameters": "원자료 공개 시점과 제한 복원·사후 자료를 분리",
+    "formula_source_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r3/build.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r3/replay.py"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "R4",
+    "revision": 1,
+    "availability": "partial",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r4/R4_REPORT.md"
+    ],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r4/analyze.py"
+    ],
+    "variables_and_parameters": "event_stats, macro_lag, combined, Holm; 독립 짝 미충족",
+    "formula_source_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r4/analyze.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r4/R4B_RESULTS.json"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "R5",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r5/CALL_RULES.md",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r5/FINAL_OPERATING_REPORT.md"
+    ],
+    "implementation_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r5/operate.py"
+    ],
+    "variables_and_parameters": "읽기 전용 운영 보고서 및 호출 규칙",
+    "formula_source_refs": [
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r5/operate.py",
+      "4833ea6abdb54645b9f83b5bca320ba0fb81119f:research/esi3_macro/live_r5/CALL_RULES.md"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "S00",
+    "revision": 1,
+    "availability": "design_only",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/ESI3_INTEGRATION_CONTRACT.md",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/ONE_COMMAND_EXECUTION_PROTOCOL.md",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/S00_RESEARCH_CANONICAL.md"
+    ],
+    "implementation_refs": [],
+    "variables_and_parameters": "Exact inputs and settings are preserved in the linked method/code and the full source inventory.",
+    "formula_source_refs": [],
+    "missing_original": null
+  },
+  {
+    "study_id": "S01",
+    "revision": 1,
+    "availability": "design_only",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s01/DESIGN.md"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s01/inventory.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s01/lifecycle.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s01/test_lifecycle.py"
+    ],
+    "variables_and_parameters": "분류와 충격 상태 설계·확인",
+    "formula_source_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s01/lifecycle.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s01/DESIGN.md"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "S02",
+    "revision": 1,
+    "availability": "partial",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s02/S02_REPORT.md"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s02/build_panel.py"
+    ],
+    "variables_and_parameters": "실제 발표 시각 기준 시장 조인 및 결측·정본 예측 구분",
+    "formula_source_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s02/build_panel.py"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "S03",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s03/METHOD.md",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s03/S03_REPORT.md",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s03/training_parameters.json"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s03/analyze.py"
+    ],
+    "variables_and_parameters": "A 절대 가격 충격, B 사전 변동성 상대 충격, C 수급·시장 반응 결합 후보",
+    "formula_source_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s03/METHOD.md",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s03/analyze.py"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "S04",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s04/METHOD.md",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s04/S04_REPORT.md",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s04/model_parameters.json"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s04/analyze.py"
+    ],
+    "variables_and_parameters": "일정·선형·지수·비선형, 고정·가변 분모와 우측 검열",
+    "formula_source_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s04/METHOD.md",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s04/analyze.py"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "S05",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s05/INTERFACE.md",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s05/METHOD.md",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s05/S05_REPORT.md",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s05/parameters.json"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s05/analyze.py"
+    ],
+    "variables_and_parameters": "가격·CVD·OI 회복, 관측 시점 이후의 별도 검증 목표",
+    "formula_source_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s05/METHOD.md",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s05/INTERFACE.md",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s05/analyze.py"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "S06",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/INTERFACE.md",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/S06_REPORT.md",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/S07_ADMISSION.md"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/bridge.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/explore.py"
+    ],
+    "variables_and_parameters": "read-only prepare/eligible_shock; 결측 또는 만료시 기준 복귀",
+    "formula_source_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/bridge.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/INTERFACE.md",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/S07_ADMISSION.md"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "S07",
+    "revision": 1,
+    "availability": "partial",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/S07_REPORT.md"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/compare.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/replay.py"
+    ],
+    "variables_and_parameters": "A~G 결합 비교, 제한 복원과 실제 정본 발행 구분",
+    "formula_source_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/compare.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/replay.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/bridge.py"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "S07-A",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/S07_REPORT.md"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/compare.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/replay.py"
+    ],
+    "variables_and_parameters": "A는 원래 기준값 유지",
+    "formula_source_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/bridge.py"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "S07-B",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/S07_REPORT.md"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/bridge.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/compare.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/replay.py"
+    ],
+    "variables_and_parameters": "B 입력 z",
+    "formula_source_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/bridge.py"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "S07-C",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/S07_REPORT.md"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/bridge.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/compare.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/replay.py"
+    ],
+    "variables_and_parameters": "C 입력 z×u",
+    "formula_source_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/bridge.py"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "S07-D",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/S07_REPORT.md"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/bridge.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/compare.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/replay.py"
+    ],
+    "variables_and_parameters": "D 입력 z×v",
+    "formula_source_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/bridge.py"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "S07-E",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/S07_REPORT.md"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/bridge.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/compare.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/replay.py"
+    ],
+    "variables_and_parameters": "E 입력 z×(1+v)/2",
+    "formula_source_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/bridge.py"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "S07-F",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/S07_REPORT.md"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/bridge.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/compare.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/replay.py"
+    ],
+    "variables_and_parameters": "F 입력 z×(1+u+v)/3",
+    "formula_source_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/bridge.py"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "S07-G",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/S07_REPORT.md"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/bridge.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/compare.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07/replay.py"
+    ],
+    "variables_and_parameters": "반대 충격 경보, 기준 확률·목표 보존",
+    "formula_source_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s06/bridge.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s08/audit.py"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "S08",
+    "revision": 1,
+    "availability": "partial",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s08/S08_REPORT.md"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s08/audit.py"
+    ],
+    "variables_and_parameters": "동결 EWMA 판정 호출, k−i>10 및 i<e−3; 실제 비교 짝은 미확보",
+    "formula_source_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s08/audit.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s08/S08_REPORT.md"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "S09",
+    "revision": 1,
+    "availability": "not_executed",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/ESI3_INTEGRATION_CONTRACT.md"
+    ],
+    "implementation_refs": [],
+    "variables_and_parameters": "Exact inputs and settings are preserved in the linked method/code and the full source inventory.",
+    "formula_source_refs": [],
+    "missing_original": "독립 효과 및 별도 사용자 승인 필요"
+  },
+  {
+    "study_id": "S07-8",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_1/REPORT.md",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_2/REPORT.md",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_3/REPORT.md",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_4/REPORT.md",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_5/REPORT.md"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_1/analyze.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_1/capture_live.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_2/analyze.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_3/analyze.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_4/analyze.py"
+    ],
+    "variables_and_parameters": "Exact inputs and settings are preserved in the linked method/code and the full source inventory.",
+    "formula_source_refs": [],
+    "missing_original": null
+  },
+  {
+    "study_id": "S07-8-1",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_1/REPORT.md"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_1/analyze.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_1/capture_live.py"
+    ],
+    "variables_and_parameters": "N=공격 매도−공격 매수, A=−1000R/N, J=N/총량, C=로그수익률/(사전 SD×√기간)",
+    "formula_source_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_1/analyze.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_1/REPORT.md"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "S07-8-2",
+    "revision": 1,
+    "availability": "partial",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_2/REPORT.md"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_2/analyze.py"
+    ],
+    "variables_and_parameters": "고정 logit(A)+표준화 파생 입력×β; OI는 이전 시각, 선물 CVD는 완료 구간, 청산량 결합 미산출",
+    "formula_source_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_2/analyze.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_2/REPORT.md"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "S07-8-3",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_3/REPORT.md"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_3/analyze.py"
+    ],
+    "variables_and_parameters": "연속 완화·속도·기울기·두 길이 동시 완화·관측 이후 재확대; 독립 후보는 15분 B",
+    "formula_source_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_3/analyze.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_3/REPORT.md"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "S07-8-4",
+    "revision": 1,
+    "availability": "partial",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_4/REPORT.md"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_4/analyze.py"
+    ],
+    "variables_and_parameters": "동결 A/B, 저장 일봉 지지선 거리 (종가−지지선)/직전 ATR14; 재시험 원본 미확보",
+    "formula_source_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_4/analyze.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_4/source_manifest.json"
+    ],
+    "missing_original": "저점 재시험 원본 미확보"
+  },
+  {
+    "study_id": "S07-8-5",
+    "revision": 1,
+    "availability": "available",
+    "original_definition_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_5/REPORT.md"
+    ],
+    "implementation_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_5/analyze.py"
+    ],
+    "variables_and_parameters": "가격 방어 잔차 변화와 예측 전 상태의 기술 집계; 새 분류 모형 적합 없음",
+    "formula_source_refs": [
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_5/analyze.py",
+      "db2154a5402987a1dd4d1792de7d03c8a25c4bcd:research/esi3_macro_shock/s07_8_5/REPORT.md"
+    ],
+    "missing_original": null
+  },
+  {
+    "study_id": "H01",
+    "revision": 1,
+    "availability": "not_executed",
+    "original_definition_refs": [],
+    "implementation_refs": [],
+    "missing_original": "Executable formula has not been specified for this new hypothesis."
+  },
+  {
+    "study_id": "H02",
+    "revision": 1,
+    "availability": "not_executed",
+    "original_definition_refs": [],
+    "implementation_refs": [],
+    "missing_original": "Executable formula has not been specified for this new hypothesis."
+  },
+  {
+    "study_id": "H03",
+    "revision": 1,
+    "availability": "not_executed",
+    "original_definition_refs": [],
+    "implementation_refs": [],
+    "missing_original": "Executable formula has not been specified for this new hypothesis."
+  },
+  {
+    "study_id": "H04",
+    "revision": 1,
+    "availability": "not_executed",
+    "original_definition_refs": [],
+    "implementation_refs": [],
+    "missing_original": "Executable formula has not been specified for this new hypothesis."
+  },
+  {
+    "study_id": "H05",
+    "revision": 1,
+    "availability": "not_executed",
+    "original_definition_refs": [],
+    "implementation_refs": [],
+    "missing_original": "Executable formula has not been specified for this new hypothesis."
+  },
+  {
+    "study_id": "H06",
+    "revision": 1,
+    "availability": "not_executed",
+    "original_definition_refs": [],
+    "implementation_refs": [],
+    "missing_original": "Executable formula has not been specified for this new hypothesis."
+  },
+  {
+    "study_id": "H07",
+    "revision": 1,
+    "availability": "not_executed",
+    "original_definition_refs": [],
+    "implementation_refs": [],
+    "missing_original": "Executable formula has not been specified for this new hypothesis."
+  },
+  {
+    "study_id": "H08",
+    "revision": 1,
+    "availability": "not_executed",
+    "original_definition_refs": [],
+    "implementation_refs": [],
+    "missing_original": "Executable formula has not been specified for this new hypothesis."
+  },
+  {
+    "study_id": "H09",
+    "revision": 1,
+    "availability": "not_executed",
+    "original_definition_refs": [],
+    "implementation_refs": [],
+    "missing_original": "Executable formula has not been specified for this new hypothesis."
+  }
+]
