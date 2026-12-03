@@ -1,0 +1,1275 @@
+{
+  "BH01": {
+    "hypothesis": {
+      "id": "BH01",
+      "parents": [
+        "H06",
+        "H09",
+        "S07-8-5"
+      ],
+      "papers": [
+        "P02",
+        "P03",
+        "P05",
+        "P19"
+      ],
+      "hypothesis": "참조점 의존과 가격 방어 잔차가 별도의 설명력을 갖는가",
+      "validation_condition": "관측된 취득가가 없으면 대리변수로 표기하고 시간순 비중첩 검증",
+      "blocker": "실제 취득가 자료 부재",
+      "state": "not_executed"
+    },
+    "groups": [
+      "A",
+      "F"
+    ],
+    "support_or_analogue": [
+      "C01",
+      "C32"
+    ],
+    "counter_or_alternative": [
+      "C07",
+      "C31"
+    ],
+    "earlier_academic_context": [
+      "L05"
+    ],
+    "prior_evidence": {
+      "id": "BH01",
+      "hypothesis": {
+        "id": "BH01",
+        "parents": [
+          "H06",
+          "H09",
+          "S07-8-5"
+        ],
+        "papers": [
+          "P02",
+          "P03",
+          "P05",
+          "P19"
+        ],
+        "hypothesis": "참조점 의존과 가격 방어 잔차가 별도의 설명력을 갖는가",
+        "validation_condition": "관측된 취득가가 없으면 대리변수로 표기하고 시간순 비중첩 검증",
+        "blocker": "실제 취득가 자료 부재",
+        "state": "not_executed"
+      },
+      "support_or_analogue": "C01,C32; 주소 원가와 집계 전망가치의 측정 경로",
+      "counterevidence_or_alternative": "C07,C31; 기계적 담보 청산도 가격 방어 잔차를 바꿀 수 있음",
+      "insufficient": "ETH 개인 기준점과 예측 시점 잔차의 연결 자료 없음",
+      "paper_ids": [
+        "C01",
+        "C07",
+        "C31",
+        "C32"
+      ],
+      "eth_hypothesis_tested": false
+    },
+    "observations": "과거 고점 낙폭과 고점 경과 시간, 원본 가격 방어 잔차",
+    "function_ids": [
+      "SPACE",
+      "RESIDUAL"
+    ],
+    "availability": "캔들·현물로 시장 경로와 방어를 조건부 계산, 개인 참조점 없음",
+    "feasibility": "시장 경로 추가설명만 가능, 개인 가설 보류",
+    "status": "design_only"
+  },
+  "BH02": {
+    "hypothesis": {
+      "id": "BH02",
+      "parents": [
+        "H02",
+        "M07-4",
+        "S04",
+        "S07-8-3"
+      ],
+      "papers": [
+        "P04",
+        "P11",
+        "P12",
+        "P13"
+      ],
+      "hypothesis": "연속된 공개 충격에서 확산 속도와 완화 지속 시간이 달라지는가",
+      "validation_condition": "최초 공개 시간을 고정하고 거래량·변동성·유동성 대조",
+      "blocker": "독립 사건·당시 예상치 부족",
+      "state": "not_executed"
+    },
+    "groups": [
+      "E"
+    ],
+    "support_or_analogue": [
+      "C18",
+      "C28"
+    ],
+    "counter_or_alternative": [
+      "C18"
+    ],
+    "earlier_academic_context": [
+      "P18",
+      "L23"
+    ],
+    "prior_evidence": {
+      "id": "BH02",
+      "hypothesis": {
+        "id": "BH02",
+        "parents": [
+          "H02",
+          "M07-4",
+          "S04",
+          "S07-8-3"
+        ],
+        "papers": [
+          "P04",
+          "P11",
+          "P12",
+          "P13"
+        ],
+        "hypothesis": "연속된 공개 충격에서 확산 속도와 완화 지속 시간이 달라지는가",
+        "validation_condition": "최초 공개 시간을 고정하고 거래량·변동성·유동성 대조",
+        "blocker": "독립 사건·당시 예상치 부족",
+        "state": "not_executed"
+      },
+      "support_or_analogue": "C18,C28; 일부 자산에서 시차 또는 양방향 정보 확산",
+      "counterevidence_or_alternative": "C18; 선행성이 보고된 자산 목록에 ETH가 없음",
+      "insufficient": "ETH 동일 뉴스 최초시각·확산 지속시간과 충격흡수 짝 미확보",
+      "paper_ids": [
+        "C18",
+        "C28"
+      ],
+      "eth_hypothesis_tested": false
+    },
+    "observations": "뉴스 최초 공개·중복 제거·확산 기간과 완화 분 수",
+    "function_ids": [
+      "SHOCK",
+      "DECAY"
+    ],
+    "availability": "기존 사건 시각과 일부 분봉, 뉴스 빈티지·전파 커버리지 부족",
+    "feasibility": "완전한 시각 증거가 있는 사건만",
+    "status": "design_only"
+  },
+  "BH03": {
+    "hypothesis": {
+      "id": "BH03",
+      "parents": [
+        "H03",
+        "H07",
+        "H09"
+      ],
+      "papers": [
+        "P06",
+        "P16",
+        "P17",
+        "P18"
+      ],
+      "hypothesis": "뉴스 가시성이 방향과 별개로 체결량 및 재확대와 관련되는가",
+      "validation_condition": "재게시를 제거하고 공개 강도와 가격 선행을 분리",
+      "blocker": "노출·시각 빈티지 부족",
+      "state": "not_executed"
+    },
+    "groups": [
+      "E"
+    ],
+    "support_or_analogue": [
+      "C10",
+      "C20"
+    ],
+    "counter_or_alternative": [
+      "C28"
+    ],
+    "earlier_academic_context": [
+      "P16",
+      "L26"
+    ],
+    "prior_evidence": {
+      "id": "BH03",
+      "hypothesis": {
+        "id": "BH03",
+        "parents": [
+          "H03",
+          "H07",
+          "H09"
+        ],
+        "papers": [
+          "P06",
+          "P16",
+          "P17",
+          "P18"
+        ],
+        "hypothesis": "뉴스 가시성이 방향과 별개로 체결량 및 재확대와 관련되는가",
+        "validation_condition": "재게시를 제거하고 공개 강도와 가격 선행을 분리",
+        "blocker": "노출·시각 빈티지 부족",
+        "state": "not_executed"
+      },
+      "support_or_analogue": "C10,C20; 공지 특성과 사건 반응의 차이",
+      "counterevidence_or_alternative": "C28; 가격도 검색과 소셜 활동에 영향을 줄 수 있음",
+      "insufficient": "가시성 독립 측정과 시점외 충격 재확대 결과 미확보",
+      "paper_ids": [
+        "C10",
+        "C20",
+        "C28"
+      ],
+      "eth_hypothesis_tested": false
+    },
+    "observations": "당시 출처 수와 체결량·충격 재확대",
+    "function_ids": [
+      "FLOW",
+      "SHOCK",
+      "DECAY"
+    ],
+    "availability": "체결 부분, 실시간 노출 로그 미확보",
+    "feasibility": "시점별 텍스트 우주가 있어야 검정",
+    "status": "design_only"
+  },
+  "BH04": {
+    "hypothesis": {
+      "id": "BH04",
+      "parents": [
+        "H04",
+        "H05",
+        "H09",
+        "S05",
+        "S07-8-5"
+      ],
+      "papers": [
+        "P01",
+        "P05",
+        "P08",
+        "P10"
+      ],
+      "hypothesis": "매도 압력과 방어 실패를 심리와 유동성 제약 중 무엇이 더 설명하는가",
+      "validation_condition": "동일 압력·사전 변동성·집행 비용의 신규 표본",
+      "blocker": "집계 체결로 개인 의도·손익 분류 불가",
+      "state": "not_executed"
+    },
+    "groups": [
+      "F"
+    ],
+    "support_or_analogue": [
+      "C06",
+      "C31"
+    ],
+    "counter_or_alternative": [
+      "C07",
+      "C09"
+    ],
+    "earlier_academic_context": [
+      "L33"
+    ],
+    "prior_evidence": {
+      "id": "BH04",
+      "hypothesis": {
+        "id": "BH04",
+        "parents": [
+          "H04",
+          "H05",
+          "H09",
+          "S05",
+          "S07-8-5"
+        ],
+        "papers": [
+          "P01",
+          "P05",
+          "P08",
+          "P10"
+        ],
+        "hypothesis": "매도 압력과 방어 실패를 심리와 유동성 제약 중 무엇이 더 설명하는가",
+        "validation_condition": "동일 압력·사전 변동성·집행 비용의 신규 표본",
+        "blocker": "집계 체결로 개인 의도·손익 분류 불가",
+        "state": "not_executed"
+      },
+      "support_or_analogue": "C06,C31; 파생 가격발견 및 같은 ETH 담보라도 경매 방식별 가격 반응 차이",
+      "counterevidence_or_alternative": "C07,C09; 강제 청산과 프로그램 집행이 심리적 해석의 경쟁 설명",
+      "insufficient": "동일 ETH 시장에서 심리·유동성·청산 직접 분해 불가",
+      "paper_ids": [
+        "C06",
+        "C07",
+        "C09",
+        "C31"
+      ],
+      "eth_hypothesis_tested": false
+    },
+    "observations": "순매도·가격 방어 잔차와 깊이·스프레드·실제 청산",
+    "function_ids": [
+      "FLOW",
+      "PRICE",
+      "RESIDUAL"
+    ],
+    "availability": "잔차 부분, 동시 호가·실제 청산 부족",
+    "feasibility": "시장 방어 탐색 가능, 심리와 유동성 직접 분해 보류",
+    "status": "design_only"
+  },
+  "BH05": {
+    "hypothesis": {
+      "id": "BH05",
+      "parents": [
+        "H08",
+        "H09",
+        "S07-8-3"
+      ],
+      "papers": [
+        "P03",
+        "P09",
+        "P20"
+      ],
+      "hypothesis": "RSI 과매도 지속과 충격 완화 지속이 평가 창에 따라 다른 정보를 주는가",
+      "validation_condition": "상태와 시간 창을 사전에 고정하고 파생 신호 중복 감사",
+      "blocker": "참가자의 평가 빈도 미관측",
+      "state": "not_executed"
+    },
+    "groups": [
+      "B"
+    ],
+    "support_or_analogue": [
+      "C29"
+    ],
+    "counter_or_alternative": [
+      "C29",
+      "C13"
+    ],
+    "earlier_academic_context": [
+      "L01"
+    ],
+    "prior_evidence": {
+      "id": "BH05",
+      "hypothesis": {
+        "id": "BH05",
+        "parents": [
+          "H08",
+          "H09",
+          "S07-8-3"
+        ],
+        "papers": [
+          "P03",
+          "P09",
+          "P20"
+        ],
+        "hypothesis": "RSI 과매도 지속과 충격 완화 지속이 평가 창에 따라 다른 정보를 주는가",
+        "validation_condition": "상태와 시간 창을 사전에 고정하고 파생 신호 중복 감사",
+        "blocker": "참가자의 평가 빈도 미관측",
+        "state": "not_executed"
+      },
+      "support_or_analogue": "C29; RSI 상태와 전환을 분해할 수 있는 규칙 설계",
+      "counterevidence_or_alternative": "C29,C13; ETH 다이버전스의 부정 결과와 BTC 기술규칙 표본외 실패",
+      "insufficient": "RSI 수준·변화·지속·탈출과 조기전환 오류의 독립 비교 없음",
+      "paper_ids": [
+        "C13",
+        "C29"
+      ],
+      "eth_hypothesis_tested": false
+    },
+    "observations": "완료 봉 RSI 수준·변화·과매도 지속·탈출과 완화 지속",
+    "function_ids": [
+      "RSI",
+      "DECAY"
+    ],
+    "availability": "과거 RSI 최초 공개 확인 0, 새 확정 봉·타임스탬프 필요",
+    "feasibility": "재생 검증 뒤 비교, 기존 과거 RSI는 독립 증거 제외",
+    "status": "design_only"
+  },
+  "BH06": {
+    "hypothesis": {
+      "id": "BH06",
+      "parents": [
+        "H06",
+        "S07-8-4"
+      ],
+      "papers": [
+        "P02",
+        "P07",
+        "P19"
+      ],
+      "hypothesis": "공간 지지선 거리와 참조점 대리변수가 다른 역할을 갖는가",
+      "validation_condition": "기존 확정 일봉 피벗을 유지하고 미관측 참조점은 비운다",
+      "blocker": "저점 재시험 원본·실제 취득가 미확보",
+      "state": "not_executed"
+    },
+    "groups": [
+      "A"
+    ],
+    "support_or_analogue": [
+      "C01",
+      "C02"
+    ],
+    "counter_or_alternative": [
+      "C23",
+      "C31"
+    ],
+    "earlier_academic_context": [
+      "L05",
+      "L25"
+    ],
+    "prior_evidence": {
+      "id": "BH06",
+      "hypothesis": {
+        "id": "BH06",
+        "parents": [
+          "H06",
+          "S07-8-4"
+        ],
+        "papers": [
+          "P02",
+          "P07",
+          "P19"
+        ],
+        "hypothesis": "공간 지지선 거리와 참조점 대리변수가 다른 역할을 갖는가",
+        "validation_condition": "기존 확정 일봉 피벗을 유지하고 미관측 참조점은 비운다",
+        "blocker": "저점 재시험 원본·실제 취득가 미확보",
+        "state": "not_executed"
+      },
+      "support_or_analogue": "C01,C02; 주소 유입과 원가를 잇는 대리 변수 설계",
+      "counterevidence_or_alternative": "C23,C31; 가격 위치는 분절·담보 매도 메커니즘과도 연관",
+      "insufficient": "ETH 개별 기준점과 공간 함수 지지선의 동일시 근거 없음",
+      "paper_ids": [
+        "C01",
+        "C02",
+        "C23",
+        "C31"
+      ],
+      "eth_hypothesis_tested": false
+    },
+    "observations": "원본 지지선 거리와 고점 대비 낙폭",
+    "function_ids": [
+      "SPACE",
+      "TIME"
+    ],
+    "availability": "확정 지지선 원본 정의 보존, 저점 재시험 원본 미확보",
+    "feasibility": "공간과 시장 경로의 비교 가능, 개인 원가는 별도",
+    "status": "design_only"
+  },
+  "BH07": {
+    "hypothesis": {
+      "id": "BH07",
+      "parents": [
+        "H06",
+        "S07"
+      ],
+      "papers": [
+        "P05",
+        "P14",
+        "P15"
+      ],
+      "hypothesis": "높은 회전율이 비용 차감 성과와 관련되는가",
+      "validation_condition": "성별·과신을 추정하지 않고 유동성·수수료 및 순성과를 비교",
+      "blocker": "수수료·참여자 패널 부족",
+      "state": "not_executed"
+    },
+    "groups": [
+      "D",
+      "E"
+    ],
+    "support_or_analogue": [
+      "C14",
+      "C24"
+    ],
+    "counter_or_alternative": [
+      "C13",
+      "C15"
+    ],
+    "earlier_academic_context": [
+      "P14"
+    ],
+    "prior_evidence": {
+      "id": "BH07",
+      "hypothesis": {
+        "id": "BH07",
+        "parents": [
+          "H06",
+          "S07"
+        ],
+        "papers": [
+          "P05",
+          "P14",
+          "P15"
+        ],
+        "hypothesis": "높은 회전율이 비용 차감 성과와 관련되는가",
+        "validation_condition": "성별·과신을 추정하지 않고 유동성·수수료 및 순성과를 비교",
+        "blocker": "수수료·참여자 패널 부족",
+        "state": "not_executed"
+      },
+      "support_or_analogue": "C14,C24; 비용에 따른 기술 규칙 결과와 거래소별 비용 측정 차이",
+      "counterevidence_or_alternative": "C13,C15; 특정 표본의 기술 규칙 이익은 일반적인 비용 후 예측력 근거가 되지 않음",
+      "insufficient": "ETH 거래소별 수수료·슬리피지·회전율의 공통 표본 미확보",
+      "paper_ids": [
+        "C13",
+        "C14",
+        "C15",
+        "C24"
+      ],
+      "eth_hypothesis_tested": false
+    },
+    "observations": "회전율·스프레드·수수료·실행 손익",
+    "function_ids": [
+      "FLOW",
+      "STATE"
+    ],
+    "availability": "일부 체결, 당시 실행비용·수수료표·개인 회전율 미확보",
+    "feasibility": "집계 회전 및 비용 효과를 따로 검정",
+    "status": "design_only"
+  },
+  "BH08": {
+    "hypothesis": {
+      "id": "BH08",
+      "topic": "동적 심리적 기준점",
+      "paper_ids": [
+        "L05",
+        "L06",
+        "L07",
+        "L33"
+      ],
+      "related_archive_ids": [
+        "BH01",
+        "BH06",
+        "S07-8-4",
+        "S08"
+      ],
+      "existing_functions": [
+        "시간",
+        "공간"
+      ],
+      "future_test_condition": "사전 고정 시점의 가격 수준과 반응 차이를 비교한다. 개인의 기준점은 설문·계좌 없이는 식별하지 않는다",
+      "alternative_explanations": "지지선·시간대 유동성과 관측 기준가가 같은 변동을 설명하는지 비교",
+      "label_policy": "S08 original early-reversal / 10-session no-confirmation labels are mature outcomes only.",
+      "psychological_score": null,
+      "eth_probability": null,
+      "state": "not_executed"
+    },
+    "groups": [
+      "A"
+    ],
+    "support_or_analogue": [
+      "C01",
+      "C35"
+    ],
+    "counter_or_alternative": [
+      "C02"
+    ],
+    "earlier_academic_context": [
+      "L05",
+      "L06"
+    ],
+    "prior_evidence": {
+      "id": "BH08",
+      "hypothesis": {
+        "id": "BH08",
+        "topic": "동적 심리적 기준점",
+        "paper_ids": [
+          "L05",
+          "L06",
+          "L07",
+          "L33"
+        ],
+        "related_archive_ids": [
+          "BH01",
+          "BH06",
+          "S07-8-4",
+          "S08"
+        ],
+        "existing_functions": [
+          "시간",
+          "공간"
+        ],
+        "future_test_condition": "사전 고정 시점의 가격 수준과 반응 차이를 비교한다. 개인의 기준점은 설문·계좌 없이는 식별하지 않는다",
+        "alternative_explanations": "지지선·시간대 유동성과 관측 기준가가 같은 변동을 설명하는지 비교",
+        "label_policy": "S08 original early-reversal / 10-session no-confirmation labels are mature outcomes only.",
+        "psychological_score": null,
+        "eth_probability": null,
+        "state": "not_executed"
+      },
+      "support_or_analogue": "C01,C35; 원가 측정 대안과 거래자별 전략 차이",
+      "counterevidence_or_alternative": "C02; 처분 행동 정합성이 BTC 시장 시기에 따라 달라짐",
+      "insufficient": "개인 기준점이 사건 뒤 언제 얼마나 이동했는지 직접 미측정",
+      "paper_ids": [
+        "C01",
+        "C02",
+        "C35"
+      ],
+      "eth_hypothesis_tested": false
+    },
+    "observations": "고점 이후 낙폭과 시간, 실제 기준점이 있으면 별도",
+    "function_ids": [
+      "SPACE",
+      "TIME"
+    ],
+    "availability": "시장 경로는 조건부 가능, 개인 인식·보유 원가 없음",
+    "feasibility": "동적 개인 기준점 검정 보류",
+    "status": "design_only"
+  },
+  "BH09": {
+    "hypothesis": {
+      "id": "BH09",
+      "topic": "과거 최고 수익에 대한 기억과 기준점 이동",
+      "paper_ids": [
+        "L07",
+        "L30",
+        "L32",
+        "L33"
+      ],
+      "related_archive_ids": [
+        "BH01",
+        "BH06",
+        "S07-8-4",
+        "S08"
+      ],
+      "existing_functions": [
+        "시간",
+        "공간",
+        "기울기"
+      ],
+      "future_test_condition": "이미 관측된 가격 고점과 최신 가격은 기술적 비교값이다. 개인 과거 최고 수익의 기억과 실제 취득가는 신규 자료가 필요하다",
+      "alternative_explanations": "L32의 긍정적 기억 왜곡은 최고치만 기억한다는 검증이 아님; 첫·마지막 가격의 대안도 비교",
+      "label_policy": "S08 original early-reversal / 10-session no-confirmation labels are mature outcomes only.",
+      "psychological_score": null,
+      "eth_probability": null,
+      "state": "not_executed"
+    },
+    "groups": [
+      "A"
+    ],
+    "support_or_analogue": [
+      "C35"
+    ],
+    "counter_or_alternative": [],
+    "earlier_academic_context": [
+      "L32"
+    ],
+    "prior_evidence": {
+      "id": "BH09",
+      "hypothesis": {
+        "id": "BH09",
+        "topic": "과거 최고 수익에 대한 기억과 기준점 이동",
+        "paper_ids": [
+          "L07",
+          "L30",
+          "L32",
+          "L33"
+        ],
+        "related_archive_ids": [
+          "BH01",
+          "BH06",
+          "S07-8-4",
+          "S08"
+        ],
+        "existing_functions": [
+          "시간",
+          "공간",
+          "기울기"
+        ],
+        "future_test_condition": "이미 관측된 가격 고점과 최신 가격은 기술적 비교값이다. 개인 과거 최고 수익의 기억과 실제 취득가는 신규 자료가 필요하다",
+        "alternative_explanations": "L32의 긍정적 기억 왜곡은 최고치만 기억한다는 검증이 아님; 첫·마지막 가격의 대안도 비교",
+        "label_policy": "S08 original early-reversal / 10-session no-confirmation labels are mature outcomes only.",
+        "psychological_score": null,
+        "eth_probability": null,
+        "state": "not_executed"
+      },
+      "support_or_analogue": "C35; 개별 거래자 과거 거래 추적의 설계 가능성",
+      "counterevidence_or_alternative": "직접 반대 자료 미확보",
+      "insufficient": "개인이 인식한 최고 평가 수익과 회상·기준점 이동은 미관측",
+      "paper_ids": [
+        "C35"
+      ],
+      "eth_hypothesis_tested": false
+    },
+    "observations": "시장 고점 경과 시간, 개인 최고 미실현 수익 및 회상은 별도",
+    "function_ids": [
+      "TIME",
+      "SPACE"
+    ],
+    "availability": "가격 경과 시간만 가능, 기억 자료 없음",
+    "feasibility": "시장 대리 검정만, 직접 반대 증거도 부족",
+    "status": "design_only"
+  },
+  "BH10": {
+    "hypothesis": {
+      "id": "BH10",
+      "topic": "가격 경로 의존성",
+      "paper_ids": [
+        "L06",
+        "L07",
+        "L08",
+        "L09",
+        "L17",
+        "L33"
+      ],
+      "related_archive_ids": [
+        "BH02",
+        "BH05",
+        "S03",
+        "S07-8-3",
+        "S08"
+      ],
+      "existing_functions": [
+        "시간",
+        "기울기",
+        "충격"
+      ],
+      "future_test_condition": "예측 시점까지의 상승 후 하락과 하락 후 반등을 동일 종단 가격/변동성에서 비교한다. 이후 가격은 라벨로만 둔다",
+      "alternative_explanations": "체결 비용과 호가 깊이의 경로 의존성, 경로 매칭 선택 편향",
+      "label_policy": "S08 original early-reversal / 10-session no-confirmation labels are mature outcomes only.",
+      "psychological_score": null,
+      "eth_probability": null,
+      "state": "not_executed"
+    },
+    "groups": [
+      "A",
+      "C"
+    ],
+    "support_or_analogue": [
+      "C21",
+      "C32",
+      "C35"
+    ],
+    "counter_or_alternative": [
+      "C23"
+    ],
+    "earlier_academic_context": [
+      "L07",
+      "L10"
+    ],
+    "prior_evidence": {
+      "id": "BH10",
+      "hypothesis": {
+        "id": "BH10",
+        "topic": "가격 경로 의존성",
+        "paper_ids": [
+          "L06",
+          "L07",
+          "L08",
+          "L09",
+          "L17",
+          "L33"
+        ],
+        "related_archive_ids": [
+          "BH02",
+          "BH05",
+          "S03",
+          "S07-8-3",
+          "S08"
+        ],
+        "existing_functions": [
+          "시간",
+          "기울기",
+          "충격"
+        ],
+        "future_test_condition": "예측 시점까지의 상승 후 하락과 하락 후 반등을 동일 종단 가격/변동성에서 비교한다. 이후 가격은 라벨로만 둔다",
+        "alternative_explanations": "체결 비용과 호가 깊이의 경로 의존성, 경로 매칭 선택 편향",
+        "label_policy": "S08 original early-reversal / 10-session no-confirmation labels are mature outcomes only.",
+        "psychological_score": null,
+        "eth_probability": null,
+        "state": "not_executed"
+      },
+      "support_or_analogue": "C21,C32,C35; 과거 수익경로·모멘텀과 후속 수익 또는 행동의 관계",
+      "counterevidence_or_alternative": "C23; 구조적 국가간 차익제약도 경로 패턴 발생 가능",
+      "insufficient": "ETH 개인의 가격 경로 경험과 동일 최종 수익의 대조 미확보",
+      "paper_ids": [
+        "C21",
+        "C23",
+        "C32",
+        "C35"
+      ],
+      "eth_hypothesis_tested": false
+    },
+    "observations": "같은 종점 수익률에서 고점 경과·반등 수·회복률",
+    "function_ids": [
+      "TIME",
+      "SPACE",
+      "SLOPE"
+    ],
+    "availability": "고정 창 완료 봉으로 계산 가능, 비용·분절 추가",
+    "feasibility": "조건부 추가 설명 및 후속 예측 비교",
+    "status": "design_only"
+  },
+  "BH11": {
+    "hypothesis": {
+      "id": "BH11",
+      "topic": "일시적 반등에 따른 확증 편향과 신념 고착",
+      "paper_ids": [
+        "L15",
+        "L18",
+        "L22",
+        "L29"
+      ],
+      "related_archive_ids": [
+        "BH02",
+        "BH03",
+        "S07-8-3",
+        "S07-8-5",
+        "S08"
+      ],
+      "existing_functions": [
+        "시간",
+        "기울기",
+        "충격"
+      ],
+      "future_test_condition": "사전 기록된 판단과 같은 방향/반대 방향의 완료 반응 이후 판단 수정 지연을 평가한다. 반등 시점의 관측 가격으로 신념을 추정하지 않는다",
+      "alternative_explanations": "신규 정보, 기계적 숏 커버 또는 유동성 회복. L29는 사회 판단 실험으로 금융 직접 재현 아님",
+      "label_policy": "S08 original early-reversal / 10-session no-confirmation labels are mature outcomes only.",
+      "psychological_score": null,
+      "eth_probability": null,
+      "state": "not_executed"
+    },
+    "groups": [
+      "C"
+    ],
+    "support_or_analogue": [
+      "C35"
+    ],
+    "counter_or_alternative": [
+      "C29"
+    ],
+    "earlier_academic_context": [
+      "L29",
+      "L32"
+    ],
+    "prior_evidence": {
+      "id": "BH11",
+      "hypothesis": {
+        "id": "BH11",
+        "topic": "일시적 반등에 따른 확증 편향과 신념 고착",
+        "paper_ids": [
+          "L15",
+          "L18",
+          "L22",
+          "L29"
+        ],
+        "related_archive_ids": [
+          "BH02",
+          "BH03",
+          "S07-8-3",
+          "S07-8-5",
+          "S08"
+        ],
+        "existing_functions": [
+          "시간",
+          "기울기",
+          "충격"
+        ],
+        "future_test_condition": "사전 기록된 판단과 같은 방향/반대 방향의 완료 반응 이후 판단 수정 지연을 평가한다. 반등 시점의 관측 가격으로 신념을 추정하지 않는다",
+        "alternative_explanations": "신규 정보, 기계적 숏 커버 또는 유동성 회복. L29는 사회 판단 실험으로 금융 직접 재현 아님",
+        "label_policy": "S08 original early-reversal / 10-session no-confirmation labels are mature outcomes only.",
+        "psychological_score": null,
+        "eth_probability": null,
+        "state": "not_executed"
+      },
+      "support_or_analogue": "C35; 동일인 거래 방향 이질성의 연구 설계",
+      "counterevidence_or_alternative": "C29; 다이버전스 기반 반전 규칙에 부정 결과, 확증 편향 자체의 반증은 아님",
+      "insufficient": "반등 전후 개인 신념·정보선택과 조기전환 결과 미관측",
+      "paper_ids": [
+        "C29",
+        "C35"
+      ],
+      "eth_hypothesis_tested": false
+    },
+    "observations": "일시적 반등과 사전·사후 완료 수급",
+    "function_ids": [
+      "SLOPE",
+      "FLOW",
+      "DECAY"
+    ],
+    "availability": "가격·현물 부분, 동일인의 신념 수정 자료 없음",
+    "feasibility": "반등 패턴 검정만, 인지 편향 해석 보류",
+    "status": "design_only"
+  },
+  "BH12": {
+    "hypothesis": {
+      "id": "BH12",
+      "topic": "손실 확정 회피와 판단 수정 지연",
+      "paper_ids": [
+        "L08",
+        "L10",
+        "L11",
+        "L12",
+        "L13",
+        "L14",
+        "L15",
+        "L16",
+        "L17",
+        "L30"
+      ],
+      "related_archive_ids": [
+        "BH01",
+        "BH07",
+        "S07-8-5",
+        "S08"
+      ],
+      "existing_functions": [
+        "시간",
+        "공간",
+        "수급"
+      ],
+      "future_test_condition": "노출이 있는 경우에만 장부/실현 손실을 구분하고 판단 수정 지연을 비교한다. 모집·시점·보유 정보가 없으면 결측 유지",
+      "alternative_explanations": "세금·비용·포트폴리오 조정·신념 수정, 거래 환경별 이질성",
+      "label_policy": "S08 original early-reversal / 10-session no-confirmation labels are mature outcomes only.",
+      "psychological_score": null,
+      "eth_probability": null,
+      "state": "not_executed"
+    },
+    "groups": [
+      "D"
+    ],
+    "support_or_analogue": [
+      "C02",
+      "C03"
+    ],
+    "counter_or_alternative": [
+      "C01",
+      "C02"
+    ],
+    "earlier_academic_context": [
+      "P05",
+      "L10",
+      "L16"
+    ],
+    "prior_evidence": {
+      "id": "BH12",
+      "hypothesis": {
+        "id": "BH12",
+        "topic": "손실 확정 회피와 판단 수정 지연",
+        "paper_ids": [
+          "L08",
+          "L10",
+          "L11",
+          "L12",
+          "L13",
+          "L14",
+          "L15",
+          "L16",
+          "L17",
+          "L30"
+        ],
+        "related_archive_ids": [
+          "BH01",
+          "BH07",
+          "S07-8-5",
+          "S08"
+        ],
+        "existing_functions": [
+          "시간",
+          "공간",
+          "수급"
+        ],
+        "future_test_condition": "노출이 있는 경우에만 장부/실현 손실을 구분하고 판단 수정 지연을 비교한다. 모집·시점·보유 정보가 없으면 결측 유지",
+        "alternative_explanations": "세금·비용·포트폴리오 조정·신념 수정, 거래 환경별 이질성",
+        "label_policy": "S08 original early-reversal / 10-session no-confirmation labels are mature outcomes only.",
+        "psychological_score": null,
+        "eth_probability": null,
+        "state": "not_executed"
+      },
+      "support_or_analogue": "C02,C03; 시기·시장별 처분 행동의 정합성",
+      "counterevidence_or_alternative": "C01,C02; ETH 수치 검증 미확인, BTC 처분 패턴의 전 기간 안정성 부족",
+      "insufficient": "ETH 손실 확정 이후 판단 수정시간·실제 사유 미측정",
+      "paper_ids": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "eth_hypothesis_tested": false
+    },
+    "observations": "추세 확인 이후 경과·기울기·수급·원본 전환 확인",
+    "function_ids": [
+      "TIME",
+      "SLOPE",
+      "STATE",
+      "ERROR"
+    ],
+    "availability": "원본 시점 일치 예측과 성숙 라벨 부족",
+    "feasibility": "정본 라벨 확보 후 시장의 수정 지연만 검정",
+    "status": "design_only"
+  },
+  "BH13": {
+    "hypothesis": {
+      "id": "BH13",
+      "topic": "기대 상실과 항복 매도",
+      "paper_ids": [
+        "L06",
+        "L08",
+        "L09",
+        "L15",
+        "L24",
+        "L25",
+        "L28"
+      ],
+      "related_archive_ids": [
+        "BH04",
+        "S05",
+        "S07-8-5",
+        "S08"
+      ],
+      "existing_functions": [
+        "수급",
+        "기울기",
+        "충격"
+      ],
+      "future_test_condition": "예상 근거가 지워진 사건과 급격한 공격 매도를 기술 관측으로 연결한다. 기대 상실이나 항복 상태의 주체별 판정은 보류한다",
+      "alternative_explanations": "실제 청산·유동성 공백·거래 비용 상승·알고리즘 실행; 압력과 주관적 포기를 구분",
+      "label_policy": "S08 original early-reversal / 10-session no-confirmation labels are mature outcomes only.",
+      "psychological_score": null,
+      "eth_probability": null,
+      "state": "not_executed"
+    },
+    "groups": [
+      "F"
+    ],
+    "support_or_analogue": [
+      "C07",
+      "C08",
+      "C31"
+    ],
+    "counter_or_alternative": [
+      "C07",
+      "C31"
+    ],
+    "earlier_academic_context": [
+      "L33"
+    ],
+    "prior_evidence": {
+      "id": "BH13",
+      "hypothesis": {
+        "id": "BH13",
+        "topic": "기대 상실과 항복 매도",
+        "paper_ids": [
+          "L06",
+          "L08",
+          "L09",
+          "L15",
+          "L24",
+          "L25",
+          "L28"
+        ],
+        "related_archive_ids": [
+          "BH04",
+          "S05",
+          "S07-8-5",
+          "S08"
+        ],
+        "existing_functions": [
+          "수급",
+          "기울기",
+          "충격"
+        ],
+        "future_test_condition": "예상 근거가 지워진 사건과 급격한 공격 매도를 기술 관측으로 연결한다. 기대 상실이나 항복 상태의 주체별 판정은 보류한다",
+        "alternative_explanations": "실제 청산·유동성 공백·거래 비용 상승·알고리즘 실행; 압력과 주관적 포기를 구분",
+        "label_policy": "S08 original early-reversal / 10-session no-confirmation labels are mature outcomes only.",
+        "psychological_score": null,
+        "eth_probability": null,
+        "state": "not_executed"
+      },
+      "support_or_analogue": "C07,C08,C31; 관측 가능한 매각 연쇄/가격 충격의 비교 근거",
+      "counterevidence_or_alternative": "C07,C31; 강제 매도가 자발적 기대 상실과 분리되어야 함",
+      "insufficient": "기대의 변화와 항복 의도 및 CEX 완전 청산량 미확보",
+      "paper_ids": [
+        "C07",
+        "C08",
+        "C31"
+      ],
+      "eth_hypothesis_tested": false
+    },
+    "observations": "실제 매도 체결과 가격 충격·회복·청산",
+    "function_ids": [
+      "PRICE",
+      "RESIDUAL",
+      "SHOCK"
+    ],
+    "availability": "분봉 부분, 전체 CEX 청산량·기대 자료 부족",
+    "feasibility": "매도 패턴만 검정, 의도 보류",
+    "status": "design_only"
+  },
+  "BH14": {
+    "hypothesis": {
+      "id": "BH14",
+      "topic": "공포 감소와 신규 매수 의지 증가의 차이",
+      "paper_ids": [
+        "L04",
+        "L26",
+        "L27",
+        "L28",
+        "L32"
+      ],
+      "related_archive_ids": [
+        "BH03",
+        "BH04",
+        "BH05",
+        "H09",
+        "S07-8-5",
+        "S08"
+      ],
+      "existing_functions": [
+        "수급",
+        "시간",
+        "기울기",
+        "충격"
+      ],
+      "future_test_condition": "당시 공개된 비가격 우려 지표의 변화와 신규 매수 흐름은 별도 축으로 비교한다. 공격 매도 감소, 순매수, 신규 포지션은 서로 다른 양이다",
+      "alternative_explanations": "공포 지표 구성·공개 시차, 매도자 감소만으로도 순수급 개선 가능. 의지 직접 측정 자료 부족",
+      "label_policy": "S08 original early-reversal / 10-session no-confirmation labels are mature outcomes only.",
+      "psychological_score": null,
+      "eth_probability": null,
+      "state": "not_executed"
+    },
+    "groups": [
+      "B",
+      "F"
+    ],
+    "support_or_analogue": [
+      "C12",
+      "C34"
+    ],
+    "counter_or_alternative": [
+      "C11"
+    ],
+    "earlier_academic_context": [
+      "L30"
+    ],
+    "prior_evidence": {
+      "id": "BH14",
+      "hypothesis": {
+        "id": "BH14",
+        "topic": "공포 감소와 신규 매수 의지 증가의 차이",
+        "paper_ids": [
+          "L04",
+          "L26",
+          "L27",
+          "L28",
+          "L32"
+        ],
+        "related_archive_ids": [
+          "BH03",
+          "BH04",
+          "BH05",
+          "H09",
+          "S07-8-5",
+          "S08"
+        ],
+        "existing_functions": [
+          "수급",
+          "시간",
+          "기울기",
+          "충격"
+        ],
+        "future_test_condition": "당시 공개된 비가격 우려 지표의 변화와 신규 매수 흐름은 별도 축으로 비교한다. 공격 매도 감소, 순매수, 신규 포지션은 서로 다른 양이다",
+        "alternative_explanations": "공포 지표 구성·공개 시차, 매도자 감소만으로도 순수급 개선 가능. 의지 직접 측정 자료 부족",
+        "label_policy": "S08 original early-reversal / 10-session no-confirmation labels are mature outcomes only.",
+        "psychological_score": null,
+        "eth_probability": null,
+        "state": "not_executed"
+      },
+      "support_or_analogue": "C12,C34; 지수와 주문흐름을 별도 관찰할 근거",
+      "counterevidence_or_alternative": "C11; BTC에서 공포탐욕의 다음날 증분정보가 작고 수익률의 역방향 선행",
+      "insufficient": "신규 위험 부담 의지·유입 주문·숏커버 구분의 직접 증거 없음",
+      "paper_ids": [
+        "C11",
+        "C12",
+        "C34"
+      ],
+      "eth_hypothesis_tested": false
+    },
+    "observations": "공포 대리 압력 감소와 현물 매수 체결률 증가를 분리",
+    "function_ids": [
+      "RSI",
+      "FLOW",
+      "RESIDUAL"
+    ],
+    "availability": "FGI 빈티지 미확보, 현물 체결은 부분",
+    "feasibility": "시장 상태 2축 검정, 신규 의지와 숏커버 미식별",
+    "status": "design_only"
+  },
+  "BH15": {
+    "hypothesis": {
+      "id": "BH15",
+      "topic": "일시적 반등과 지속 방어의 조기 전환 오류 구분",
+      "related_archive_ids": [
+        "S08",
+        "BH05",
+        "BH10",
+        "BH11",
+        "S07-8-3"
+      ],
+      "paper_ids": [
+        "C13",
+        "C29",
+        "C35"
+      ],
+      "hypothesis": "기존 판단 시점에 알 수 있었던 반등 지속성 및 수급과 가격 반응의 합치는 정상 선행과 이후 확정되는 조기 전환 오류를 구분하는 데 정보가 있을 수 있다.",
+      "label_source": "../../s08/S08_REPORT.md",
+      "resume": "ETH_CONNECTIONS.md의 시점 고정, 동일 라벨, 정상 신호 손실 및 S06/S08 독립 기준을 따른다.",
+      "state": "not_executed"
+    },
+    "groups": [
+      "C",
+      "G"
+    ],
+    "support_or_analogue": [
+      "C29",
+      "C35"
+    ],
+    "counter_or_alternative": [
+      "C13",
+      "C29"
+    ],
+    "earlier_academic_context": [
+      "P12",
+      "L29"
+    ],
+    "prior_evidence": null,
+    "observations": "사전 반등·수급 합치와 성숙 조기 오류",
+    "function_ids": [
+      "DECAY",
+      "SLOPE",
+      "FLOW",
+      "ERROR"
+    ],
+    "availability": "독립 정본 짝 0건으로 기록, 원본 라벨 정의 확보",
+    "feasibility": "독립 정상 선행 대조까지 확보 후 검정",
+    "status": "design_only"
+  },
+  "BH16": {
+    "hypothesis": {
+      "id": "BH16",
+      "topic": "공포 완화와 실제 수급 지속성의 10일 전환 미발생 오류 구분",
+      "related_archive_ids": [
+        "S08",
+        "BH04",
+        "BH13",
+        "BH14",
+        "S07-8-5"
+      ],
+      "paper_ids": [
+        "C07",
+        "C11",
+        "C12",
+        "C31",
+        "C34"
+      ],
+      "hypothesis": "사전에 알려진 공포 완화 신호와 현물 수급 및 가격 방어의 분리가 10일 내 확인 미발생 오류를 구분하는 데 정보가 있을 수 있다.",
+      "label_source": "../../s08/S08_REPORT.md",
+      "resume": "ETH_CONNECTIONS.md의 시점 고정, 실제 청산과 거래 의지의 분리 및 S06/S08 독립 기준을 따른다.",
+      "state": "not_executed"
+    },
+    "groups": [
+      "F",
+      "G"
+    ],
+    "support_or_analogue": [
+      "C12",
+      "C31",
+      "C34"
+    ],
+    "counter_or_alternative": [
+      "C11",
+      "C07"
+    ],
+    "earlier_academic_context": [
+      "L30",
+      "L33"
+    ],
+    "prior_evidence": null,
+    "observations": "공포 완화·시장 방어·현물 수급과 10일 미발생",
+    "function_ids": [
+      "FLOW",
+      "RESIDUAL",
+      "SHOCK",
+      "ERROR"
+    ],
+    "availability": "독립 정본 짝 0건으로 기록, 심리 직접 미확보",
+    "feasibility": "동일 신호와 만기 라벨의 독립 비교 후 검정",
+    "status": "design_only"
+  }
+}
