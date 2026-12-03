@@ -103,3 +103,5 @@
 ## 행동재무학 및 행동경제학
 
 [BEHAVIORAL B00~B08 계획](../behavioral/RESEARCH_PLAN.md) · [B00~B02 보고서](../behavioral/REPORT.md) · [ETH 연결](../behavioral/INTEGRATION_MAP.md). B00~B02는 학술 범위에서 완료했고 B03~B08은 미착수다. BH01~BH07은 미검증 가설이다.
+
+[BEHAVIORAL B03 측정 설계](../behavioral/b03/REPORT.md)를 저장했다. B04~B08은 미착수다.

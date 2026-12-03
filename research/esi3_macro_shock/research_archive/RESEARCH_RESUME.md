@@ -15,3 +15,5 @@
 등록 날짜의 상태는 원본 스냅샷의 기록이다. 활성 자동 수집 결과는 기존 소비 경로에서 확인한다. 통합 호출에서 승인이나 채택을 자동 수행하지 않는다.
 
 BEHAVIORAL B03은 관측 변수와 대안 설명을 정의하는 단계다. 별도 연구 지시 뒤 [계획](../behavioral/RESEARCH_PLAN.md)과 [가설](../behavioral/ETH_HYPOTHESES.json)을 읽고 재개한다.
+
+BEHAVIORAL B03 측정 설계는 완료됐다. B04 원천과 시점 감사에는 별도 지시가 필요하다. [B03 체크포인트](../behavioral/b03/CHECKPOINT.json)
