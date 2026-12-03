@@ -4330,5 +4330,58 @@
       "errors",
       "logs"
     ]
+  },
+  {
+    "status": "descriptive_complete",
+    "summary": "두 시장 180시점씩 4,320조합 산출; 현물 7/30의 양의 I 65개 중 RB<1은 39개",
+    "decision": "설명용 계산 저장; 운영 채택 및 예측 효율 미검증",
+    "exclusion_or_limit": "12월 3일 관찰 전용; 역사 발행판 미확인 및 롤링 관측의 통계적 의존성",
+    "resume": "예측·수요 지속성 검증에는 당시 발행본과 별도 봉인 독립 표본을 확보한다. B07의 동결 기준을 유지한다.",
+    "study_id": "B09-1-1",
+    "revision": 1,
+    "snapshot": null,
+    "source_commit": "12dab9ef17827f0ff8136c2e17bb9dbefa110f37",
+    "scope_patterns": [
+      "research/esi3_macro_shock/behavioral/b09_1_1"
+    ],
+    "source_file_count": 12,
+    "evidence": {
+      "method": [
+        "12dab9ef17827f0ff8136c2e17bb9dbefa110f37:research/esi3_macro_shock/behavioral/b09_1_1/REPORT.md"
+      ],
+      "code": [
+        "12dab9ef17827f0ff8136c2e17bb9dbefa110f37:research/esi3_macro_shock/behavioral/b09_1_1/calculate.py"
+      ],
+      "data": [
+        "12dab9ef17827f0ff8136c2e17bb9dbefa110f37:research/esi3_macro_shock/behavioral/b09_1_1/INPUT_SPOT.csv.gz",
+        "12dab9ef17827f0ff8136c2e17bb9dbefa110f37:research/esi3_macro_shock/behavioral/b09_1_1/INPUT_FUTURES.csv.gz",
+        "12dab9ef17827f0ff8136c2e17bb9dbefa110f37:research/esi3_macro_shock/behavioral/b09_1_1/SOURCE_MANIFEST.json"
+      ],
+      "samples": [
+        "12dab9ef17827f0ff8136c2e17bb9dbefa110f37:research/esi3_macro_shock/behavioral/b09_1_1/DAILY_RESULTS.json.gz",
+        "12dab9ef17827f0ff8136c2e17bb9dbefa110f37:research/esi3_macro_shock/behavioral/b09_1_1/DEC03_OBSERVATION.json"
+      ],
+      "results": [
+        "12dab9ef17827f0ff8136c2e17bb9dbefa110f37:research/esi3_macro_shock/behavioral/b09_1_1/REPORT.md",
+        "12dab9ef17827f0ff8136c2e17bb9dbefa110f37:research/esi3_macro_shock/behavioral/b09_1_1/SUMMARY.json"
+      ],
+      "uncertainty": [
+        "12dab9ef17827f0ff8136c2e17bb9dbefa110f37:research/esi3_macro_shock/behavioral/b09_1_1/REPORT.md"
+      ],
+      "checks": [
+        "12dab9ef17827f0ff8136c2e17bb9dbefa110f37:research/esi3_macro_shock/behavioral/b09_1_1/SHA256SUMS",
+        "12dab9ef17827f0ff8136c2e17bb9dbefa110f37:research/esi3_macro_shock/behavioral/b09_1_1/test_calculate.py"
+      ],
+      "errors": [
+        "12dab9ef17827f0ff8136c2e17bb9dbefa110f37:research/esi3_macro_shock/behavioral/b09_1_1/CHECKPOINT.json"
+      ],
+      "checkpoint": [
+        "12dab9ef17827f0ff8136c2e17bb9dbefa110f37:research/esi3_macro_shock/behavioral/b09_1_1/CHECKPOINT.json"
+      ],
+      "logs": [
+        "12dab9ef17827f0ff8136c2e17bb9dbefa110f37:research/esi3_macro_shock/behavioral/b09_1_1/verification.log"
+      ]
+    },
+    "missing_evidence_roles": []
   }
 ]
