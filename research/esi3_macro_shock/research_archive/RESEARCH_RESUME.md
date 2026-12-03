@@ -35,3 +35,5 @@ B09-1-1 [체크포인트](../behavioral/b09_1_1/CHECKPOINT.json)는 거래 방�
 B09-1-2 [체크포인트](../behavioral/b09_1_2/CHECKPOINT.json)는 일별·분봉 분해와 12월 3일 관찰 전용 조건을 보존한다. 별도 예측 검증은 B07 동결 기준을 유지한다.
 
 B09-1-3 [체크포인트](../behavioral/b09_1_3/CHECKPOINT.json)와 실제 [비교 지표](../behavioral/b09_1_3/RESULTS.json)를 재사용한다. 기존 평가 재사용 결과는 탐색용이며 독립 성능은 동결 B07 기준에 따라 검증한다.
+
+[B09-1-4 체크포인트](../behavioral/b09_1_4/CHECKPOINT.json)에서 P0 동결 및 15분 P3 독립 후보 상태를 확인한다. 기존 분층 성과는 탐색이며 B07 독립 기준을 보존한다.
