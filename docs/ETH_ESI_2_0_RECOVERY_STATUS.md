@@ -1,3 +1,8 @@
+## 자동 복구 점검 — 2026-12-03 21:11 KST
+- 최신 19:15 체크포인트 및 main 수집기·워크플로·JSON 재조회. 신규 OKX ETH-USDT-SWAP 단일 거래소 OI 792923.631 ETH, 관측 12-03 20:05:08.082 KST, 수집 20:05:08.161189 KST, blob 242ac494aed55f397a6f9c90c74a6762c5e73c3e. 직전 12-02 관측 대비 갱신 확인. 점검 시 약 66분 경과, 300초 신선도 미충족.
+- 독립 schedule [#47092418714](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/47092418714) success, job 144204553626의 수집·신선도 검사·저장 단계 success 및 원문 로그 확인. 로그의 JSON 전체 필드와 저장 커밋 6f0af9d4b297fc2f38bcda3e3ebbd9412212de0f 및 main JSON 일치, 실제 push 및 STORED 확인. 독립 예약 1회 성공 검증 진척. 인접 2회 연속 성공 미검증. 별도 OKX 원시 API 및 Actions 전용 목록 직접 HTTP DNS 실패(curl 6), 보고서 실측 반영 미검증. 다른 선물 CVD 후보 실행은 OI 성공으로 인정하지 않음.
+- OI 전체 게이트 미통과, 펀딩비·선물 CVD 미진입, 완료 알림 금지. Secret 우회·노출·변경 없음. 기존 수집 코드·현물 CVD·기술지표·보고서 정본·가중치·180일 백데이터 변경 없음. 상태 문서만 갱신.
+
 ## 자동 복구 점검 — 2026-12-03 19:15 KST
 - 최신 18:45 체크포인트 및 main 수집기·워크플로·JSON 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 683153.677 ETH, 관측 12-02 17:53:30.520 KST, 약 1522분 경과, blob dc3c3533a1ec01467baf9e32c9f293abceada9fe 동일. 300초 신선도 미충족. 독립 schedule 및 보조 workflow_run 유지.
 - 직전 상태 커밋의 schedule 조회에서 Schedule Test #47081479612 success 확인. OKX 전용 실행이 아니므로 OI 성공 증거에서 제외. OKX 원시 API 및 Actions 전용 목록 직접 HTTP DNS 실패(curl 6). 독립 예약 연속 실행·로그 대조·보고서 실측 반영 미검증. 실제 장애 원인 미확정. OI 전체 게이트 미통과, 펀딩비·선물 CVD 미진입. Secret 우회·노출·변경 없음. 기존 코드·현물 CVD·기술지표·보고서 정본·가중치·180일 백데이터 변경 없음. 상태 문서만 갱신.
