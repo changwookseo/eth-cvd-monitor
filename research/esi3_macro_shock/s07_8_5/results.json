@@ -1,0 +1,314 @@
+{
+  "cohort": {
+    "defense_failed": 32,
+    "defended": 28
+  },
+  "bootstrap_weeks": 8,
+  "bootstrap_draws": 5000,
+  "heldout_reused": true,
+  "independent_pairs": 0,
+  "fit_performed": false,
+  "precut_distribution_103": {
+    "easing": 31,
+    "sustained_easing": 29,
+    "shock_expanding": 43
+  },
+  "patterns_60": {
+    "defense_failed": {
+      "n": 32,
+      "recovered": 11,
+      "precut_lower_low": 20,
+      "sustained_easing": 12,
+      "raw_sell_volume_decreased": 13,
+      "net_sell_pressure_decreased": 13,
+      "fear_selling_pattern": 0,
+      "low_price_accumulation_pattern": 0,
+      "pressure_matched_per_s07_8_3": 2,
+      "accumulation_pattern_unavailable": 3
+    },
+    "defended": {
+      "n": 28,
+      "recovered": 21,
+      "precut_lower_low": 11,
+      "sustained_easing": 17,
+      "raw_sell_volume_decreased": 14,
+      "net_sell_pressure_decreased": 13,
+      "fear_selling_pattern": 0,
+      "low_price_accumulation_pattern": 1,
+      "pressure_matched_per_s07_8_3": 2,
+      "accumulation_pattern_unavailable": 7
+    }
+  },
+  "pattern_counts_103": {
+    "fear_selling_pattern": 2,
+    "low_price_accumulation_pattern": 1
+  },
+  "training_pattern_quantiles": {
+    "sample_n": 289,
+    "imbalance_q75": 0.2692844161177383,
+    "shock_q75": 0.9046370209367276
+  },
+  "features": {
+    "imbalance": {
+      "n": [
+        28,
+        32
+      ],
+      "missing": [
+        0,
+        0
+      ],
+      "median": [
+        0.1301559396217956,
+        0.16727727889736163
+      ],
+      "delta_defended_minus_failed": -0.03712133927556602,
+      "week_block_ci95": [
+        -0.0988937518448434,
+        0.08253404204805453
+      ],
+      "eligible_bootstrap_draws": 5000
+    },
+    "sell_eth": {
+      "n": [
+        28,
+        32
+      ],
+      "missing": [
+        0,
+        0
+      ],
+      "median": [
+        917.3036499999998,
+        700.0326500000001
+      ],
+      "delta_defended_minus_failed": 217.27099999999973,
+      "week_block_ci95": [
+        57.537399999999934,
+        570.7810999999999
+      ],
+      "eligible_bootstrap_draws": 5000
+    },
+    "net_sell_eth": {
+      "n": [
+        28,
+        32
+      ],
+      "missing": [
+        0,
+        0
+      ],
+      "median": [
+        258.7942999999999,
+        204.63424999999995
+      ],
+      "delta_defended_minus_failed": 54.160049999999956,
+      "week_block_ci95": [
+        -75.90169999999989,
+        266.69615
+      ],
+      "eligible_bootstrap_draws": 5000
+    },
+    "downside_shock": {
+      "n": [
+        28,
+        32
+      ],
+      "missing": [
+        0,
+        0
+      ],
+      "median": [
+        0.17203295086938528,
+        0.26343263623338353
+      ],
+      "delta_defended_minus_failed": -0.09139968536399826,
+      "week_block_ci95": [
+        -0.4157922346614889,
+        0.1391940098587927
+      ],
+      "eligible_bootstrap_draws": 5000
+    },
+    "decline_run": {
+      "n": [
+        28,
+        32
+      ],
+      "missing": [
+        0,
+        0
+      ],
+      "median": [
+        2.0,
+        1.0
+      ],
+      "delta_defended_minus_failed": 1.0,
+      "week_block_ci95": [
+        -0.5,
+        1.5
+      ],
+      "eligible_bootstrap_draws": 5000
+    },
+    "aggressive_sell_volume_change_eth": {
+      "n": [
+        28,
+        32
+      ],
+      "missing": [
+        0,
+        0
+      ],
+      "median": [
+        -1.4730500000001712,
+        27.11410000000012
+      ],
+      "delta_defended_minus_failed": -28.587150000000292,
+      "week_block_ci95": [
+        -134.75600000000014,
+        50.10674999999958
+      ],
+      "eligible_bootstrap_draws": 5000
+    },
+    "net_sell_change_eth": {
+      "n": [
+        28,
+        32
+      ],
+      "missing": [
+        0,
+        0
+      ],
+      "median": [
+        17.432599999999823,
+        9.21535
+      ],
+      "delta_defended_minus_failed": 8.217249999999822,
+      "week_block_ci95": [
+        -37.28590000000031,
+        88.13609999999977
+      ],
+      "eligible_bootstrap_draws": 5000
+    },
+    "imbalance_change": {
+      "n": [
+        28,
+        32
+      ],
+      "missing": [
+        0,
+        0
+      ],
+      "median": [
+        0.003759557837457801,
+        0.021654420676328015
+      ],
+      "delta_defended_minus_failed": -0.017894862838870214,
+      "week_block_ci95": [
+        -0.06816791157439493,
+        0.0869411618959214
+      ],
+      "eligible_bootstrap_draws": 5000
+    },
+    "return_pct": {
+      "n": [
+        28,
+        32
+      ],
+      "missing": [
+        0,
+        0
+      ],
+      "median": [
+        -0.050324188220352006,
+        -0.047229044212526716
+      ],
+      "delta_defended_minus_failed": -0.00309514400782529,
+      "week_block_ci95": [
+        -0.04117707831267636,
+        0.07278343130562304
+      ],
+      "eligible_bootstrap_draws": 5000
+    },
+    "percent_decline_per_1000_eth": {
+      "n": [
+        28,
+        32
+      ],
+      "missing": [
+        0,
+        0
+      ],
+      "median": [
+        0.07243630937858914,
+        0.27125394313141027
+      ],
+      "delta_defended_minus_failed": -0.19881763375282113,
+      "week_block_ci95": [
+        -0.5456604286201694,
+        0.18746308209973914
+      ],
+      "eligible_bootstrap_draws": 5000
+    },
+    "residual": {
+      "n": [
+        28,
+        32
+      ],
+      "missing": [
+        0,
+        0
+      ],
+      "median": [
+        0.019789623839637088,
+        -0.16384541488794194
+      ],
+      "delta_defended_minus_failed": 0.18363503872757903,
+      "week_block_ci95": [
+        -0.13879147357609017,
+        0.4029619588790099
+      ],
+      "eligible_bootstrap_draws": 5000
+    },
+    "price_resilience_residual_change": {
+      "n": [
+        21,
+        29
+      ],
+      "missing": [
+        7,
+        3
+      ],
+      "median": [
+        1.0069900084518413,
+        -0.060010795807162065
+      ],
+      "delta_defended_minus_failed": 1.0670008042590033,
+      "week_block_ci95": [
+        0.5606751780375497,
+        1.411137800248784
+      ],
+      "eligible_bootstrap_draws": 5000
+    }
+  },
+  "feature_definitions": {
+    "imbalance": "current 15m net sell ETH / total spot ETH",
+    "sell_eth": "current 15m aggressive spot sell ETH",
+    "net_sell_eth": "current 15m aggressive sell minus aggressive buy ETH",
+    "downside_shock": "negative standardized 15m log return",
+    "decline_run": "consecutive one-minute decreases in the 15m rolling downside shock",
+    "aggressive_sell_volume_change_eth": "current minus five minutes earlier rolling aggressive sell ETH",
+    "net_sell_change_eth": "current minus five minutes earlier rolling net sell ETH",
+    "imbalance_change": "current minus five minutes earlier rolling spot sell imbalance",
+    "return_pct": "current 15m spot return in percent",
+    "percent_decline_per_1000_eth": "S07-8-1 A impact ratio, percent decline per 1,000 net sell ETH",
+    "residual": "S07-8-1 current price resilience residual",
+    "price_resilience_residual_change": "current minus five minutes earlier resilience residual"
+  },
+  "new_classifier": null,
+  "operational_adoption": [],
+  "baseline_retained": [
+    "A",
+    "15m B"
+  ],
+  "dec03_excluded": true
+}
