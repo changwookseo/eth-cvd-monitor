@@ -1,0 +1,36 @@
+C01|ETH_market|address_proxy|full|Financial Sciences 게재본 §3–5|2020–2024 ETH 주소·일 패널 설계, CEX 입금·FIFO 및 가중평균 원가|로짓·Cox, 변동성과 Merge·Shapella·Dencun|조건부 가설과 방법을 설명하나 계수·효과크기·CI의 수치 결과를 확인하지 못함|design|미확인|미확인|입금과 매도, 주소와 개인의 일대일 대응을 검증하지 못함
+C02|BTC|address_proxy|full|저자 arXiv 판본, 게재 서지 별도|BTC 거래소 유입과 엔티티 패널, 2017 이전·이후 비교|거래소 향하는 체인을 매도 대리변수로 분류|시기별 처분효과 정합, 2017 이후 더 뚜렷하고 전 기간 지속하지 않음|association|매매전략 아님|시장 시기 대비, 예측 검증 아님|개인 보유 잔액과 실제 거래소 매도는 미관측
+C03|BTC|account_or_trader|abstract|Springer 및 저자 소속 학술 레코드 초록|Mt. Gox 2011–2013 BTC 거래|시장 상승·하락 구간 처분과 군집|처분과 군집의 양상이 시장 국면에 따라 달랐다고 보고|association|미확인|미확인|초기 단일 거래소 기록
+C04|multi|aggregate_market|abstract|Emerald 초록|1,629개 암호자산, 기간 본문 미확인|전망가치 PTV, 횡단면 포트폴리오·OLS·패널·분위 회귀|평균적 역관계와 분위별 비대칭, 소형·고변동·비유동성 자산에서 강한 결과 보고|lagged_association|미확인|미확인|집계 PTV는 사람의 손실회피 파라미터가 아님
+C05|ETH_protocol|model_only|full|Electronics 게재본, PoS 슬롯 설정|ETH 검증자 보상·벌칙·비용·조건부 MEV의 예시|PT-IM 수치 모형, 단순화한 분포와 계수|기대 정산 수익이 양수여도 일부 조건에서 심리 모형 가치는 음수가 될 수 있음|model|비용은 모형 입력|실증 없음|실제 거래자·검증자 선택 파라미터를 추정하지 않음
+C06|ETH_market|aggregate_market|abstract|Peking/Sogang 저자 서지|ETH BitMEX 무기한 스왑과 주요 현물 분봉, 기간 미전사|거래량·가격 발견 선후|표본에서 스왑이 주요 현물보다 가격 발견을 주도|lead_lag|실행순익 미확인|미확인|현재 거래소 구조나 강제 청산량으로 일반화 불가
+C07|ETH_protocol|address_proxy|full|UCL 저자수락본|Ethereum Aave·Compound·MakerDAO·dYdX|청산 이벤트, 담보 할인·상환·액화 방식 비교|청산 구조가 액화자에게 유인을 주며 과도한 담보 매각을 초래할 수 있음|mechanism|담보 할인·청산 유인 분석|매매예측 아님|프로토콜 직접 사건은 CEX 선물 청산 총량이 아님
+C08|ETH_protocol|address_proxy|abstract|BIS WP1062 공식 초록, SSRN 연결 판본 구분|Ethereum DeFi 담보와 DEX 반응, 기간 미확인|제3자 청산 및 담보 자산 가격 반응|청산이 시장 가격에 하방 충격과 다른 시장으로의 파급을 일으킬 수 있음|mechanism|청산 비용 채널|매매예측 아님|개인 공포나 항복 의도를 측정하지 않음
+C09|ETH_protocol|address_proxy|full|arXiv 저자본과 IEEE 게재 서지|Ethereum DEX의 거래 재정렬 및 가스 공개 관측|우선 가스 경매·기계 집행 관찰|DEX 우선 집행 경쟁 및 MEV의 구조적 리스크를 관찰|mechanism|가스 비용이 핵심 관측|매매예측 아님|호가와 체결 흐름 일부는 알고리즘 구조에서 나옴
+C10|multi|aggregate_market|abstract|CBS 저자 소속 게재 레코드, SSRN 별도|암호자산 장중 가격과 뉴스, 정확 기간 미확인|가격 점프 탐지·뉴스 감성 차원을 로짓으로 연결|정보 공개와 점프 발생이 관련되고 감성 차원과 코인별 차이가 보고됨|association|미확인|미확인|공개 이후 점프는 과잉반응에 필요한 미래 반전 증거가 아님
+C11|BTC|aggregate_market|abstract|출판 서지 및 초록|BTC 수익·공포탐욕지수, 기간 미전사|방향성·다음날 증분 예측|BTC 수익이 심리에 선행하고 심리가 다음날 수익에 주는 추가 정보는 작다고 보고|prediction_counter|미확인|본문 절차 미전사|역방향 영향과 가격이 들어간 지수의 중복 문제
+C12|BTC_ETH|aggregate_market|abstract|Emerald 공식 초록|BTC·ETH 2022-07~2023-06 주별|FGI·Granger 및 Smooth Quantile 회귀|저자는 FGI가 양 자산의 수익에 선행 정보를 준다고 보고|lead_lag|미확인|미확인|짧은 주간 표본, 선행관계와 인과·비용 후 성과는 다름
+C13|multi|aggregate_market|abstract|Springer 공식 등록 초록|두 BTC 시장과 세 암호화폐, 약 15,000개 기술규칙|규칙군·다중 검정·손익분기 비용·표본외 평가|표본내 결과는 긍정적이나 BTC의 표본외 예측성 소멸 보고|oos_mixed|손익분기 비용 분석|BTC 부정, 다른 시장 일부 유지|RSI 단일 규칙이나 BH05 직접 검정 아님
+C14|ETH_in_multi|aggregate_market|abstract|Universidad del Pacífico 출처 초록|BTC·ETH 등 5종 2016~2021, 일·1분 수익|69개 이동평균·돌파 규칙, 거품 구간 및 비용 조건|자산에 따라 매수보유 초과 가능성이 거품·비용 조건별로 달랐음|backtest|포함·제외 비교|초록에서 독립 표본 확인 불가|가장 수익성 높은 규칙을 고른 분석, RSI 자체 평가 아님
+C15|BTC|aggregate_market|full|DCU 보관 저자본|BTC 고빈도 2014-01~2018-06|이동평균·거래범위 돌파, 신호 수익 비교|가변 이동평균이 우세하다고 보고|backtest|유동성·비용 추가 검토 언급; 실체결 순익 미입증|별도 독립 성과 미확인|BTC 결과를 ETH 지지선이나 RSI에 이전 불가
+C16|multi|aggregate_market|full|Pretoria 보관 저자본|14종 2013-04~2018-05|CSAD 정적·롤링 및 불확실성 로짓|정적 모형에서 유의 군집 없음, 롤링 창에서 시변 군집 보고|association|매매전략 아님|매매예측 아님|롤링 중첩·자산 공통 정보는 개인 모방과 구분
+C17|multi|aggregate_market|abstract|출판 서지 초록|암호화폐 횡단면 수익률, 기간 미전사|CSSD·CSAD 및 상승·하락 비교|극단 분산은 합리적 모형과 일치하나 하락장에서 군집 가능성 보고|association|매매전략 아님|매매예측 아님|전 구간에 걸친 균일 군집을 지지하지 않음
+C18|ETH_in_multi|aggregate_market|abstract|Edinburgh 공식 저자 레코드 초록|BTC·ETH 포함 주요 9종 Twitter와 수익률|암호 특화 사전 및 양방향 Granger|BTC·BCH·LTC에서 Twitter 선행성 보고, ETH는 그 결과 목록에 없음|lead_lag|미확인|미확인|ETH 미보고는 효과 0의 입증과 다름
+C19|BTC|aggregate_market|abstract|출판 서지 및 저자 초록|BTC 온라인 포럼과 Twitter, 기간 미전사|텍스트 및 벡터 오차수정|강세 포럼 글과 이후 BTC 가치의 관련, 저활동 집단과 포럼 효과 강조|lead_lag|미확인|미확인|관심 원천별 차이가 있으며 개인의 주문 인과는 미입증
+C20|multi|aggregate_market|full|Dallas Fed WP381|2015~2018 규제 뉴스, BTC 중심 및 다른 코인|규제 유형별 사건 수익률·가격·활동|일반 금지·증권법 관련 뉴스와 부정 반응, 법적 틀 정비 뉴스와 긍정 반응 보고|event_study|매매전략 아님|매매예측 아님|발표와 보도 및 중첩 사건, 인과 과잉 해석 주의
+C21|ETH_in_multi|aggregate_market|full|NBER w24877 작업본, RFS 게재 서지 별도|BTC·XRP·ETH 중심 수익·네트워크 및 관심 자료|시계열 모멘텀·관심 변수와 후속 수익|코인 고유 요인과 모멘텀·관심의 선행 연관성 보고|forecast_research|집행 순익 이식 금지|열람 판본 및 전략별 절차 재검토 필요|관심의 식별과 심리 해석이 다름
+C22|multi|aggregate_market|full|NBER w25882 작업본, JF 게재 서지 별도|암호화폐 횡단면·특성 포트폴리오|시장·규모·모멘텀 요인과 예측 특성|가격·시장 기반 여러 수익 특성이 세 요인과 겹침|factor_model|전략 실체결 순익 미입증|ETH 단일 OOS 아님|횡단면 요인과 ETH 분봉의 시간 방향은 다른 종속변수
+C23|BTC|aggregate_market|abstract|MIT 논문 보존 레코드 및 출판 초록|여러 국가 및 거래소 BTC 가격과 거래 흐름|시장 분절·교차 거래소 가격차 분석|교차 국가 가격차와 자금 이동 제약을 확인|mechanism|마찰 채널이 핵심, 순익 보장 아님|매매예측 아님|지속 괴리는 행동 편향 없이도 생길 수 있음
+C24|BTC|aggregate_market|abstract|Mannheim 게재본 레코드와 DOI 초록|BTC 거래소의 유동성 기준·일별 대리지표|거래비용 및 스프레드 대리지표 비교|유동성 측정 성능이 지표와 거래소 특성에 따라 다름|measurement|실행비용의 대리 측정|매매예측 아님|일별 대리 지표는 분봉 호가 복원과 다름
+C25|BTC|aggregate_market|abstract|출판 서지 초록|세 거래소 BTC/USD 호가, 기간 미전사|스프레드·자체와 교차 유동성·변동성·수수료|자체 과거 유동성, 시장 유동성·변동성 및 체인 수수료가 관련|association|호가·온체인 비용 변수|매매예측 아님|BTC/USD 거래소 결과를 ETH/USDT에 그대로 못 씀
+C26|multi|account_or_trader|full|Bond 저자 수락본|중개 계좌 2014–2017, 암호화폐 참여자|거래행동·성과 및 계좌 특성 비교|암호화폐 거래 참여와 성과가 거래 패턴·계좌 특성에 따라 다름|association|논문의 계좌 성과, 전체 거래소 집행비용 미확인|외부 계좌 표본 미확인|가입·상품 선택 편향 및 LTV 불가
+C27|multi|account_or_trader|abstract|Paderborn 저자 레코드|중개 계좌의 주식 및 암호화폐 거래|암호화폐 거래 시작과 주식 거래 강도·레버리지|암호 거래 참여와 동시에 주식 거래 강도·레버리지 증가 관측|association|미확인|미확인|흥분 추구는 저자의 해석이며 계좌 활동이 위험선호 직접 측정은 아님
+C28|BTC|aggregate_market|full|arXiv 저자본과 Royal Society 서지|BTC 가격·검색·소셜·신규 사용자 시계열|VAR 및 양의 피드백 경로|구전과 신규 가입 경로의 피드백, 검색 급등 후 큰 하락 연관 보고|lead_lag|집행전략 아님|미확인|관심과 가격의 양방향성, 공식 뉴스 최초 시각과 다름
+C29|ETH_in_multi|aggregate_market|full|Sensors 게재본 §§3–5|ETH·BTC 포함 코인 RSI 규칙 역사 백테스트|과매수·과매도·다이버전스·추세 범위|다이버전스 사건이 드물며 ETH·BTC 다이버전스 규칙에 부정적 결과를 보고|backtest_counter|거래 수수료 0.1% 가정|새 독립 ETH 표본 확인하지 않음|레버리지·유동성·다른 구간의 효과를 입증하지 않음
+C30|ETH_in_multi|aggregate_market|abstract|Elsevier 공식 초록|BTC 및 ETH ETF 승인일과 주요 코인 분 단위 반응|시장모형·CAPM 사건 연구|BTC 승인 시 양의 비정상 수익과 변동성 증가를 보고, 자산·사건별 차이 구분|event_study|매매전략 아님|매매예측 아님|동일 이벤트 후속 수익을 선행 예측으로 집계하지 않음
+C31|ETH_protocol|address_proxy|full|Bank of Canada WP 2025-12|Aave·Maker ETH 담보, 2021-04-26~2024-05-26|고정 스프레드와 경매 청산의 가격 영향|해당 자료에서 경매형의 경쟁 증가 및 더 작은 하락을 보고|mechanism|액화 비용·경쟁의 모형과 관측|매매예측 아님|다른 담보·CEX 선물과 일반화 불가
+C32|multi|aggregate_market|abstract|Southampton 저자 소속 레코드·Elsevier 초록|1,573 암호화폐, 2014–2020|과거 수익 분포에서 구성한 전망이론 가치와 이후 횡단면 수익|PT 가치 1 횡단면 SD 증가와 다음주 동료 대비 0.71%p 낮은 수익을 보고|lagged_association|미확인|별도 독립 ETH 검증 미확인|집계 가격의 전망가치가 개인 선호를 식별하지 않음
+C33|BTC|aggregate_market|abstract|Elsevier 서지 및 논문 초록|BTC USD 일별 2010–2016|약형 효율성·부분표본 비교|전체 표본 비효율성 증거 및 후반 효율성 변화 가능성|measurement|실체결 전략 아님|부분표본, 거래 OOS 아님|통계적 예측 가능성과 운영 순수익을 구분
+C34|BTC|aggregate_market|abstract|Springer 게재 초록|Coinbase BTC 거래 주문, 선물 도입 전후|매수·매도 주문 흐름 기반 심리 지표와 부트스트랩 분위 회귀|동시점 가격과 주문흐름의 관련성을 보고, 선물 도입 전후 환경을 비교|association|집행 순익 미확인|미확인|주관적 공포 및 신규 매수 의지는 직접 관측하지 않음
+C35|multi|account_or_trader|full|NBER w31317 작업본, JFE 게재 서지 별도|eToro 소매 거래자 비교, 작업본 약 20만 명|동일 거래자의 주식·금 역추세와 암호 추세추종 비교|암호화폐에서 추세형 거래를 보고, 채택 기대 설명은 저자의 가설|association|수수료 차이 설명을 점검|시장 독립 재현 아님|투자자별 거래 관측은 신념·최고 수익 기억 직접 관측과 다름
+C36|multi|account_or_trader|abstract|저자 소속기관 및 출판사 초록|암호화폐 개별 거래, 정확 기간·n 미확인|거래자·시장 요인과 개인 군집 성향 비교|시장과 거래자 특성별 동조 차이 보고|association|미확인|미확인|동일 투자 목표·공통 신호도 모방 없이 동조를 만들 수 있음
