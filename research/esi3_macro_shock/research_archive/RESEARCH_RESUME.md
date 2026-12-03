@@ -27,3 +27,5 @@ BEHAVIORAL B06 결합 설계를 완료했다. 별도 B07 지시 후 [사전 기�
 BEHAVIORAL B07은 정본 발행 증거와 성숙 오류 라벨이 있는 독립 짝이 확보되면 재개한다. [B07 체크포인트](../behavioral/b07/CHECKPOINT.json)와 [오프라인 반입 규격](../behavioral/b07/INTAKE.md)을 적용한다.
 
 B08 데이터베이스 구축은 완료했다. 행동 연구는 [B08 최종 체크포인트](../behavioral/b08/CHECKPOINT.json)에서 재개 조건과 고정 프로토콜 해시를 확인한 뒤 B07 독립 검증을 재개한다.
+
+B09-1에서 계산한 관측은 [결과](../behavioral/b09_1/REPORT.md)와 [체크포인트](../behavioral/b09_1/CHECKPOINT.json)에 있다. 당시 FGI·원본 D/E·성숙 G 자료가 확보되면 해당 부분만 재개한다. B07은 기존 동결 기준을 적용한다.
