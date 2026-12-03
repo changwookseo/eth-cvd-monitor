@@ -14,6 +14,10 @@
 
 저장소 루트의 호출 명령 예시는 `python3 research/esi3_macro_shock/research_archive/archive.py call "매크로 연구 정본"`이다. 호출은 등록 파일을 출력하는 읽기 전용 동작이다.
 
+## 상시 협업 규칙
+
+새 질문을 검토하거나 연구를 재개할 때 [연구 협업 원칙](RESEARCH_COLLABORATION_PROTOCOL.md)을 적용한다.
+
 ## 원본 복구와 검색
 
 - `SOURCE_RECEIPTS.json`은 직접 확인한 주요 파일에 Git commit, 원본 경로, blob ID, SHA-256을 제공한다. 원본 링크 형식은 `https://github.com/changwookseo/eth-cvd-monitor/blob/<commit>/<path>`이다. Git에서는 `git show <commit>:<path>`로 조회한다.
