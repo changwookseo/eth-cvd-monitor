@@ -25,3 +25,5 @@ BEHAVIORAL B05 문헌 검토를 완료했다. [B05 체크포인트](../behaviora
 BEHAVIORAL B06 결합 설계를 완료했다. 별도 B07 지시 후 [사전 기준](../behavioral/b06/B07_PROTOCOL.md)과 [체크포인트](../behavioral/b06/CHECKPOINT.json)를 먼저 적용한다. 당시 발행 원본과 성숙 라벨의 독립 비교 쌍이 부족하면 개선을 미입증으로 기록한다.
 
 BEHAVIORAL B07은 정본 발행 증거와 성숙 오류 라벨이 있는 독립 짝이 확보되면 재개한다. [B07 체크포인트](../behavioral/b07/CHECKPOINT.json)와 [오프라인 반입 규격](../behavioral/b07/INTAKE.md)을 적용한다.
+
+B08 데이터베이스 구축은 완료했다. 행동 연구는 [B08 최종 체크포인트](../behavioral/b08/CHECKPOINT.json)에서 재개 조건과 고정 프로토콜 해시를 확인한 뒤 B07 독립 검증을 재개한다.

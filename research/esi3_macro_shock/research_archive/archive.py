@@ -32,6 +32,7 @@ DISPATCH = {
     "매크로 보류 연구":"RESEARCH_RESUME.md",
     "매크로 결합 후보":"INTEGRATION_MAP.md",
     "매크로 연구 이어서":"RESEARCH_RESUME.md",
+    "행동 연구 데이터베이스":"../behavioral/b08/README.md",
 }
 ROLES = ("method","code","data","samples","results","uncertainty","checks","errors","checkpoint","logs")
 
