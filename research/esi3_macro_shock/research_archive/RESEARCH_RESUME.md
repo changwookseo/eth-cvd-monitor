@@ -17,3 +17,5 @@
 BEHAVIORAL B03은 관측 변수와 대안 설명을 정의하는 단계다. 별도 연구 지시 뒤 [계획](../behavioral/RESEARCH_PLAN.md)과 [가설](../behavioral/ETH_HYPOTHESES.json)을 읽고 재개한다.
 
 BEHAVIORAL B03 측정 설계는 완료됐다. B04 원천과 시점 감사에는 별도 지시가 필요하다. [B03 체크포인트](../behavioral/b03/CHECKPOINT.json)
+
+BEHAVIORAL B04 후속 문헌 검토를 저장했다. [B04 체크포인트](../behavioral/b04/CHECKPOINT.json) 이후 B05는 별도 지시가 있을 때 진행한다.
