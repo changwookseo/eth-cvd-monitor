@@ -1,0 +1,101 @@
+[
+  {
+    "id": "TIME",
+    "label": "시간 경과와 확정 추세",
+    "measure": "확정 시점 이후 age와 방향 보정 이동거리, 이후 7일 결과는 별도 라벨",
+    "boundary": "탐색 저장 정의, 독립 성능 주장 없음",
+    "source": {
+      "commit": "519ec3aadc3aa40c81cd29151245de8f49c09241",
+      "path": "research/esi3/PART4_2_DURATION_DISTANCE_20261201.json",
+      "sha256": "247f21f7752c5c8f096041bb2420588df3861f70fbd918d7581ab786574fd8a9"
+    }
+  },
+  {
+    "id": "SPACE",
+    "label": "공간 함수와 일봉 지지선 거리",
+    "measure": "저장 거리 (일봉 종가−확정 지지선)/prior ATR14, ±5일 피벗·180일",
+    "boundary": "S07-8-4가 검증한 원본 저장 정의; 저점 재시험 원본 미확보",
+    "source": {
+      "commit": "4d338ed2f1e9c88612a20b82ac97ac12920433ca",
+      "path": "research/esi3/PART6_1_TARGET_LEVELS_20261201.json",
+      "sha256": "5c3bf0a2102acf4fbcad6d82e1c20c767c9042b1b08b2e473b15179152e179f5"
+    }
+  },
+  {
+    "id": "FLOW",
+    "label": "현물·선물 수급",
+    "measure": "거래량 가중 7·15일 CVD 불균형과 3일 불균형의 선물 가속",
+    "boundary": "ETH 수량과 USDT·체결 횟수 분리, 거래 주체나 계좌 손익은 미확인",
+    "source": {
+      "commit": "519ec3aadc3aa40c81cd29151245de8f49c09241",
+      "path": "research/esi3/PART4_4_FLOW_20261201.json",
+      "sha256": "52e1f5ee3cb37b663863c4e1824f04e000132be92f3cf781d6a725ca4ce1b37f"
+    }
+  },
+  {
+    "id": "SLOPE",
+    "label": "순간 기울기 및 가속도 관련 저장 정의",
+    "measure": "정규화 로그수익률과 후방 차분 a,j 및 3·5·7일 평균",
+    "boundary": "일봉 후방 차분은 실시간 미분이나 57건 오류 규칙 전체와 동등하지 않음",
+    "source": {
+      "commit": "519ec3aadc3aa40c81cd29151245de8f49c09241",
+      "path": "research/esi3/PART4_3_DERIVATIVE_CONTINUITY_20261201.json",
+      "sha256": "044c7626d92c664effd0ebe2576d9eaf37c3d7c066ae7ea3a04a965745854c70"
+    }
+  },
+  {
+    "id": "SHOCK",
+    "label": "매크로 최초 상대 충격",
+    "measure": "S03 B = 100·ln(P_h/P_pre)/(사전 1분 로그수익률 백분율 표본 SD·√(h+1))",
+    "boundary": "발표 시각 기준; 일반 가격 충격 분모와 혼용하지 않음",
+    "source": {
+      "commit": "51995e76080bd31d10fcae56d05af24118d49749",
+      "path": "research/esi3_macro_shock/s03/analyze.py",
+      "sha256": "676e3a8bcc32e8fb7536ebe0ad0955aba7b379c157df46f313292402c384362b"
+    }
+  },
+  {
+    "id": "PRICE",
+    "label": "S07-8-1 가격 충격",
+    "measure": "A = −1000·당기 %수익률/순매도 ETH, C = 로그수익률/(사전 SD·√h)",
+    "boundary": "A는 순매도 ≥25 ETH, C는 유효 SD; 원본 필터와 단위 그대로",
+    "source": {
+      "commit": "624f7978b900eedd1f667fd92a0f6e44cfd3805d",
+      "path": "research/esi3_macro_shock/s07_8_1/analyze.py",
+      "sha256": "755aebe8999cb831fc865cc870ba7264cb828630ca479b19d4d8efe4e3c69018"
+    }
+  },
+  {
+    "id": "DECAY",
+    "label": "S07-8-3 충격 완화 지속",
+    "measure": "완료 분 경계에서 표준화 하방 충격이 연속 감소한 분 수",
+    "boundary": "15분 B만 독립 검증 후보, 기존 홀드아웃은 재사용",
+    "source": {
+      "commit": "244cfea4a80e188299467458658f34ac32c1662d",
+      "path": "research/esi3_macro_shock/s07_8_3/analyze.py",
+      "sha256": "9b870aa0a8ccd25ae96362cc4ac8f5c482a0ac1549aa388318b8d63c15f08731"
+    }
+  },
+  {
+    "id": "RESIDUAL",
+    "label": "S07-8-5 가격 방어 잔차",
+    "measure": "S07-8-1 회귀의 가격 방어 잔차 및 현재 15분 창과 5분 앞선 종료의 잔차 차이",
+    "boundary": "순매도 필터와 분모 제한 유지; 60건 중 50건만 차이 확인",
+    "source": {
+      "commit": "db2154a5402987a1dd4d1792de7d03c8a25c4bcd",
+      "path": "research/esi3_macro_shock/s07_8_5/analyze.py",
+      "sha256": "ac3ff69ccdca5a42a9e7fe9484882669dcff8936967259d8d88e00a17d235bec"
+    }
+  },
+  {
+    "id": "RSI",
+    "label": "S07-8-5-1 RSI 및 심리적 압력 관련 선행 자료",
+    "measure": "M02 함수 rsi: 초기 단순평균 후 Wilder 갱신, length 14, 100·평균상승/(평균상승+평균하락)",
+    "boundary": "S07-8-5-1 직접 원본 미확보. H07–H09와 BH05 연결만 보존",
+    "source": {
+      "commit": "4833ea6abdb54645b9f83b5bca320ba0fb81119f",
+      "path": "research/esi3_macro/m02_remaining/technicals.py",
+      "sha256": "d5ddf0f5f542ca6403c0c93b8c4f01a4892cf24b3007f1a723429a8612a93237"
+    }
+  }
+]

@@ -1,0 +1,9 @@
+TIME|시간 경과와 확정 추세|519ec3|research/esi3/PART4_2_DURATION_DISTANCE_20261201.json|확정 시점 이후 age와 방향 보정 이동거리, 이후 7일 결과는 별도 라벨|탐색 저장 정의, 독립 성능 주장 없음
+SPACE|공간 함수와 일봉 지지선 거리|4d338ed2f|research/esi3/PART6_1_TARGET_LEVELS_20261201.json|저장 거리 (일봉 종가−확정 지지선)/prior ATR14, ±5일 피벗·180일|S07-8-4가 검증한 원본 저장 정의; 저점 재시험 원본 미확보
+FLOW|현물·선물 수급|519ec3|research/esi3/PART4_4_FLOW_20261201.json|거래량 가중 7·15일 CVD 불균형과 3일 불균형의 선물 가속|ETH 수량과 USDT·체결 횟수 분리, 거래 주체나 계좌 손익은 미확인
+SLOPE|순간 기울기 및 가속도 관련 저장 정의|519ec3|research/esi3/PART4_3_DERIVATIVE_CONTINUITY_20261201.json|정규화 로그수익률과 후방 차분 a,j 및 3·5·7일 평균|일봉 후방 차분은 실시간 미분이나 57건 오류 규칙 전체와 동등하지 않음
+SHOCK|매크로 최초 상대 충격|51995e7608|research/esi3_macro_shock/s03/analyze.py|S03 B = 100·ln(P_h/P_pre)/(사전 1분 로그수익률 백분율 표본 SD·√(h+1))|발표 시각 기준; 일반 가격 충격 분모와 혼용하지 않음
+PRICE|S07-8-1 가격 충격|624f7978b|research/esi3_macro_shock/s07_8_1/analyze.py|A = −1000·당기 %수익률/순매도 ETH, C = 로그수익률/(사전 SD·√h)|A는 순매도 ≥25 ETH, C는 유효 SD; 원본 필터와 단위 그대로
+DECAY|S07-8-3 충격 완화 지속|244cfea4a|research/esi3_macro_shock/s07_8_3/analyze.py|완료 분 경계에서 표준화 하방 충격이 연속 감소한 분 수|15분 B만 독립 검증 후보, 기존 홀드아웃은 재사용
+RESIDUAL|S07-8-5 가격 방어 잔차|db2154a54|research/esi3_macro_shock/s07_8_5/analyze.py|S07-8-1 회귀의 가격 방어 잔차 및 현재 15분 창과 5분 앞선 종료의 잔차 차이|순매도 필터와 분모 제한 유지; 60건 중 50건만 차이 확인
+RSI|S07-8-5-1 RSI 및 심리적 압력 관련 선행 자료|4833ea6ab|research/esi3_macro/m02_remaining/technicals.py|M02 함수 rsi: 초기 단순평균 후 Wilder 갱신, length 14, 100·평균상승/(평균상승+평균하락)|S07-8-5-1 직접 원본 미확보. H07–H09와 BH05 연결만 보존
