@@ -1,3 +1,7 @@
+## 자동 복구 점검 — 2026-12-03 17:24 KST
+- main 수집기·워크플로·JSON 재조회: OKX ETH-USDT-SWAP 단일 거래소 OI 683153.677 ETH, 관측 12-02 17:53:30.520 KST, 약 1410분 경과, blob dc3c3533a1ec01467baf9e32c9f293abceada9fe 동일. 300초 신선도 미충족. 독립 schedule 및 보조 workflow_run 유지.
+- OKX API 및 Actions schedule 직접 조회 DNS 실패(curl 6). 직전 커밋 schedule 조회 빈 목록(전체 실행 부재 증거 아님). 연속 예약·로그 대조·보고서 실측 반영 미검증. OI 게이트 미통과, 펀딩비·선물 CVD 미진입. Secret 및 기존 코드·보고서·백데이터 변경 없음. 상태 문서만 갱신.
+
 ## 자동 복구 점검 — 2026-12-03 16:18 KST
 - 최신 16:06 체크포인트와 main 수집기·워크플로·JSON 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 683153.677 ETH, 관측 12-02 17:53:30.520 KST, 약 1345분 경과, blob dc3c3533a1ec01467baf9e32c9f293abceada9fe 동일. 300초 신선도 미충족. 독립 schedule 및 보조 workflow_run 설정 유지.
 - OKX 원시 API 및 Actions 전용 schedule 목록 직접 HTTP 재시도 DNS 실패(curl 6). 직전 커밋 schedule 조회 결과: {"result":{"workflow_runs":[]}}. 단일 커밋 조회로 전체 실행 부재를 단정하지 않음. 독립 예약 연속 실행·로그 대조·보고서 실측 반영 미검증. 장애 원인 미확정, OI 전체 게이트 미통과, 펀딩비·선물 CVD 미진입. Secret 우회·노출·변경 없음. 기존 코드·현물 CVD·기술지표·보고서 정본·가중치·180일 백데이터 변경 없음. 상태 문서만 갱신.
