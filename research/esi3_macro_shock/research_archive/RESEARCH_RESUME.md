@@ -23,3 +23,5 @@ BEHAVIORAL B04 후속 문헌 검토를 저장했다. [B04 체크포인트](../be
 BEHAVIORAL B05 문헌 검토를 완료했다. [B05 체크포인트](../behavioral/b05/CHECKPOINT.json)와 [ETH 연결 및 평가 조건](../behavioral/b05/ETH_CONNECTIONS.md)을 재개 시 먼저 참고한다. BH15·BH16에 대해 동일 정의의 독립 검증은 시작하지 않았다. B06은 별도 지시 전 대기한다.
 
 BEHAVIORAL B06 결합 설계를 완료했다. 별도 B07 지시 후 [사전 기준](../behavioral/b06/B07_PROTOCOL.md)과 [체크포인트](../behavioral/b06/CHECKPOINT.json)를 먼저 적용한다. 당시 발행 원본과 성숙 라벨의 독립 비교 쌍이 부족하면 개선을 미입증으로 기록한다.
+
+BEHAVIORAL B07은 정본 발행 증거와 성숙 오류 라벨이 있는 독립 짝이 확보되면 재개한다. [B07 체크포인트](../behavioral/b07/CHECKPOINT.json)와 [오프라인 반입 규격](../behavioral/b07/INTAKE.md)을 적용한다.
