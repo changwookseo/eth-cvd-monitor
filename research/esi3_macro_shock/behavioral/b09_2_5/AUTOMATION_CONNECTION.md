@@ -33,3 +33,11 @@ GitHub Settings → Developer settings → Personal access tokens → Fine-grain
 3. 연속 3개의 예약 실행에서 완료·성공, 고유한 5분 마감, 원격 스테이징 SHA, 새 구간 SHA256 및 480봉 연속성을 대조한다. 오류나 추가 과금 신호가 발생하면 신규 작업만 중지한다.
 
 현재 예약 0회이며 scheduled 가드는 닫힌 상태다. [직접 원인 주석](CANCELLED_ANNOTATIONS.json) · [조회한 실행 메타데이터](CANCELLATION_METADATA.json) · [저장 증거](STAGING_VERIFICATION.json)
+
+## HTTP 204 시험 이후
+
+2026-12-04 03:50:24 UTC에 테스트 디스패치에 대응하는 [Actions 47262142992](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/47262142992)가 SHOCK 작업 브랜치에서 생성됐다. 당시 canary 전용 가드가 예약 모드를 건너뛰었고 원격 스테이징은 변경되지 않았다. HTTP 204와 실제 Actions 레코드까지 확인했다.
+
+가드가 열린 원격 커밋은 738dca9331ac63095866afe634a45d69dfaab882다. 예약 모드는 SHOCK 브랜치·공개 저장소·workflow_dispatch에서만 허용하며 과거 cutoff를 넘기면 차단한다. 관찰 자료에 실행 ID, 시도 차수, 모드와 워크플로 SHA를 같이 보존한다. 기존 Cron은 수정하지 않았다. 새 SHOCK의 Enable job을 ON으로 켤 수 있다. 예약 활성 여부와 실제 연속 실행 증거는 별도로 기록한다.
+
+검증 명령은 저장소 루트에서 PYTHONDONTWRITEBYTECODE=1 python research/esi3_macro_shock/behavioral/b09_2_5/verify_scheduled.py 이다. 워크플로 성공, 예약 모드, 실행 ID, 5분 간격, 원격 원본 gzip 및 응답 SHA256, 연속 480봉과 Ubuntu 과금 시간을 대조한다. [최신 원격 대조](SCHEDULED_VERIFICATION.json)

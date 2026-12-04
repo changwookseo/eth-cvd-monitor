@@ -24,3 +24,5 @@ git ls-tree -r --name-only FETCH_HEAD
 신규 작업에서 Authorization Bearer를 전용 GitHub 토큰으로 비공개 설정하고 Content-Type application/json, UTC 03·08·…·58분을 사용한다. 현재는 이 본문을 보내도 workflow의 canary 가드가 저장을 허용하지 않는다.
 
 실제로 발행된 정본 예측과 성숙 원본 결과만 기존 원장으로 연결한다. 제한 복원과 시세 관찰을 기존 방향 모델의 발행 기록으로 기록하지 않는다. [원장 조건](../b09_2_4/LEDGER_RUNBOOK.md)
+
+후속 연결에서는 204 테스트를 확인하고 SHOCK scheduled 가드를 열었다. 위에서 가드가 닫혀 있다는 설명은 초기 수동 시험 당시의 상태다. 현재 연결과 Enable job 이후 검증은 [후속 기록](AUTOMATION_CONNECTION.md)을 따른다.
