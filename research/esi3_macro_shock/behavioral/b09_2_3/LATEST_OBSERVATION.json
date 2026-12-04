@@ -1,0 +1,240 @@
+{
+  "cutoff": "2026-12-04T00:50:00+00:00",
+  "consecutive_through_cutoff": 480,
+  "frozen_results_sha256": "5c408576684f9925eaa41045b102f58eb2dc945fdd0cf00a7aa6bda28c727164",
+  "source_receipts": [
+    {
+      "expected_rows": 480,
+      "http_status": 200,
+      "observed_at": "2026-12-04T00:38:37.503553+00:00",
+      "requested_at": "2026-12-04T00:38:36.433430+00:00",
+      "requested_cutoff": "2026-12-04T00:35:00+00:00",
+      "requests_attempted": 1,
+      "server_date": "Fri, 04 Dec 2026 00:38:37 GMT",
+      "sha256": "c12cb25a906bd0905048194f9651dc82526cbb5a4e83fbecc8c048842b70603b",
+      "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=1m&limit=480&startTime=1796315700000&endTime=1796344499999",
+      "used_weight_1m": "2",
+      "window_start": "2026-12-03T16:35:00+00:00"
+    },
+    {
+      "expected_rows": 10,
+      "gzip_bytes": 556,
+      "gzip_sha256": "c9b5c0538fb7482cd8a2cee014038af58d70865aeff1ff138e2b2c0a9a9798c8",
+      "http_status": 200,
+      "observed_at": "2026-12-04T00:49:41.292098+00:00",
+      "raw_bytes": 1694,
+      "requested_at": "2026-12-04T00:49:40.521840+00:00",
+      "requested_cutoff": "2026-12-04T00:45:00+00:00",
+      "requests_attempted": 1,
+      "server_date": "Fri, 04 Dec 2026 00:49:41 GMT",
+      "sha256": "d69fc7b213fee6ec018f764371c2785da856f895b43f707d1c1761b1719b3c9f",
+      "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=1m&limit=10&startTime=1796344500000&endTime=1796345099999",
+      "used_weight_1m": "2",
+      "window_start": "2026-12-04T00:35:00+00:00"
+    },
+    {
+      "expected_rows": 5,
+      "gzip_bytes": 299,
+      "gzip_sha256": "7a3914fdf23cfad72766f4ef838ba7df570278d07060e985c0696aff38846f9b",
+      "http_status": 200,
+      "observed_at": "2026-12-04T00:51:22.896802+00:00",
+      "raw_bytes": 846,
+      "requested_at": "2026-12-04T00:51:22.050208+00:00",
+      "requested_cutoff": "2026-12-04T00:50:00+00:00",
+      "requests_attempted": 1,
+      "server_date": "Fri, 04 Dec 2026 00:51:22 GMT",
+      "sha256": "f9af090be9df2ead05a1b4b469836a618a7172c021a1d6834bdaa16493c3b923",
+      "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=1m&limit=5&startTime=1796345100000&endTime=1796345399999",
+      "used_weight_1m": "2",
+      "window_start": "2026-12-04T00:45:00+00:00"
+    }
+  ],
+  "spot_windows": {
+    "5": {
+      "price_defense": {
+        "value": null,
+        "status": "original_pressure_or_volatility_filter",
+        "required_count": 66,
+        "missing_count": 0,
+        "inputs": {
+          "price_start": 1619.64,
+          "price_end": 1616.19,
+          "low": 1616.01,
+          "buy_eth": 704.0968,
+          "sell_eth": 569.6862000000001,
+          "total_eth": 1273.7830000000001,
+          "net_sell_eth": -134.41059999999993,
+          "imbalance": -0.1055207990686011,
+          "return_pct": -0.2130102985848703,
+          "sigma": 0.0027310036753381726,
+          "A": null,
+          "B": -0.2130102985848703,
+          "C": -0.7808026409088313,
+          "prior_return": -0.000722121958889814
+        },
+        "ineligible_reasons": [
+          "original_net_sell_minimum",
+          "original_sell_imbalance_minimum"
+        ]
+      },
+      "relative_flow": {
+        "baseline_buy": 1300.1462000000001,
+        "baseline_sell": 1838.5162,
+        "recent_buy": 704.0968,
+        "recent_sell": 569.6862000000001,
+        "buy_change": -596.0494000000001,
+        "sell_volume_change": -1268.83,
+        "sell_reduction_contribution": 1268.83,
+        "net_change": 672.7805999999998,
+        "state": "sell_easing",
+        "buy_share_pct": -88.59491489498957,
+        "sell_share_pct": 188.59491489498959,
+        "share_status": "computed",
+        "RB": 0.5415520193036752,
+        "RS": 0.30986194192904043,
+        "I_pct": 10.552079906860111
+      }
+    },
+    "15": {
+      "price_defense": {
+        "value": -0.667236108493093,
+        "status": "calculated",
+        "required_count": 76,
+        "missing_count": 0,
+        "inputs": {
+          "price_start": 1620.77,
+          "price_end": 1616.19,
+          "low": 1615.05,
+          "buy_eth": 2927.8158,
+          "sell_eth": 3058.2931000000003,
+          "total_eth": 5986.1089,
+          "net_sell_eth": 130.47730000000047,
+          "imbalance": 0.021796679976871198,
+          "return_pct": -0.28258173584160273,
+          "sigma": 0.004709841624815093,
+          "A": 2.165754011169772,
+          "B": -0.28258173584160273,
+          "C": -0.6008307164658216,
+          "prior_return": -0.0003824610799946031
+        }
+      },
+      "relative_flow": {
+        "baseline_buy": 4861.9868,
+        "baseline_sell": 3596.0958999999993,
+        "recent_buy": 2927.8158,
+        "recent_sell": 3058.2931000000003,
+        "buy_change": -1934.1709999999998,
+        "sell_volume_change": -537.802799999999,
+        "sell_reduction_contribution": 537.802799999999,
+        "net_change": -1396.3682000000008,
+        "state": "deterioration",
+        "buy_share_pct": null,
+        "sell_share_pct": null,
+        "share_status": "no_net_improvement",
+        "RB": 0.6021850573514514,
+        "RS": 0.8504481485046049,
+        "I_pct": -2.17966799768712
+      }
+    },
+    "60": {
+      "price_defense": {
+        "value": null,
+        "status": "original_pressure_or_volatility_filter",
+        "required_count": 121,
+        "missing_count": 0,
+        "inputs": {
+          "price_start": 1619.62,
+          "price_end": 1616.19,
+          "low": 1608.43,
+          "buy_eth": 14406.1678,
+          "sell_eth": 14276.250200000002,
+          "total_eth": 28682.418,
+          "net_sell_eth": -129.91759999999704,
+          "imbalance": -0.004529520488823398,
+          "return_pct": -0.21177807139944882,
+          "sigma": 0.010037532050514475,
+          "A": null,
+          "B": -0.21177807139944882,
+          "C": -0.2112099241145821,
+          "prior_return": -0.012364434270867381
+        },
+        "ineligible_reasons": [
+          "original_net_sell_minimum",
+          "original_sell_imbalance_minimum"
+        ]
+      },
+      "relative_flow": {
+        "baseline_buy": 14067.5732,
+        "baseline_sell": 13329.2387,
+        "recent_buy": 14406.1678,
+        "recent_sell": 14276.250200000002,
+        "buy_change": 338.59459999999854,
+        "sell_volume_change": 947.0115000000023,
+        "sell_reduction_contribution": -947.0115000000023,
+        "net_change": -608.4169000000038,
+        "state": "deterioration",
+        "buy_share_pct": null,
+        "sell_share_pct": null,
+        "share_status": "no_net_improvement",
+        "RB": 1.024069155012465,
+        "RS": 1.071047681065236,
+        "I_pct": 0.4529520488823398
+      }
+    },
+    "240": {
+      "price_defense": {
+        "value": null,
+        "status": "original_pressure_or_volatility_filter",
+        "required_count": 301,
+        "missing_count": 0,
+        "inputs": {
+          "price_start": 1609.55,
+          "price_end": 1616.19,
+          "low": 1603.48,
+          "buy_eth": 82805.636,
+          "sell_eth": 69488.70130000002,
+          "total_eth": 152294.3373,
+          "net_sell_eth": -13316.934699999983,
+          "imbalance": -0.08744208705388275,
+          "return_pct": 0.4125376658072222,
+          "sigma": 0.04850111005444199,
+          "A": null,
+          "B": 0.4125376658072222,
+          "C": 0.08488239996751504,
+          "prior_return": 0.02017037531476137
+        },
+        "ineligible_reasons": [
+          "original_net_sell_minimum",
+          "original_sell_imbalance_minimum"
+        ]
+      },
+      "relative_flow": {
+        "baseline_buy": 76458.0895,
+        "baseline_sell": 73172.70670000001,
+        "recent_buy": 82805.636,
+        "recent_sell": 69488.70130000002,
+        "buy_change": 6347.546499999997,
+        "sell_volume_change": -3684.0053999999946,
+        "sell_reduction_contribution": 3684.0053999999946,
+        "net_change": 10031.551899999991,
+        "state": "mixed_improvement",
+        "buy_share_pct": 63.27581777252234,
+        "sell_share_pct": 36.72418222747766,
+        "share_status": "computed",
+        "RB": 1.0830199465028485,
+        "RS": 0.9496532851367108,
+        "I_pct": 8.744208705388274
+      }
+    }
+  },
+  "P3": {
+    "value": 1,
+    "operational_probability": null,
+    "status": "observation_only"
+  },
+  "as_of": "2026-12-04T00:51:22.908665+00:00",
+  "requested_ranges": [],
+  "api_requests": 0,
+  "new_receipts": [],
+  "unresolved_ranges": []
+}
