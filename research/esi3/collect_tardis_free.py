@@ -34,6 +34,7 @@ previous=json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
 retained={r["date"]:r for r in previous.get("sources",[]) if r.get("status")=="VERIFIED_SAMPLE" and r.get("sha256")}
 fields=["date","rows","long_eth","short_eth","long_notional_usdt","short_notional_usdt","sha256"]
 csv_path=out/"tardis_free_liquidation_daily.csv"
+if retained and not csv_path.exists():raise ValueError("verified CSV missing")
 if csv_path.exists():
  with csv_path.open(newline="") as f:
   existing=list(csv.DictReader(f))
@@ -50,7 +51,12 @@ with ThreadPoolExecutor(max_workers=3) as pool:
 results=sorted([*retained.values(),*fresh,*deferred],key=lambda r:r["date"])
 ok=[r for r in results if r["status"]=="VERIFIED_SAMPLE"]
 manifest={"exported_until":exported.isoformat(),"checked_utc":datetime.now(timezone.utc).isoformat(),"status":"FREE_SAMPLE_VERIFIED" if len(ok)==len(days) else "PARTIAL","target_days":len(days),"verified_days":len(ok),"research_days":2519,"uncovered_days":None,"coverage_note":"Monthly first-day samples only; Binance published forceOrder snapshots, not all liquidation events. Grouped by UTC capture date. Exact duplicate rows flagged, not silently removed. Notional is reported amount times reported price, not verified executed value. Raw files not redistributed.","sources":results}
-(out/"tardis_free_liquidation_manifest.json").write_text(json.dumps(manifest,indent=2))
-fields=["date","rows","long_eth","short_eth","long_notional_usdt","short_notional_usdt","sha256"]
-with (out/"tardis_free_liquidation_daily.csv").open("w",newline="") as f:
- w=csv.DictWriter(f,fieldnames=fields,extrasaction="ignore");w.writeheader();w.writerows(ok)
+new_ok=[r for r in ok if r["date"] not in retained]
+if new_ok:
+ with csv_path.open("a",newline="") as f:
+  w=csv.DictWriter(f,fieldnames=fields,extrasaction="ignore")
+  if f.tell()==0:w.writeheader()
+  w.writerows(new_ok)
+# Preserve existing CSV bytes; manifest is an index, not raw data.
+if new_ok or not manifest_path.exists() or previous.get("sources")!=results:
+ manifest_path.write_text(json.dumps(manifest,indent=2))
