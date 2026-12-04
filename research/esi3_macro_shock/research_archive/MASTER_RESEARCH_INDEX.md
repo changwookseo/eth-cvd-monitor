@@ -4,6 +4,7 @@
 
 | 호출어 | 조회 파일 |
 |---|---|
+| 이더 3.0 통합 | [통합 보고서 PART 10 출력 규칙](INTEGRATED_REPORT_CALL_RULES.md) |
 | 매크로 연구 정본 | MASTER_RESEARCH_INDEX.md 및 현재 등록 상태 |
 | 매크로 가설 전체 | HYPOTHESIS_REGISTRY.json |
 | 매크로 함수 전체 | FORMULA_REGISTRY.json |

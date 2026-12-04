@@ -25,6 +25,7 @@ REGISTRIES = ("HYPOTHESIS_REGISTRY.json","FORMULA_REGISTRY.json","RESULT_REGISTR
 REF = re.compile(r"^[a-f0-9]{40}$")
 STATUS = {"design_only","available","partial","unavailable","not_executed"}
 DISPATCH = {
+    "이더 3.0 통합":"INTEGRATED_REPORT_CALL_RULES.md",
     "매크로 연구 정본":"MASTER_RESEARCH_INDEX.md",
     "매크로 가설 전체":"HYPOTHESIS_REGISTRY.json",
     "매크로 함수 전체":"FORMULA_REGISTRY.json",
