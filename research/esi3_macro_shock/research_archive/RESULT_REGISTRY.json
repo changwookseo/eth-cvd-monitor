@@ -4909,5 +4909,55 @@
       ]
     },
     "missing_evidence_roles": []
+  },
+  {
+    "status": "timeout_identified_authentication_pending",
+    "summary": "직접 주석 4분 한도 초과, SHOCK 한도 8분, 인증 등록값 보존",
+    "decision": "기존 성공 3건 재사용, 예약 미활성 0건",
+    "exclusion_or_limit": "독립 Cron 인증 미확보, 변경된 실행 제한의 호스티드 시험 미실행",
+    "resume": "독립 Cron 인증 확인 후만 scheduled 가드를 열고 실제 자동 3회와 원격 저장을 검증한다.",
+    "study_id": "B09-2-5",
+    "revision": 2,
+    "snapshot": null,
+    "source_commit": "b9634b61cf624640426fbbaf893ff530ba9b16e5",
+    "scope_patterns": [
+      "research/esi3_macro_shock/behavioral/b09_2_5"
+    ],
+    "source_file_count": 29,
+    "evidence": {
+      "method": [
+        "b9634b61cf624640426fbbaf893ff530ba9b16e5:research/esi3_macro_shock/behavioral/b09_2_5/AUTOMATION_CONNECTION.md"
+      ],
+      "code": [
+        "b9634b61cf624640426fbbaf893ff530ba9b16e5:research/esi3_macro_shock/behavioral/b09_2_5/tick.sh"
+      ],
+      "data": [
+        "b9634b61cf624640426fbbaf893ff530ba9b16e5:research/esi3_macro_shock/behavioral/b09_2_5/CANCELLATION_METADATA.json",
+        "b9634b61cf624640426fbbaf893ff530ba9b16e5:research/esi3_macro_shock/behavioral/b09_2_5/CANCELLATION_RUN_TIMELINE.json"
+      ],
+      "samples": [],
+      "results": [
+        "b9634b61cf624640426fbbaf893ff530ba9b16e5:research/esi3_macro_shock/behavioral/b09_2_5/AUTOMATION_CONNECTION.md"
+      ],
+      "uncertainty": [
+        "b9634b61cf624640426fbbaf893ff530ba9b16e5:research/esi3_macro_shock/behavioral/b09_2_5/AUTOMATION_CONNECTION.md"
+      ],
+      "checks": [
+        "b9634b61cf624640426fbbaf893ff530ba9b16e5:research/esi3_macro_shock/behavioral/b09_2_5/SHA256SUMS",
+        "b9634b61cf624640426fbbaf893ff530ba9b16e5:research/esi3_macro_shock/behavioral/b09_2_5/verification.log"
+      ],
+      "errors": [
+        "b9634b61cf624640426fbbaf893ff530ba9b16e5:research/esi3_macro_shock/behavioral/b09_2_5/CANCELLED_ANNOTATIONS.json"
+      ],
+      "checkpoint": [
+        "b9634b61cf624640426fbbaf893ff530ba9b16e5:research/esi3_macro_shock/behavioral/b09_2_5/CHECKPOINT.json"
+      ],
+      "logs": [
+        "b9634b61cf624640426fbbaf893ff530ba9b16e5:research/esi3_macro_shock/behavioral/b09_2_5/verification.log"
+      ]
+    },
+    "missing_evidence_roles": [
+      "samples"
+    ]
   }
 ]
