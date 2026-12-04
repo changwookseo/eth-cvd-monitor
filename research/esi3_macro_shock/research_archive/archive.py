@@ -37,6 +37,7 @@ DISPATCH = {
     "행동 수급 최신 검증":"../behavioral/b09_2_1/REPORT.md",
     "행동 수급 공급 검증":"../behavioral/b09_2_2/REPORT.md",
     "행동 수급 증분 준비":"../behavioral/b09_2_3/REPORT.md",
+    "행동 수급 운영 승인":"../behavioral/b09_2_4/OPERATIONS.md",
 }
 ROLES = ("method","code","data","samples","results","uncertainty","checks","errors","checkpoint","logs")
 

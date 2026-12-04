@@ -47,3 +47,5 @@ B09-1-3 [체크포인트](../behavioral/b09_1_3/CHECKPOINT.json)와 실제 [비�
 [B09-2-2 실행·비용](../behavioral/b09_2_2/RUN.md)과 [체크포인트](../behavioral/b09_2_2/CHECKPOINT.json)를 보존한다. 일봉 원본 감사와 정본 발행의 증거가 확보되면 연결하며, 자동화는 별도 승인을 따른다.
 
 [B09-2-3 실행·재개 조건](../behavioral/b09_2_3/RUN.md)에 OI·정본 원장 및 승인 대상을 기록했다. 기존 운영과 동결 B07 조건을 유지한다.
+
+[B09-2-4 체크포인트](../behavioral/b09_2_4/CHECKPOINT.json)와 [정본 발행 원장 접합](../behavioral/b09_2_4/LEDGER_RUNBOOK.md)을 연결했다. 운영 기준과 B07을 보존한다.

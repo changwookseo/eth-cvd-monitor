@@ -4803,5 +4803,58 @@
       ]
     },
     "missing_evidence_roles": []
+  },
+  {
+    "status": "approval_ready_no_activation",
+    "summary": "기존 무료 경로 확인, 임시 원격 재체크아웃 검증 및 180일 산정",
+    "decision": "자동화 미설치, 별도 승인 후 canary",
+    "exclusion_or_limit": "실제 SHOCK 러너 미실행, 일봉 OI 404 및 정본 발행·만기 짝 0건",
+    "resume": "SHOCK 전용 수동 canary와 스테이징 저장 대상 승인, 원본 OI와 정본 발행 증거를 기다린다.",
+    "study_id": "B09-2-4",
+    "revision": 1,
+    "snapshot": null,
+    "source_commit": "4be024c87862de4318c5786a41961a2c694c292e",
+    "scope_patterns": [
+      "research/esi3_macro_shock/behavioral/b09_2_4"
+    ],
+    "source_file_count": 16,
+    "evidence": {
+      "method": [
+        "4be024c87862de4318c5786a41961a2c694c292e:research/esi3_macro_shock/behavioral/b09_2_4/OPERATIONS.md",
+        "4be024c87862de4318c5786a41961a2c694c292e:research/esi3_macro_shock/behavioral/b09_2_4/LEDGER_RUNBOOK.md"
+      ],
+      "code": [],
+      "data": [
+        "4be024c87862de4318c5786a41961a2c694c292e:research/esi3_macro_shock/behavioral/b09_2_4/CAPACITY.json",
+        "4be024c87862de4318c5786a41961a2c694c292e:research/esi3_macro_shock/behavioral/b09_2_4/LEDGER_READBACK.json",
+        "4be024c87862de4318c5786a41961a2c694c292e:research/esi3_macro_shock/behavioral/b09_2_4/ACTIONS_RUNS.json"
+      ],
+      "samples": [
+        "4be024c87862de4318c5786a41961a2c694c292e:research/esi3_macro_shock/behavioral/b09_2_4/STAGING_FIXTURE_SHA256SUMS"
+      ],
+      "results": [
+        "4be024c87862de4318c5786a41961a2c694c292e:research/esi3_macro_shock/behavioral/b09_2_4/OPERATIONS.md",
+        "4be024c87862de4318c5786a41961a2c694c292e:research/esi3_macro_shock/behavioral/b09_2_4/CAPACITY.json"
+      ],
+      "uncertainty": [
+        "4be024c87862de4318c5786a41961a2c694c292e:research/esi3_macro_shock/behavioral/b09_2_4/OPERATIONS.md"
+      ],
+      "checks": [
+        "4be024c87862de4318c5786a41961a2c694c292e:research/esi3_macro_shock/behavioral/b09_2_4/SHA256SUMS",
+        "4be024c87862de4318c5786a41961a2c694c292e:research/esi3_macro_shock/behavioral/b09_2_4/REUSED_TESTS.log"
+      ],
+      "errors": [
+        "4be024c87862de4318c5786a41961a2c694c292e:research/esi3_macro_shock/behavioral/b09_2_4/oi_probe/RECEIPT.json"
+      ],
+      "checkpoint": [
+        "4be024c87862de4318c5786a41961a2c694c292e:research/esi3_macro_shock/behavioral/b09_2_4/CHECKPOINT.json"
+      ],
+      "logs": [
+        "4be024c87862de4318c5786a41961a2c694c292e:research/esi3_macro_shock/behavioral/b09_2_4/RESTART_TEST.log"
+      ]
+    },
+    "missing_evidence_roles": [
+      "code"
+    ]
   }
 ]
