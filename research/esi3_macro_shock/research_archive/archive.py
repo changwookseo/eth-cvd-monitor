@@ -34,6 +34,7 @@ DISPATCH = {
     "매크로 연구 이어서":"RESEARCH_RESUME.md",
     "행동 연구 데이터베이스":"../behavioral/b08/README.md",
     "행동 수급 관찰":"../behavioral/b09_2/REPORT.md",
+    "행동 수급 최신 검증":"../behavioral/b09_2_1/REPORT.md",
 }
 ROLES = ("method","code","data","samples","results","uncertainty","checks","errors","checkpoint","logs")
 
