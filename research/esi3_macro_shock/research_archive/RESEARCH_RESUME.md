@@ -49,3 +49,5 @@ B09-1-3 [체크포인트](../behavioral/b09_1_3/CHECKPOINT.json)와 실제 [비�
 [B09-2-3 실행·재개 조건](../behavioral/b09_2_3/RUN.md)에 OI·정본 원장 및 승인 대상을 기록했다. 기존 운영과 동결 B07 조건을 유지한다.
 
 [B09-2-4 체크포인트](../behavioral/b09_2_4/CHECKPOINT.json)와 [정본 발행 원장 접합](../behavioral/b09_2_4/LEDGER_RUNBOOK.md)을 연결했다. 운영 기준과 B07을 보존한다.
+
+[B09-2-5 호출과 복구](../behavioral/b09_2_5/RUN_AND_RECOVER.md)에 미해결 취소와 별도 예약 인증을 기록했다. 기존 ETH·MACRO Cron 및 B07을 보존한다.
