@@ -3,6 +3,11 @@ set -euo pipefail
 test "${GITHUB_REPOSITORY:-}" = changwookseo/eth-cvd-monitor
 test "${GITHUB_REF:-}" = refs/heads/research/eth-esi-3-macro-shock
 test "${GITHUB_EVENT_NAME:-}" = workflow_dispatch
+case "${CAPTURE_MODE:-}" in
+    canary) ;;
+    scheduled) test -z "${CAPTURE_CUTOFF:-}" ;;
+    *) exit 2 ;;
+esac
 
 ROOT="$(git rev-parse --show-toplevel)"
 B="$ROOT/research/esi3_macro_shock/behavioral"
@@ -42,13 +47,18 @@ fi
 mkdir -p "$STAGE/observations"
 python "$B/b09_2_3/incremental.py" --store "$STAGE/store" "${args[@]}" --output "$RUNNER_TEMP/b09-observation.json"
 stamp="$(python - "$RUNNER_TEMP/b09-observation.json" <<'PY'
-import json,sys
+import json,os,sys
 from datetime import datetime
 d=json.load(open(sys.argv[1]))
 assert d["consecutive_through_cutoff"]==480 and not d["unresolved_ranges"]
 assert d["P3"]["operational_probability"] is None
 for receipt in d["new_receipts"]:
     assert receipt["http_status"]==200
+d["execution"]={"mode":os.environ["CAPTURE_MODE"],"run_id":int(os.environ["GITHUB_RUN_ID"]),
+    "run_attempt":int(os.environ["GITHUB_RUN_ATTEMPT"]),"workflow_sha":os.environ["GITHUB_SHA"]}
+with open(sys.argv[1],"w") as result:
+    json.dump(d,result,ensure_ascii=False,allow_nan=False,indent=2)
+    result.write("\n")
 print(datetime.fromisoformat(d["cutoff"]).strftime("%Y%m%dT%H%MZ"))
 PY
 )"
