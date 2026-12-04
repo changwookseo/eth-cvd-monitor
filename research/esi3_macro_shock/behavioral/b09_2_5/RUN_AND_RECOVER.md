@@ -15,7 +15,7 @@ git ls-tree -r --name-only FETCH_HEAD
 
 **복구**. 워크플로 최종 상태와 원격 스테이징 SHA를 각각 확인한다. 실행이 취소되어도 먼저 원격 범위 영수증과 원본 gzip을 대조한다. SHA가 같으면 원격 성공 바이트를 보존하고 새 러너에서 이전 결과를 무네트워크 복원한다. 최신 창에 실제 공백이 있으면 수동 canary로 누락 범위만 가져온다. 이미 관측된 cutoff에서는 원문·최초 관측 시각을 바꾸지 않는다. 덮어쓰기와 강제 푸시를 사용하지 않는다. 스테이징에는 삭제·만료를 설정하지 않아 최소 180일 보존이 가능하다. 실제 180일 경과 및 일별 최종 배치 스케줄은 검증하지 않았다.
 
-**예약 재개 게이트**. 새 Cron-job.org 작업을 생성할 수 있는 독립 인증 경로와 SHOCK 전용 GitHub dispatch 자격 증명이 필요하다. 현재 실행 환경에는 GitHub 실행 권한만 확인됐다. 자격 증명은 GitHub 파일, 로그, 채팅에 기록하지 않는다. 별도 Cron 작업을 등록할 수 있고 미해결 취소 사유와 비용 조건이 해소되면 scheduled 가드를 승인 범위에서 열고, 실제 5분 주기 연속 3회 성공·동일 원격 SHA를 확인한다. 향후 POST 대상은 https://api.github.com/repos/changwookseo/eth-cvd-monitor/actions/workflows/395981496/dispatches 이며 본문은 다음과 같다.
+**예약 재개 게이트**. 새 Cron-job.org 작업을 생성할 수 있는 독립 인증 경로와 SHOCK 전용 GitHub dispatch 자격 증명이 필요하다. 현재 실행 환경에는 GitHub 실행 권한만 확인됐다. 자격 증명은 GitHub 파일, 로그, 채팅에 기록하지 않는다. 별도 Cron 작업을 등록할 수 있고 시간 제한 완화 및 비용 조건이 해소되면 scheduled 가드를 승인 범위에서 열고, 실제 5분 주기 연속 3회 성공·동일 원격 SHA를 확인한다. 향후 POST 대상은 https://api.github.com/repos/changwookseo/eth-cvd-monitor/actions/workflows/395981496/dispatches 이며 본문은 다음과 같다.
 
 ```json
 {"ref":"research/eth-esi-3-macro-shock","inputs":{"mode":"scheduled"}}
