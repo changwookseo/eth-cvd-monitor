@@ -37,3 +37,5 @@ B09-1-2 [체크포인트](../behavioral/b09_1_2/CHECKPOINT.json)는 일별·분�
 B09-1-3 [체크포인트](../behavioral/b09_1_3/CHECKPOINT.json)와 실제 [비교 지표](../behavioral/b09_1_3/RESULTS.json)를 재사용한다. 기존 평가 재사용 결과는 탐색용이며 독립 성능은 동결 B07 기준에 따라 검증한다.
 
 [B09-1-4 체크포인트](../behavioral/b09_1_4/CHECKPOINT.json)에서 P0 동결 및 15분 P3 독립 후보 상태를 확인한다. 기존 분층 성과는 탐색이며 B07 독립 기준을 보존한다.
+
+[B09-1-5 체크포인트](../behavioral/b09_1_5/CHECKPOINT.json)는 원본 시점과 수급 진단을 연결한다. 독립 오류 감소는 같은 시점 정본 발행 증거, 후보 조치와 성숙 결과를 갖춘 뒤 동결 B07 기준으로 검증한다.
