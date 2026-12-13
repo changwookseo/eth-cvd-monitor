@@ -8,10 +8,10 @@ on:
       - .github/workflows/eth-oi-okx.yml
   schedule:
     - cron: '2-59/5 * * * *'
-  # Fallback: existing external Cron dispatches Binance Spot CVD every 5 minutes.
-  # This only triggers the independent OKX collector; it does not read Binance OI.
+  # Fallback: existing external Cron dispatches ETH Live OI every 5 minutes.
+  # Also retain the original Spot CVD trigger. Neither trigger supplies Binance OI or credentials.
   workflow_run:
-    workflows: ["Binance Spot CVD"]
+    workflows: ["Binance Spot CVD", "ETH Live OI"]
     types: [completed]
     branches: [main]
 
@@ -24,8 +24,7 @@ concurrency:
 
 jobs:
   collect:
-    # OKX collection is independent of Binance Spot CVD success; run on any completed upstream workflow.
-    # This avoids missing OKX observations when the upstream spot workflow has a git push collision.
+    # OKX public API collection is independent of either upstream workflow result.
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
