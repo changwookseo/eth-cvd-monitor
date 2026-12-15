@@ -1,4 +1,9 @@
 
+## 자동 복구 점검 — 2026-12-15 12:50 KST
+- 11:50 체크포인트 및 main 수집기·워크플로·JSON 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 656063.795 ETH, 관측 08:27:33.767 KST, blob 2b761c616f24747fd3f97347d485692c7c91ed8b 동일. 약 262분 31초 경과, 300초 신선도 미충족.
+- schedule/workflow_run/workflow_dispatch 최근 100건씩 재조회. 독립 #49419497744 success, 직전 대비 17시간 52분 17초, 보조 #45719842026 동일. 신규 연속 갱신 없음. GitHub 공식 문서(https://docs.github.com/en/actions/how-tos/troubleshoot-workflows)는 예약 이벤트 지연·누락 가능성을 명시하나 본 저장소 원인으로 확정할 수 없음. 이전 로그-JSON 일치 검증 유지; 별도 원시 API 및 완성 보고서 실측 반영 미검증.
+- OI 전체 게이트 미통과, 펀딩비·선물 CVD 미진입, 전체 복구 미완료. Secret 우회·노출·변경 없음. 상태 문서 외 보호 대상 변경 없음.
+
 ## 자동 복구 점검 — 2026-12-15 11:50 KST
 - 08:50 체크포인트 및 main 수집기·워크플로·JSON 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 656063.795 ETH, 관측 08:27:33.767 KST, blob 2b761c616f24747fd3f97347d485692c7c91ed8b 동일. 약 202분 30초 경과, 300초 신선도 미충족.
 - schedule/workflow_run/workflow_dispatch 최근 100건씩 조회. 독립 #49419497744 success, 직전 대비 17시간 52분 17초, 보조 #45719842026 동일. 신규 연속 갱신 없음. 신규 검증: job 152115853578 원문 로그의 OI·계약·USD·관측/수집시각 및 실제 PASS/STORED 확인. 저장 커밋 e9426c3 JSON blob과 main blob 및 로그 일치. 별도 OKX 원시 API 호출은 DNS 해석 실패. 완성 보고서 실측 반영 미검증. 예약 지연 원인 미확정으로 코드 변경 없음.
