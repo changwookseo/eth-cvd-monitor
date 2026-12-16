@@ -1,4 +1,9 @@
 
+## 자동 복구 점검 — 2026-12-17 01:50 KST
+- main 상태 문서 및 수집기·워크플로·JSON 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 680926.654 ETH, 관측 12-16 16:59:14.158 KST, blob 1c4b21d258af50f9796881b87edad8791accc34e. 약 531분 경과, 300초 신선도 미충족.
+- 전체 schedule 최근 100건 조회: 최신 독립 [#49748745584](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/49748745584) success, 직전 #49596384771 대비 14시간 59분 58초. job 153254675383 수집·신선도·저장 단계 success. 5분 연속 갱신 미입증. 별도 원시 API 및 완성 보고서 실측 반영 미검증. 예약 지연 원인 미확정으로 코드 변경 없음.
+- OI 전체 게이트 미통과, 펀딩비·선물 CVD 미진입, 전체 복구 미완료. Secret 우회·노출·변경 없음. 보호 대상 변경 없음.
+
 ## 자동 복구 점검 — 2026-12-16 05:50 KST
 - 최신 12-15 17:50 체크포인트 및 main 수집기·워크플로·JSON 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 684921.963 ETH, 관측 01:59:23.077 KST, 수집 01:59:23.131228 KST, blob aa98f7376ad0998152f7b1d9272b6f9adc159b62. 약 230분 54초 경과, 300초 신선도 미충족.
 - 전체 schedule/workflow_run/workflow_dispatch 최근 100건씩 조회. 신규 독립 [#49596384771](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/49596384771) success, 직전 #49419497744 대비 17시간 31분 43초. 보조 #45719842026 동일. job 152727439031 원문 로그에서 OI·계약·USD·관측/수집시각 및 실제 PASS/STORED 확인. 저장 커밋 f469ecaa0023691986a28cb9a1a8a3b7cbe04aa7 JSON blob과 main 및 로그 일치. 5분 연속 갱신 미입증. 별도 원시 API 응답 및 완성 보고서 실측 반영 미검증. 예약 지연 원인 미확정으로 코드 변경 없음.
