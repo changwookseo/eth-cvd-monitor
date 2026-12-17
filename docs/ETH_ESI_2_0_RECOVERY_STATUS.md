@@ -1,4 +1,10 @@
 
+## 자동 복구 점검 — 2026-12-18 05:50 KST
+- 최신 04:50 체크포인트 먼저 읽고 main 수집기·워크플로·JSON·보고서 호출 규칙 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 763103.4 ETH, 관측 03:48:13.843 KST, blob 6a804bc4681e63958c36c78b5f009668175a97f0 동일. 05:50:15 기준 약 7321초 경과, 300초 신선도 미충족; 현재값 사용 금지.
+- 최근 10개 커밋별 schedule 조회에서 #50130357521 completed/success 재확인, 신규 독립 OI 실행 미확인. 전체 실행 목록 및 인접 5분 연속 갱신 미검증. 별도 OKX 원시 API 웹 접근 실패. 완성 보고서 실측 반영 미검증.
+- GitHub 공식 장애 이력 https://www.githubstatus.com/history 에 12월 17일 15:58~16:06 UTC 일시적 DB 인프라 장애 및 복구 기록 확인. 이전 상태 페이지의 무장애 표시와 달리 공식 이력에 기록됨. 해당 저장소의 장시간 예약 지연 원인으로 확정 불가. https://github.com/orgs/community/discussions/215675 에 플랫폼 예약 지연 유사 사례 존재.
+- OI 전체 게이트 미통과, 펀딩비·선물 CVD 미진입, 전체 복구 미완료. 원인 미확정으로 수집 코드 변경 없음. CRONJOB_API_KEY Secret 우회·노출·변경 없음. 상태 문서 외 보호 대상 변경 없음.
+
 ## 자동 복구 점검 — 2026-12-18 04:50 KST
 - 최신 03:50 체크포인트 먼저 확인 후 main 수집기·워크플로·JSON·보고서 호출 규칙 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 763103.4 ETH, 관측 03:48:13.843 KST, blob 6a804bc4681e63958c36c78b5f009668175a97f0 동일. 점검 기준 3712초 경과, 300초 신선도 미충족; 현재값 사용 금지.
 - 최근 10개 커밋별 schedule 조회에서 #50130357521 completed/success 재확인, 신규 독립 OI 실행 미확인. 전체 실행 목록 및 인접 5분 연속 갱신 미검증. 별도 OKX 원시 API 웹 접근 실패. 완성 보고서 실측 반영 미검증. https://owlerter.com/github-actions-schedules (12월 17일 17:17 UTC) 최근 24시간 지연 중앙값 6분; https://www.githubstatus.com/ 12월 17일 장애 보고 없음. https://github.com/orgs/community/discussions/215675 에 유사 수시간 지연 사례 존재하나 해당 저장소 원인 미확정.
