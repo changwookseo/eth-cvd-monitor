@@ -1,4 +1,9 @@
 
+## 자동 복구 점검 — 2026-12-17 21:50 KST
+- 최신 저장 19:50 체크포인트와 main 수집기·워크플로·JSON·보고서 호출 규칙 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 693731.316 ETH, 관측 15:42:19.914 KST, blob e510f65abbcc99ff8743ca522dbb680d3e11888d 동일. 약 22065초 경과, 300초 신선도 미충족. 현재값으로 사용 금지.
+- 최근 10개 커밋별 schedule 조회에서 #49994230146 success 재확인, 신규 독립 OI 실행 미확인. 전체 실행 목록 및 인접 5분 연속 갱신 미검증. 별도 OKX 원시 API 웹 직접 접근 실패. GitHub 공식 문서 https://docs.github.com/en/actions/how-tos/troubleshoot-workflows 및 12월 14일 유사 사례 https://github.com/orgs/community/discussions/215554 확인; 해당 저장소 원인 확정 불가. 완성 보고서 실측 반영 미검증.
+- OI 전체 게이트 미통과, 펀딩비·선물 CVD 미진입, 전체 복구 미완료. 수집 코드 변경 없음. Secret 우회·노출·변경 없음. 상태 문서 외 보호 대상 변경 없음.
+
 ## 자동 복구 점검 — 2026-12-17 19:50 KST
 - 최신 18:50 체크포인트 및 main 수집기·워크플로·JSON·보고서 호출 규칙 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 693731.316 ETH, 관측 15:42:19.914 KST, blob e510f65abbcc99ff8743ca522dbb680d3e11888d 동일. 약 14865초 경과, 300초 신선도 미충족.
 - 최근 10개 커밋별 schedule 조회에서 #49994230146 success 재확인, 신규 OI 독립 실행 미확인. 전체 실행 목록 및 인접 5분 연속 갱신 미검증. 별도 원시 API 웹 접근 실패. 공식 GitHub 문제 해결 문서 https://docs.github.com/en/actions/how-tos/troubleshoot-workflows 및 OKX API 명세 https://app.okx.com/docs-v5/en/ 확인. 예약 지연 원인 미확정. 완성 보고서 실측 반영 미검증; 오래된 OI는 현재값으로 사용하지 않음.
