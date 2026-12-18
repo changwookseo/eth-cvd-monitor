@@ -1,4 +1,10 @@
 
+## 자동 복구 점검 — 2026-12-19 05:50 KST
+- 04:50 체크포인트 먼저 읽고 main 수집기·워크플로·JSON·보고서 호출 규칙 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 마지막 저장값 735299.828 ETH, 관측 04:04:04.787 KST, blob 4cbe23183eee303f82cb79a12f2def5d862722eb 동일. 05:50:05 기준 6360.213초 경과, 300초 신선도 미충족; 현재값 사용 금지.
+- 최근 10개 커밋별 schedule 조회에서 #50367193945 completed/success 재확인. 신규 독립 OI 실행 미확인; 전체 실행 목록 및 인접 5분 연속 갱신 미검증. 별도 OKX 원시 API 웹 접근 실패, 완성 보고서 실측 반영 미검증. 기존 로그 대조는 직전 체크포인트 참조.
+- https://www.githubstatus.com/history 조회 결과 12월 17일 DB 장애 복구 기록 확인. https://docs.github.com/en/actions/how-tos/troubleshoot-workflows 는 예약 지연·누락 가능성을 명시하나 해당 저장소 원인은 미확정. 상태 페이지 검색본은 전일 크롤링으로 최신 상태 단정 불가.
+- OI 전체 게이트 미통과, 펀딩비·선물 CVD 복구 미진입, 전체 복구 미완료. 수집 코드 변경 없음. CRONJOB_API_KEY Secret 우회·노출·변경 없음. 상태 문서 외 보호 대상 변경 없음.
+
 ## 자동 복구 점검 — 2026-12-19 04:50 KST
 - 03:50 체크포인트 먼저 확인, main 수집기·워크플로·JSON·보고서 호출 규칙 재조회. 신규 독립 schedule [#50367193945](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/50367193945) success (커밋별 event=schedule 조회), job 155384309345 수집·신선도·저장 단계 success 및 원문 PASS/STORED 확인. 저장 커밋 [13131475](https://github.com/changwookseo/eth-cvd-monitor/commit/13131475a241e789ae49e807ef30e7a120858b9d) JSON과 main blob 4cbe23183eee303f82cb79a12f2def5d862722eb 일치, 로그 관측·수집시각·OI·계약수·USD 일치.
 - OKX ETH-USDT-SWAP 단일 거래소 OI 735299.828 ETH, 관측 04:04:04.787 KST, 수집 04:04:04.845462 KST. 직전 대비 -13347.184 ETH, 관측 간격 4시간 47분 32.937초. 04:50:05 기준 2760.213초 경과, 300초 신선도 미충족; 현재값 사용 금지. 최근 10개 커밋별 schedule 조회에서 인접 5분 독립 연속 갱신 미입증; 전체 실행 목록 미검증. 별도 OKX 원시 API 웹 접근 실패, 완성 보고서 실측 반영 미검증.
