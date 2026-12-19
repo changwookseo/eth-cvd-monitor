@@ -1,4 +1,10 @@
 
+## 자동 복구 점검 — 2026-12-19 22:50 KST
+- 21:50 체크포인트 먼저 확인 후 main 수집기·워크플로·JSON·보고서 호출 규칙 재조회. 신규 독립 schedule [#50491514142](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/50491514142) success, job 155794953503 수집·신선도·저장 success, 원문 PASS/STORED 및 JSON 필드 일치. 저장 커밋 [ba2aaeb](https://github.com/changwookseo/eth-cvd-monitor/commit/ba2aaeb7cc1501e02ad894c9263a89f6fcf6cdcb), main과 저장 blob/내용 일치 PASS.
+- OKX ETH-USDT-SWAP 단일 거래소 OI 734767.731 ETH, 관측 22:11:50.499 KST, 수집 22:11:50.551408 KST, blob 7ad43b85219a3bfa60448839e0f77a6abe8c4eba. 직전 대비 -5400.898 ETH (-0.73%), 관측 간격 6시간 7분 49.269초. 22:50:05 기준 2294.501초 경과, 300초 신선도 미충족. 최근 10개 커밋별 schedule 조회 범위에서 인접 5분 연속 성공 미입증; 전체 실행 목록 미검증. 별도 OKX 원시 API 웹 접근 실패, 완성 보고서 실측 반영 미검증.
+- https://www.githubstatus.com/?today= Actions 정상 표시, https://owlerter.com/github-actions-schedules 12월 19일 06:17 UTC 기준 24시간 지연 중앙값 6분. 저장소 원인 미확정, 기존 cron 정각 회피 설정 유지. 근거 없는 변경 보류.
+- OI 전체 게이트 미통과, 펀딩비·선물 CVD 미진입, 전체 복구 미완료. 다른 워크플로 성공은 OI 성공으로 간주하지 않음. CRONJOB_API_KEY Secret 우회·노출·변경 없음. 상태 문서 외 보호 대상 변경 없음.
+
 ## 자동 복구 점검 — 2026-12-19 21:50 KST
 - 20:50 최신 체크포인트 먼저 확인. main 수집기·워크플로·JSON·보고서 호출 규칙 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 마지막 저장값 740168.629 ETH, 관측 16:04:01.230 KST, blob c96826fde1890f446a46908ced74178974b5f1a5 동일. 21:50:07 기준 20765.770초 경과, 300초 신선도 미충족; 현재값 사용 금지.
 - 최근 10개 커밋별 schedule 조회에서 기존 OI #50457688536 success 재확인, 신규 OI 실행 미확인. 다른 워크플로의 성공은 OI 성공으로 간주하지 않음. 전체 실행 목록 및 인접 5분 연속 갱신 미검증. 별도 OKX 원시 API 웹 접근 실패, 완성 보고서 실측 반영 미검증.
