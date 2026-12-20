@@ -1,4 +1,10 @@
 
+## 자동 복구 점검 — 2026-12-20 19:50 KST
+- 18:50 체크포인트 먼저 읽고 main 수집기·워크플로·JSON·보고서 호출 규칙 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 마지막 저장값 731584.232 ETH, 관측 17:32:21.907 KST, blob 548aaf9ac2213b86d1ea18a5eef63dee60b1e22b 동일. 19:50:05 기준 8263.093초 경과, 300초 신선도 미충족; 현재값 사용 금지.
+- 최근 10개 커밋별 schedule 조회: #50602296614 success 재확인, 신규 OI 실행 및 JSON 갱신 미확인. 전체 실행 목록 및 인접 5분 연속 갱신, 완성 보고서 실측 반영 미검증. 별도 OKX 원시 API 웹 접근 실패. 기존 펀딩비·선물 CVD 후보 성공은 OI 게이트 증거 아님.
+- https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows 예약 지연 및 누락 가능성 재확인. https://owlerter.com/github-actions-schedules 12월 20일 02:17 UTC 기준 24시간 지연 중앙값 5분. https://www.githubstatus.com/ 공개 장애 기록 검색, 해당 저장소 지연 원인 미확정. 이미 비정각 예약이며 간헐적 성공이 있어 코드/예약 변경 보류.
+- OI 전체 게이트 미통과, 펀딩비·선물 CVD 미진입, 전체 복구 미완료. Secret 우회·노출·변경 없음. 상태 문서 외 보호 대상 변경 없음.
+
 ## 자동 복구 점검 — 2026-12-20 18:50 KST
 - 17:50 체크포인트 먼저 읽고 main 수집기·워크플로·JSON·보고서 호출 규칙 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 마지막 저장값 731584.232 ETH, 관측 17:32:21.907 KST, blob 548aaf9ac2213b86d1ea18a5eef63dee60b1e22b 동일. 18:50:05 기준 4663.093초 경과, 300초 신선도 미충족; 현재값 사용 금지.
 - 최근 10개 커밋별 schedule 조회에서 #50602296614 success 재확인, 신규 OI 실행 및 JSON 갱신 미확인. 전체 실행 목록 및 인접 5분 연속 갱신, 완성 보고서 실측 반영 미검증. 별도 OKX 원시 API 웹 접근 실패. 기존 펀딩비·선물 CVD 후보 성공은 OI 게이트 증거 아님.
