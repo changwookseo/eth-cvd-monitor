@@ -1,4 +1,11 @@
 
+## 자동 복구 점검 — 2026-12-22 04:50 KST
+- 최신 03:50 체크포인트 우선 확인 후 main 수집기(6661e379), 워크플로(ecf803ff), JSON 및 보고서 호출 규칙(ef73b0cf) 직접 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 마지막 저장값 696788.177 ETH, 관측 02:15:24.812 KST, 수집 02:15:24.892922 KST, blob bf260113439988504c302e128d131d6e265eb0a0. 04:50:04 기준 9279.188초(2시간 34분 39.188초) 경과, 300초 신선도 미충족; 현재 실측값 사용 금지.
+- main 전체 최근 실행 20건, schedule 50건, workflow_run 10건 및 OI workflow #398939455 active 직접 조회. 최신 독립 schedule [#50855593340](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/50855593340) 이후 신규 OI 실행/저장 없음. 해당 job 156963582550 실제 PASS/STORED 및 모든 수집·검증·저장 단계 success, 관측·수집시각·ETH OI·계약수·USD 수치와 main/저장 커밋 f390b4d302d812a607b5738cface1786c909b537 JSON/Blob 일치 재확인. 인접 5분 독립 schedule 연속 성공 미충족. 최신 OI 보조 workflow_run은 11월 26일 08:14:48 KST.
+- 신규 원인 구분: 최근 독립 OI schedule 12건 모두 첫 시도 success, REST 실행 메타데이터상 created_at과 run_started_at이 모두 동일 초(차이 0초), updated_at까지 16~36초. 수시간 공백은 이들 기록된 실행의 장시간 수행이나 실행 생성 후 장시간 대기만으로 설명되지 않음. 실제 job 대기 전체 또는 생성 전 스케줄러 지연/누락의 정확한 원인은 이 수치만으로 확정 불가. 기존 비정각 cron 및 보조 트리거 유지; 근거 없는 변경 보류.
+- https://www.githubstatus.com/ Actions 정상 및 12월 21일 UTC 공개 장애 없음. https://owlerter.com/github-actions-schedules 직접 조회 12월 21일 18:17 UTC 공개 표본 215개 워크플로, 최근 24시간 지연 중앙값 8분, 15분 초과 20% 동일. 주로 일별 표본이며 이 저장소 5분 예약에 직접 적용 불가. 별도 OKX 원시 HTTP 직접 웹 조회 접근 실패. 완성 보고서 최신 실측 반영 미검증; 오래된 JSON으로 대체하지 않음.
+- OI 전체 게이트 미통과; 펀딩비·선물 CVD 미진입, 전체 복구 미완료, 완료 알림 금지. CRONJOB_API_KEY 미등록 체크포인트 유지, Secret 우회·노출·변경 없음. 상태 문서만 수정, 보호 대상 변경 없음.
+
 ## 자동 복구 점검 — 2026-12-22 03:50 KST
 - 최신 02:50 체크포인트 우선 확인 후 main의 OI 수집기·워크플로·JSON·보고서 호출 규칙 직접 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 마지막 저장값 696788.177 ETH, 관측 02:15:24.812 KST, 수집 02:15:24.892922 KST, blob bf260113439988504c302e128d131d6e265eb0a0 동일. 03:50:05 기준 5680.188초(1시간 34분 40.188초) 경과; 300초 신선도 미충족, 현재 실측값 사용 금지.
 - main 전체 최근 실행 20건, schedule 50건, workflow_run 10건, OI workflow #398939455 active 직접 재조회. 최신 독립 schedule [#50855593340](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/50855593340) 이후 신규 OI 실행/저장 없음. 기존 job 156963582550 원문 로그의 실제 PASS/STORED, 관측·수집시각·ETH OI·계약수·USD 수치와 main 및 저장 커밋 f390b4d302d812a607b5738cface1786c909b537 JSON/Blob 일치 재확인. 인접 5분 독립 예약 연속 성공 미충족. 최신 보조 workflow_run은 여전히 11월 26일 08:14:48 KST.
