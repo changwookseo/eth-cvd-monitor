@@ -1,4 +1,10 @@
 
+## 자동 복구 점검 — 2026-12-21 16:50 KST
+- 15:50 체크포인트 먼저 확인. main 수집기·워크플로·JSON·보고서 호출 규칙 재조회. 신규 독립 schedule [#50753301809](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/50753301809) success, job 156614947252 수집·신선도·저장 success. 원문 로그 PASS/STORED 및 관측·수집시각·OI·계약·USD 값 main JSON 일치. [저장 커밋](https://github.com/changwookseo/eth-cvd-monitor/commit/005aed67df90839a5a19f521d44484e163d67076) JSON blob 6c1a80ad01e1a2c3436f3d630a8031e910f8b5a0 main과 일치.
+- OKX ETH-USDT-SWAP 단일 거래소 OI 702067.503 ETH, 관측 16:41:09.122 KST, 수집 16:41:09.201920 KST. 직전 대비 +14025.304 ETH, 관측 간격 22696.157초, 16:50:05 기준 535.878초 경과, 300초 신선도 미충족; 현재값 사용 금지. 최근 10개 커밋별 schedule 조회, 전체 실행 목록 및 인접 5분 연속 갱신 미검증. 별도 OKX 원시 API 웹 접근 실패, 완성 보고서 실측 반영 미검증.
+- https://www.githubstatus.com/ 12월 21일 공개 장애 없음, Actions 정상 표시. 해당 저장소 지연 원인 미확정; 코드/예약 변경 보류.
+- OI 전체 게이트 미통과, 펀딩비·선물 CVD 미진입, 전체 복구 미완료. 다른 후보 실행은 순차 복구 근거 아님. Secret 우회·노출·변경 없음. 상태 문서 외 보호 대상 변경 없음.
+
 ## 자동 복구 점검 — 2026-12-21 15:50 KST
 - 14:50 체크포인트 먼저 확인. main 수집기·워크플로·JSON·보고서 호출 규칙 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 마지막 저장값 688042.199 ETH, 관측 10:22:52.965 KST, blob a3fa36ce6a0ec38aa851bcdf3ffc2fa119f5243c 동일. 15:50:05 기준 19632.035초 경과, 300초 신선도 미충족; 현재값 사용 금지.
 - 최근 10개 커밋별 schedule 조회에서 기존 #50707060740 success 재확인, 신규 OI JSON 갱신 없음. 펀딩 및 선물 CVD 후보 실행은 OI 증거 또는 순차 복구 완료로 인정하지 않음. 전체 실행 목록, 인접 5분 연속 갱신, 이번 회차 원문 로그 대조 및 완성 보고서 실측 반영 미검증. 별도 OKX 원시 API 웹 접근 실패.
