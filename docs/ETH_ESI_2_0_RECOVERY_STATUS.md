@@ -1,4 +1,10 @@
 
+## 자동 복구 점검 — 2026-12-22 05:50 KST
+- 최신 04:50 체크포인트 먼저 확인. main의 eth_oi_okx_live.py(6661e379), .github/workflows/eth-oi-okx.yml(ecf803ff), eth_oi_okx_latest.json 및 보고서 호출 규칙(ef73b0cf) 직접 조회. OKX ETH-USDT-SWAP 단일 거래소 OI 마지막 저장값 696788.177 ETH, 관측 02:15:24.812 KST, 수집 02:15:24.892922 KST, blob bf260113439988504c302e128d131d6e265eb0a0 동일. 05:50:04 기준 12879.188초(3시간 34분 39.188초) 경과, 300초 신선도 미충족; 현재 실측값 사용 금지.
+- main 전체 최근 실행 20건, schedule 50건, workflow_run 10건 및 OI workflow #398939455 active 직접 조회. 최신 독립 schedule [#50855593340](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/50855593340) 이후 신규 실행 및 JSON 갱신 없음. 해당 job 156963582550 수집·신선도·저장 단계 success, 실제 원문 PASS/STORED 및 f390b4d push 확인; 관측·수집시각·ETH OI·계약수·USD 값이 main 및 해당 저장 커밋 JSON/Blob과 일치. 인접 5분 독립 예약 연속 성공 미충족. 최신 보조 workflow_run은 11월 26일 08:14:48 KST. 원인 미확정으로 추가 코드/예약 설정 변경 보류.
+- https://www.githubstatus.com/ Actions 정상, 12월 21일 UTC 공개 장애 없음. https://owlerter.com/github-actions-schedules 12월 21일 19:17 UTC 직접 조회: 215개 공개 워크플로 표본 24시간 지연 중앙값 8분, 15분 초과 20% 동일; 최근 3시간 예정 7/7 실행, 단 주로 일별 표본으로 본 저장소 5분 예약과 직접 비교 불가. OKX 원시 API 별도 웹 직접 조회 접근 실패. 완성 보고서 최신 실측 반영 미검증; 보고서 규칙상 오래된 JSON 사용 금지.
+- 직전 회차 대비 실질적 복구 진척 없음. OI 전체 게이트 미통과; 펀딩비·선물 CVD 미진입, 전체 복구 미완료, 완료 알림 금지. CRONJOB_API_KEY 미등록 체크포인트 유지, Secret 우회·노출·변경 없음. 상태 문서만 수정; 기존 현물 CVD·기술지표·보고서 정본·7지표 가중치·180일 백데이터 변경 없음.
+
 ## 자동 복구 점검 — 2026-12-22 04:50 KST
 - 최신 03:50 체크포인트 우선 확인 후 main 수집기(6661e379), 워크플로(ecf803ff), JSON 및 보고서 호출 규칙(ef73b0cf) 직접 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 마지막 저장값 696788.177 ETH, 관측 02:15:24.812 KST, 수집 02:15:24.892922 KST, blob bf260113439988504c302e128d131d6e265eb0a0. 04:50:04 기준 9279.188초(2시간 34분 39.188초) 경과, 300초 신선도 미충족; 현재 실측값 사용 금지.
 - main 전체 최근 실행 20건, schedule 50건, workflow_run 10건 및 OI workflow #398939455 active 직접 조회. 최신 독립 schedule [#50855593340](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/50855593340) 이후 신규 OI 실행/저장 없음. 해당 job 156963582550 실제 PASS/STORED 및 모든 수집·검증·저장 단계 success, 관측·수집시각·ETH OI·계약수·USD 수치와 main/저장 커밋 f390b4d302d812a607b5738cface1786c909b537 JSON/Blob 일치 재확인. 인접 5분 독립 schedule 연속 성공 미충족. 최신 OI 보조 workflow_run은 11월 26일 08:14:48 KST.
