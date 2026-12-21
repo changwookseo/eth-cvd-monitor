@@ -1,4 +1,10 @@
 
+## 자동 복구 점검 — 2026-12-22 02:50 KST
+- 직전 01:50 체크포인트 먼저 확인. main의 OI 수집기·워크플로·JSON·보고서 호출 규칙 직접 재조회. 신규 독립 schedule [#50855593340](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/50855593340) (02:15:11 KST) success; job 156963582550 수집·신선도·저장 단계 모두 success. 실제 job 원문 PASS/STORED 및 관측·수집시각·ETH OI·계약수·USD 수치가 main과 저장 커밋 [f390b4d](https://github.com/changwookseo/eth-cvd-monitor/commit/f390b4d302d812a607b5738cface1786c909b537) JSON 내용과 일치, blob bf260113439988504c302e128d131d6e265eb0a0 일치. OKX ETH-USDT-SWAP 단일 거래소 OI 696788.177 ETH, 관측 02:15:24.812 KST, 수집 02:15:24.892922 KST. 직전 702067.503 ETH 대비 -5279.326 ETH (-0.752%), 관측 간격 34455.690초. 02:50:04 기준 2079.188초 경과, 300초 신선도 미충족; 현재값 사용 금지.
+- 저장소 main 최근 전체 실행 20건, schedule 50건, workflow_run 10건 및 OI workflow active 직접 조회. schedule 50건 중 OI 12건 success이나 최근 두 독립 실행 간격 9시간 34분 13초로 인접 5분 연속 갱신 미충족. 신규 Schedule Test #50854577929 (02:10:05 KST)도 success, OI와 함께 수시간 실행 공백. 최근 보조 workflow_run은 여전히 11월 26일 08:14:48 KST. 다른 후보 실행을 순차 복구 완료로 인정하지 않음.
+- https://www.githubstatus.com/ Actions 정상 및 12월 21일 UTC 공개 장애 없음. https://owlerter.com/github-actions-schedules 직접 조회 12월 21일 16:17 UTC 표본 215개 공개 워크플로, 최근 24시간 중앙값 8분, 15분 초과 20% 유지. 저장소 장시간 예약 지연 원인 미확정. 별도 OKX 원시 HTTP 웹 직접 요청 실패, 완성 보고서 최신 실측 반영 미검증(현재 JSON 신선도 미충족으로 사용 금지). 이미 비정각 cron 및 보조 트리거 존재; 추가 수집기·예약 변경은 근거 부족으로 보류.
+- OI 전체 게이트 미통과; 펀딩비·선물 CVD 미진입; 전체 복구 미완료. CRONJOB_API_KEY 미등록 체크포인트 유지, Secret 우회·노출·변경 없음. 상태 문서 외 보호 대상 변경 없음.
+
 ## 자동 복구 점검 — 2026-12-22 01:50 KST
 - 직전 00:50 체크포인트 먼저 확인. main 수집기·워크플로·JSON·보고서 호출 규칙 직접 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 마지막 저장값 702067.503 ETH, 관측 12월 21일 16:41:09.122 KST, blob 6c1a80ad01e1a2c3436f3d630a8031e910f8b5a0 동일. 01:50:06 기준 32936.878초(9시간 8분 56.878초) 경과; 300초 신선도 미충족, 현재값 사용 금지.
 - 저장소 main 최근 전체 실행 20건, schedule 50건, workflow_run 10건, workflow_dispatch 20건 조회 성공. OI workflow active, 최신 독립 schedule [#50753301809](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/50753301809) 이후 신규 OI 없음. 기존 job 156614947252 원문 로그의 관측·수집시각·ETH OI·계약수·USD 수치와 main JSON 일치 및 실제 PASS/STORED 확인. 최근 schedule 50건 내 OI 12건 success이나 인접 5분 독립 자동 갱신 미충족. 신규 다른 후보 실행은 OI 증거 또는 순차 복구 완료로 인정하지 않음.
