@@ -1,4 +1,12 @@
 
+## 자동 복구 점검 — 2026-12-22 09:50 KST
+- 최신 08:50 체크포인트 먼저 확인. main의 수집기(6661e379), 워크플로(ecf803ff), JSON 및 보고서 호출 규칙(ef73b0cf) 직접 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 마지막 저장값 665977.241 ETH, 관측 08:40:36.536 KST, 수집 08:40:36.597099 KST, blob 227b92f18e74a0df57fe4a8d073ef05e68255b06 동일. 09:50:05 기준 4168.464초(1시간 9분 28.464초) 경과; 300초 신선도 미충족; 최신 실측값으로 사용 금지. Binance 또는 전체 시장 OI 아님.
+- main 전체 최근 실행 20건, schedule 50건, workflow_run 10건 및 OI workflow #398939455 active 직접 조회. 최신 독립 schedule [#50927394330](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/50927394330) 이후 신규 OI 실행/JSON 저장 없음. job 157210849090의 모든 단계 success; 원문 stdout JSON 전체 필드를 파싱하여 main JSON과 일치함을 확인, 실제 PASS/STORED 출력 확인, 저장 커밋 df5afb25c5b4f00f3e705fe1bba3749b45912d34와 main 내용/Blob 일치. 인접 5분 독립 예약 연속 성공 미충족. 마지막 보조 실행 11월 26일 08:14:48 KST.
+- 추가 확인: Schedule Test의 실제 cron은 7-59/5 * * * *이며 OI는 2-59/5 * * * *로 동일한 분 집합(7~57분, OI에 2분 추가)을 공유함. 두 워크플로가 비정각에 설정되어 있음에도 수시간 공백이 관찰됨. 최신 OI 실행 actor와 triggering_actor는 저장소 소유 계정으로 동일; 계정 이상을 입증하지 못함. 정확한 원인 미확정으로 수집기·예약 설정 변경 보류.
+- https://www.githubstatus.com/ Actions 정상 표시. https://owlerter.com/github-actions-schedules 12월 21일 23:17 UTC 공개 표본 215개, 최근 24시간 지연 중앙값 8분·15분 초과 20% 유지, 최근 3시간 21/21 시작. 주로 일별 표본이므로 이 저장소 5분 실행에 직접 적용 불가. 별도 OKX 원시 API 웹 직접 조회 접근 실패. 완성 보고서 최신 실측 반영 미검증; 오래된 JSON을 현재값으로 대체하지 않음.
+- 직전 회차 대비 실질 복구 진척 없음. OI 전체 게이트 미통과; 펀딩비·선물 CVD 미진입, 전체 복구 미완료, 완료 알림 금지. CRONJOB_API_KEY 미등록 체크포인트 유지; Secret 우회·노출·변경 없음. 상태 문서만 수정; 현물 CVD·기술지표·보고서 정본·7지표 가중치·180일 백데이터 변경 없음.
+
+
 ## 자동 복구 점검 — 2026-12-22 08:50 KST
 - 최신 07:50 체크포인트 먼저 읽고 main의 수집기(6661e379), 워크플로(ecf803ff), JSON, 보고서 호출 규칙(ef73b0cf) 직접 재조회. 신규 독립 schedule [#50927394330](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/50927394330) (08:40:21 KST) success; job 157210849090의 수집·신선도·저장 단계 모두 success. 원문 로그의 실제 PASS/STORED 및 관측·수집시각·ETH OI·계약수·USD 값, main push df5afb2 확인. main 및 저장 커밋 [df5afb2](https://github.com/changwookseo/eth-cvd-monitor/commit/df5afb25c5b4f00f3e705fe1bba3749b45912d34) JSON 내용과 blob 227b92f18e74a0df57fe4a8d073ef05e68255b06 일치.
 - OKX ETH-USDT-SWAP 단일 거래소 OI 665977.241 ETH, 관측 08:40:36.536 KST, 수집 08:40:36.597099 KST. 직전 696788.177 ETH 대비 -30810.936 ETH(-4.422%), 관측 간격 23111.724초(6시간 25분 11.724초). 08:50:05 기준 568.464초 경과, 300초 신선도 미충족; 현재 실측값 사용 금지. Binance 또는 전체 시장 OI 아님.
