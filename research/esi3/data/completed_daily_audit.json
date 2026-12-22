@@ -1,82 +1,82 @@
 {
   "status": "VERIFIED",
-  "checked_utc": "2026-12-21T01:00:20.390252+00:00",
-  "latest_closed_day_utc": "2026-12-20",
+  "checked_utc": "2026-12-22T01:45:16.014893+00:00",
+  "latest_closed_day_utc": "2026-12-21",
   "files": {
     "binance_spot_daily.csv": {
       "rows_added": 1,
-      "first": "2026-12-20T00:00:00+00:00",
-      "last": "2026-12-20T00:00:00+00:00",
-      "sha256": "7f6ca1106dde8cfd50bd5fd2bceb1cc5c8b691168b7550ce5f35c84f0248fdf0",
+      "first": "2026-12-21T00:00:00+00:00",
+      "last": "2026-12-21T00:00:00+00:00",
+      "sha256": "05d7649764e78691328d04cd0cc723c6c2d86bb1dbb3397dc9e232ef3ad86f72",
       "provenance": [
         {
-          "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=1d&startTime=1797724800000&endTime=1797811199999&limit=1",
-          "sha256": "b5ea0d12cbc93628ce3654457d7c28ec6715194ceaf3a3b3bc8a34a321965761"
+          "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=1d&startTime=1797811200000&endTime=1797897599999&limit=1",
+          "sha256": "fb85ccb7d79d0788c5211ceb85f4ef303d5976d55328d5bf018e3046b255042f"
         }
       ]
     },
     "binance_oi_daily.csv": {
       "rows_added": 1,
-      "first": "2026-12-20",
-      "last": "2026-12-20",
-      "sha256": "c7a4c6b40b9fc55c2700904fd36c258abc95b98a29e0b1c89775f2a87ee2cb1c",
+      "first": "2026-12-21",
+      "last": "2026-12-21",
+      "sha256": "332721e0abfea75dbb8d52c5a1de8d20abc7408c478037b8a60db493547777b8",
       "provenance": [
         {
-          "url": "https://fapi.binance.com/futures/data/openInterestHist?symbol=ETHUSDT&period=5m&startTime=1797724800000&endTime=1797811199999&limit=500",
-          "sha256": "ef46d096971cb0434814a2c27fa8567d11a2c5a3e712ea22350e59f5e0f8b1a4"
+          "url": "https://fapi.binance.com/futures/data/openInterestHist?symbol=ETHUSDT&period=5m&startTime=1797811200000&endTime=1797897599999&limit=500",
+          "sha256": "f399601f76e58cd4ececc57cc3c773a42f04cf0d6d6a40a26a42fa09d3262e8c"
         }
       ]
     },
     "binance_futures_daily.csv": {
       "rows_added": 1,
-      "first": "2026-12-20T00:00:00+00:00",
-      "last": "2026-12-20T00:00:00+00:00",
-      "sha256": "a0c63f3b1422a3cedcbc5c141522480c7070bc429431f7675a547c0966e7c78f",
+      "first": "2026-12-21T00:00:00+00:00",
+      "last": "2026-12-21T00:00:00+00:00",
+      "sha256": "3b72a121d2a4d366cd67d89a73736171ad3f289a558519ae817ec5efce34c845",
       "provenance": [
         {
-          "url": "https://fapi.binance.com/fapi/v1/klines?symbol=ETHUSDT&interval=1d&startTime=1797724800000&endTime=1797811199999&limit=1",
-          "sha256": "724bdfd129b1f58754a404f2d683855e295ace9a1b1ca1a5312ec036b232a41a"
+          "url": "https://fapi.binance.com/fapi/v1/klines?symbol=ETHUSDT&interval=1d&startTime=1797811200000&endTime=1797897599999&limit=1",
+          "sha256": "5d65a216329c80462ddf327a1fe11e6abe055f82d351a32f8e1d2f23e236f2dd"
         }
       ]
     },
     "binance_funding_recent_events.csv": {
       "rows_added": 3,
-      "first": "2026-12-20T00:00:00+00:00",
-      "last": "2026-12-20T16:00:00.010000+00:00",
-      "sha256": "5887986fc7cc7a7f9496b19aaed386a351c65e4247524b6cca0cb4d6b320f202",
+      "first": "2026-12-21T00:00:00.001000+00:00",
+      "last": "2026-12-21T16:00:00+00:00",
+      "sha256": "3c3fb6d6be9420b712ac2d2b97a1fafe7bed8564dd040ea59c895bf9d067cb4b",
       "provenance": [
         {
           "source": "research/esi3/data/binance_funding_live_journal.json",
           "observations": [
             {
-              "epoch_ms": 1797724800000,
-              "rate": "0.00010000",
+              "epoch_ms": 1797811200001,
+              "rate": "0.00003011",
               "source": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&limit=3",
               "transport": "cron-job.org saved response",
               "cron_job_id": 8946770,
-              "cron_execution_id": "8946770-20-11-8",
-              "cron_executed_at_epoch": 1797725100,
-              "funding_checked_epoch_ms": 1797725116827
+              "cron_execution_id": "8946770-21-11-5",
+              "cron_executed_at_epoch": 1797811500,
+              "funding_checked_epoch_ms": 1797811521386
             },
             {
-              "epoch_ms": 1797753600004,
-              "rate": "0.00010000",
+              "epoch_ms": 1797840000001,
+              "rate": "0.00002905",
               "source": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&limit=3",
               "transport": "cron-job.org saved response",
               "cron_job_id": 8946770,
-              "cron_execution_id": "8946770-20-11-392",
-              "cron_executed_at_epoch": 1797753900,
-              "funding_checked_epoch_ms": 1797753918525
+              "cron_execution_id": "8946770-21-11-392",
+              "cron_executed_at_epoch": 1797840300,
+              "funding_checked_epoch_ms": 1797840340074
             },
             {
-              "epoch_ms": 1797782400010,
-              "rate": "0.00006850",
+              "epoch_ms": 1797868800000,
+              "rate": "0.00003273",
               "source": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&limit=3",
               "transport": "cron-job.org saved response",
               "cron_job_id": 8946770,
-              "cron_execution_id": "8946770-20-11-771",
-              "cron_executed_at_epoch": 1797782400,
-              "funding_checked_epoch_ms": 1797782429298
+              "cron_execution_id": "8946770-21-11-773",
+              "cron_executed_at_epoch": 1797869100,
+              "funding_checked_epoch_ms": 1797869139647
             }
           ]
         }
