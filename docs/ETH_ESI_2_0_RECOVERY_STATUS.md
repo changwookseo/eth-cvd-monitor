@@ -1,4 +1,12 @@
 
+## 자동 복구 점검 — 2026-12-22 13:50 KST
+- 최신 12:50 체크포인트 먼저 확인. main 수집기(6661e379), 워크플로(ecf803ff), JSON 및 보고서 호출 규칙(ef73b0cf) 재조회. 신규 독립 schedule [#50970976951](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/50970976951) (13:19:29 KST) success. job 157356026817의 API 수집·신선도 검사·저장 단계 success. 실제 원문 PASS/STORED 및 push 3e3f2df 확인; stdout JSON 13개 전체 필드와 main JSON 값 일치. [저장 커밋](https://github.com/changwookseo/eth-cvd-monitor/commit/3e3f2df312d83d6767b7359562524eae670f165f)은 eth_oi_okx_latest.json만 변경, 해당 커밋과 main JSON 전체 내용/Blob(a10c01e39fc2727b0fbd89bccd3353a96b53b873) 일치.
+- OKX ETH-USDT-SWAP 단일 거래소 OI 666021.704 ETH, 관측 13:19:40.917 KST, 수집 13:19:40.969704 KST. 직전 665977.241 ETH 대비 +44.463 ETH(+0.00668%), 관측 간격 16744.381초(4시간 39분 4.381초). 13:50:05 기준 1824.083초 경과(30분 24.083초), 300초 신선도 미충족, 현재 실측값 사용 금지. Binance 또는 전체 시장 OI 아님.
+- main 전체 최근 실행 20건, schedule 50건, workflow_run 10건 및 OI workflow #398939455 active 직접 조회. 독립 예약 신규 성공 1건이나 인접 5분 연속 성공 미충족. Schedule Test #50970101681(13:13:41 KST) 역시 성공. 최신 보조 OI 실행은 11월 26일 08:14:48 KST. 수시간 예약 공백 원인 미확정.
+- https://www.githubstatus.com/ Actions 정상, 12월 21~22일 UTC 공개 장애 없음. https://owlerter.com/github-actions-schedules 12월 22일 03:17 UTC 공개 표본 214개: 24시간 지연 중앙값 7분, 15분 초과 17%, 최근 3시간 47/53 시작, 6 대기. 주로 일별 표본으로 본 저장소의 5분 예약에 직접 적용 불가. 별도 OKX 원시 HTTP API 직접 웹 조회 접근 실패. 완성 보고서 최신 실측 반영 미검증. 원인 미확정으로 수집기·예약 설정 변경 보류.
+- OI 신규 자동 수집·저장 부분 성공, 전체 게이트 미통과; 펀딩비·선물 CVD 순차 복구 미진입, 전체 복구 미완료, 완료 알림 금지. CRONJOB_API_KEY 미등록 체크포인트 유지; Secret 우회·노출·변경 없음. 상태 문서만 수정; 기존 현물 CVD·기술지표·보고서 정본·7지표 가중치·180일 백데이터 변경 없음.
+
+
 ## 자동 복구 점검 — 2026-12-22 12:50 KST
 - 최신 11:50 체크포인트 우선 확인. main 수집기(6661e379), 워크플로(ecf803ff), JSON, 보고서 호출 규칙(ef73b0cf) 직접 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 마지막 저장값 665977.241 ETH, 관측 08:40:36.536 KST, 수집 08:40:36.597099 KST, blob 227b92f18e74a0df57fe4a8d073ef05e68255b06 동일. 12:50:05 기준 14968.464초(4시간 9분 28.464초) 경과; 300초 신선도 미충족, 최신 실측값 사용 금지. Binance 또는 전체 시장 OI 아님.
 - main 전체 최근 실행 20건, schedule 50건, workflow_run 10건 및 OI workflow #398939455 active 직접 재조회. 최신 독립 schedule [#50927394330](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/50927394330) 이후 신규 OI 실행/JSON 갱신 없음. job 157210849090 수집·검증·저장 단계 success, 원문 stdout JSON 전체 필드 파싱 및 main JSON 일치, 실제 PASS/STORED 출력과 df5afb2 push 확인. 저장 커밋 df5afb25c5b4f00f3e705fe1bba3749b45912d34의 JSON 내용과 Blob도 main과 일치. 인접 독립 5분 예약 연속 성공 미충족. 마지막 보조 OI 실행 11월 26일 08:14:48 KST. 새로 조회된 기존 후보 선물 CVD #50964058460(12:33:00 KST), 펀딩비 #50964908123(12:38:38 KST)은 독립 schedule success이나 OI 증거 또는 순차 복구 완료로 인정하지 않음; 저장소 전체 예약 중단이 아님.
