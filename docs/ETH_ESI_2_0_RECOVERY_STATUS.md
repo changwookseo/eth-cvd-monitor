@@ -1,4 +1,11 @@
 
+## 자동 복구 점검 — 2026-12-22 11:50 KST
+- 최신 10:50 체크포인트 우선 확인. main 수집기(6661e379), 워크플로(ecf803ff), JSON, 보고서 호출 규칙(ef73b0cf) 직접 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 마지막 저장값 665977.241 ETH, 관측 08:40:36.536 KST, 수집 08:40:36.597099 KST, blob 227b92f18e74a0df57fe4a8d073ef05e68255b06 동일. 11:50:05 기준 11368.464초(3시간 9분 28.464초) 경과. 300초 신선도 미충족; 최신 실측값 사용 금지. Binance 또는 전체 시장 OI 아님.
+- main 전체 최근 실행 20건, schedule 50건, workflow_run 10건 및 OI workflow #398939455 active 직접 재조회. 최신 독립 schedule [#50927394330](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/50927394330) 이후 신규 OI 실행/JSON 갱신 없음. job 157210849090 수집·검증·저장 단계 success, 원문 stdout JSON 전체 필드 파싱 후 main JSON 일치, 실제 PASS/STORED 출력과 df5afb2 push 확인. 저장 커밋 df5afb25c5b4f00f3e705fe1bba3749b45912d34와 main JSON 전체/Blob 일치. 08:42~11:47 KST 명목상 5분 예약 슬롯 38개 동안 신규 실행이 조회되지 않음(실행 누락 확정 아님, 지연 가능). 인접 독립 5분 예약 연속 성공 미충족. 마지막 보조 실행 11월 26일 08:14:48 KST.
+- https://www.githubstatus.com/ Actions 정상 표시. https://owlerter.com/github-actions-schedules 12월 22일 01:17 UTC 공개 표본 214개: 최근 24시간 지연 중앙값 8분, 15분 초과 비율 17%(직전 15%), 최근 3시간 68/70 시작, 2 대기. 주로 일별 표본으로 본 저장소 5분 예약에 직접 적용 불가. 별도 OKX 원시 API 직접 웹 조회 접근 실패. 완성 보고서 최신 실측 반영 미검증. 예약 실행 장시간 공백 원인 미확정, 수집기·예약 설정 변경 보류.
+- 직전 대비 실질 복구 진척 없음. OI 전체 게이트 미통과; 펀딩비·선물 CVD 미진입, 전체 복구 미완료, 완료 알림 금지. CRONJOB_API_KEY 미등록 체크포인트 유지; Secret 우회·노출·변경 없음. 상태 문서만 수정; 기존 현물 CVD·기술지표·보고서 정본·7지표 가중치·180일 백데이터 변경 없음.
+
+
 ## 자동 복구 점검 — 2026-12-22 10:50 KST
 - 최신 09:50 체크포인트 우선 확인. main 수집기(6661e379), 워크플로(ecf803ff), JSON 및 보고서 호출 규칙(ef73b0cf) 직접 재조회. OKX ETH-USDT-SWAP 단일 거래소 OI 마지막 저장값 665977.241 ETH, 관측 08:40:36.536 KST, 수집 08:40:36.597099 KST, blob 227b92f18e74a0df57fe4a8d073ef05e68255b06 동일. 10:50:04 기준 7767.464초(2시간 9분 27.464초) 경과; 300초 신선도 미충족; 현재 실측값 사용 금지. Binance 또는 전체 시장 OI 아님.
 - main 전체 최근 실행 20건, schedule 50건, workflow_run 10건 및 OI workflow #398939455 active 직접 재조회. 최신 독립 schedule [#50927394330](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/50927394330) 이후 신규 OI 실행/JSON 갱신 없음. job 157210849090 모든 단계 success; 실제 원문 PASS/STORED 및 관측·수집시각, ETH OI·계약수·USD, 저장 커밋 df5afb25c5b4f00f3e705fe1bba3749b45912d34 확인; 해당 커밋과 main의 JSON 전체 내용/Blob 일치. 인접 5분 독립 자동 갱신 미충족. 보조 트리거 최신 실행 11월 26일 08:14:48 KST.
