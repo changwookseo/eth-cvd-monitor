@@ -1,4 +1,13 @@
 
+## 자동 복구 점검 — 2026-12-26 00:50 KST
+- 원격 12/25 23:50 체크포인트 먼저 읽음. main 수집기 6661e379, 워크플로 ecf803ff, 보고서 호출 규칙 ef73b0cf, JSON blob 83f500f5dda2c3b25f9601e4c1edbd233dcfb7af 직접 조회 모두 동일. OKX ETH-USDT-SWAP 단일 거래소 마지막 OI 681917.758 ETH, 관측 12/25 18:27:27.478 KST, 수집 18:27:27.561557 KST. 00:50:05 기준 22957.522초(6시간 22분 37.522초) 경과, 300초 신선도 FAIL; 현재값 사용 금지. Binance 또는 시장 전체 OI 아님.
+- workflow #398939455 active. main schedule 최근 100건(전체 886건, 최저 12/20 07:50:13 UTC), workflow_run 30건, workflow_dispatch 50건 및 OI JSON 커밋 5건 직접 조회. 최신 독립 OI schedule [#51762900913](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/51762900913) 12/25 18:27:17 KST success 이후 신규 OI 실행/저장 없음. 24시간 OI 4/288회(1.39%), Schedule Test 3/288회, 전체 schedule 18건. 독립 인접 2회 및 5분 연속 갱신 FAIL. 신규 자동 실행 2건은 기존 다른 워크플로의 기록이며 OI 진척이나 후속 복구 검증으로 인정하지 않음. 최신 OI workflow_run 11/26 08:14:48 KST, 전체 workflow_dispatch 11/26 08:12:20 KST 이후 신규 없음.
+- job #160022033039 모든 단계 success, 실제 PASS/STORED 로그와 main JSON 13/13 필드 프로그램 대조 일치. 저장 커밋 937bc2ee75c73d27c4aa62c55035d54aadcf47fd JSON blob 및 본문 main과 동일. 기존 단발 성공의 증거이지 신규 수집 아님.
+- GitHub Status(https://www.githubstatus.com/) Actions 정상, 12/23~25 UTC 장애 보고 없음. 공식 schedule 문서상 부하 시 지연/누락 가능하나 이미 비정각 및 active, 예약 누락 근본 원인 미확정. 신규 dispatch, 외부 Cron 이력, Secret 쓰기 도구 없음. 근거 없는 설정 수정 보류.
+- OKX 원시 API 웹 접근 실패 및 Python urllib DNS 오류(Temporary failure in name resolution) 재현. 원시 HTTP 응답 독립 대조 미검증. main git tree 54개 비절단 및 Actions artifacts 64건 조회에서 완성 최신 ESI2 보고서 산출물 미확인; 보고서 실측 반영 미검증.
+- 신규 OI 복구 진척 없음. OI 전체 게이트 미통과; 펀딩비·선물 CVD 복구 미진입; 전체 복구 미완료, 완료 알림 금지. CRONJOB_API_KEY 미등록은 이전 체크포인트 기준(직접 재확인 아님), 우회·노출·변경 없음. 상태 문서 외 수집기·현물 CVD·기술지표·보고서 정본·7지표 가중치·180일 백데이터 변경 없음.
+
+
 ## 자동 복구 점검 — 2026-12-25 23:50 KST
 - 원격 최신 저장 체크포인트 21:50 KST 먼저 읽음(22:50 점검 미저장). main 수집기 6661e379, 워크플로 ecf803ff, 보고서 호출 규칙 ef73b0cf, JSON 83f500f5dda2c3b25f9601e4c1edbd233dcfb7af 모두 동일. OKX ETH-USDT-SWAP 단일 거래소 마지막 OI 681917.758 ETH, 관측 18:27:27.478 KST, 수집 18:27:27.561557 KST. 23:50:12 기준 19364.522초(5시간 22분 44.522초) 경과, 300초 신선도 미충족; 현재값 사용 금지. Binance 또는 전체 시장 OI 아님.
 - workflow #398939455 active. main schedule 최근 100건(전체 884건, 최저 12/20 02:20:02 UTC), workflow_run 최근 30건, workflow_dispatch 최근 50건, OI 저장 커밋 5건 직접 조회. 최신 독립 [OI schedule #51762900913](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/51762900913) 18:27:17 KST success 이후 신규 OI 실행/JSON 저장 없음. 최근 24시간 OI 4/288회(1.39%), Schedule Test 4/288회, 전체 schedule 18건. 독립 인접 2회 및 5분 연속 갱신 미충족. 최신 OI workflow_run 11/26 08:14:48 KST, 전체 workflow_dispatch 11/26 08:12:20 KST 이후 신규 없음.
