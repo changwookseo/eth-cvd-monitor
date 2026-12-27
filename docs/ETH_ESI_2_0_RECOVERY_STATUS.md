@@ -1,4 +1,13 @@
 
+## 자동 복구 점검 — 2026-12-27 23:50 KST
+- 최신 22:50 원격 체크포인트 먼저 읽고 OI 게이트만 재검증. main 수집기 6661e379, 워크플로 ecf803ff, 보고서 호출 규칙 ef73b0cf, JSON blob 50940a0db483bd1c6546aeff1474b7192dc98a11 직접 조회 일치. OKX ETH-USDT-SWAP 단일 거래소 마지막 OI 725251.7990000009 ETH, 관측 18:18:44.562 KST, 수집 18:18:44.612905 KST. 23:50:04 KST 기준 경과 19879.438초(5시간 31분 19.438초), 300초 신선도 FAIL; 현재값 사용 금지. Binance/전체 시장 OI 아님.
+- workflow #398939455 active. main schedule 최근 100건(전체 926건, 최저 12/22 10:43:07 UTC), workflow_run/dispatch 각각 최근 100건 및 OI 저장 커밋 5건 재조회. 신규 OI 실행/저장 없음. 최근 24시간 독립 OI 5/288회(1.74%, 전체 schedule 21건), 보조 OI workflow_run/dispatch 0건(조회 범위). 인접 독립 2회 및 5분 연속 갱신 FAIL. 타 워크플로 선물 CVD 후보 #52125342503(23:48:57 KST) 및 펀딩 #52125441689(23:49:47 KST) success는 OI 증거 또는 후속 복구 완료로 인정하지 않음.
+- 기존 [#52087038888](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/52087038888) job #161056774267 9/9 단계 성공, 원문 PASS/STORED 및 파싱 로그↔main JSON 13/13 필드 프로그램 직접 대조 일치. [저장 커밋 4d70030](https://github.com/changwookseo/eth-cvd-monitor/commit/4d700309790e9c496e4e65f97184c49af778ab5d) JSON blob 및 본문 main과 일치. 기존 단발 수집/저장 PASS, 신규 수집 아님.
+- GitHub 공식 Status(https://www.githubstatus.com/) Actions 정상, 12/27 UTC 장애 보고 없음. 공식 schedule 문서(https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) 재조회. 예약 누락 근본 원인 미확정. 신규 dispatch·외부 Cron 실행 이력 접근·Secret 쓰기 도구 없음. 신규 코드 결함 확인되지 않아 임의 수정 및 수동 재실행 보류.
+- OKX 원시 API 독립 웹 접근 실패, Python urllib DNS 오류(Temporary failure in name resolution) 재현. main tree 54개 비절단, artifacts 64건 조회; 최신 완성 ESI2 보고서 산출물 미확인. 호출 규칙의 출처/신선도 분기 확인, 실제 보고서 실측 반영 미검증.
+- 신규 OI 복구 진척 없음. **OI 전체 게이트 미통과; 펀딩비·선물 CVD 복구 미진입; 전체 복구 미완료, 완료 알림 금지.** CRONJOB_API_KEY 미등록은 이전 체크포인트 기준(직접 재확인 아님); 우회·노출·등록 없음. 상태 문서 외 기존 수집기·현물 CVD·기술지표·보고서 정본·7지표 가중치·180일 백데이터 변경 없음.
+
+
 ## 자동 복구 점검 — 2026-12-27 22:50 KST
 - 직전 21:50 원격 체크포인트를 먼저 읽고 OI 선행 게이트만 재검증. main 수집기 6661e379, 워크플로 ecf803ff, 보고서 호출 규칙 ef73b0cf, JSON blob 50940a0db483bd1c6546aeff1474b7192dc98a11 직접 조회 일치. OKX ETH-USDT-SWAP 단일 거래소 마지막 OI 725251.7990000009 ETH, 관측 18:18:44.562 KST, 수집 18:18:44.612905 KST. 22:50:04 KST 기준 경과 16279.438초(4시간 31분 19.438초), 300초 신선도 FAIL; 현재값 사용 금지. Binance 또는 전체 시장 OI 아님.
 - workflow #398939455 active. main schedule 최근 100건(전체 924건, 최저 12/22 04:19:29 UTC), workflow_run/dispatch 각각 최근 100건 및 OI 저장 커밋 5건 재조회. 신규 OI 실행/저장 없음. 최근 24시간 독립 OI 5/288회(1.74%, 전체 schedule 20건), 보조 OI workflow_run/dispatch 0건(조회 범위). 인접 독립 2회 및 5분 연속 갱신 FAIL.
