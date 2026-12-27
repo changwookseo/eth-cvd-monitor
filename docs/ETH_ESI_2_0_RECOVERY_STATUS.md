@@ -1,4 +1,13 @@
 
+## 자동 복구 점검 — 2026-12-28 06:50 KST
+- 05:50 최신 원격 체크포인트 우선 확인. main 수집기 6661e379, 워크플로 ecf803ff, 호출 규칙 ef73b0cf 유지. **신규 OKX ETH-USDT-SWAP 단일 거래소 OI 700826.5670000007 ETH**, 관측 05:56:10.417 KST, 수집 05:56:10.468729 KST. JSON blob 01b51f1d579e280272e5d830ddf4584be6636fee. 06:50:04 기준 경과 3233.583초(53분 53.583초), 300초 신선도 FAIL, 현재값으로 사용 금지. Binance/전체 시장 OI 아님.
+- workflow #398939455 active. main schedule 최신 100건(전체 933건, 최저 12/22 19:00:35 UTC), workflow_run 및 dispatch 각 최신 100건, OI 저장 커밋 5건 직접 조회. 최근 24시간(12/27 06:50:04~12/28 06:50:04 KST) 독립 OI 5/288회(1.74%, 이전 1.39%; 전체 schedule 22건), 보조 OI 0건. 신규 독립 schedule [#52170215985](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/52170215985) 05:55:46 KST success. 직전 독립 실행과 간격 4시간 30분 17초, 인접 2회 및 5분 연속 갱신 FAIL.
+- 신규 job #161323342682 9/9 success, 실제 원문 PASS/STORED, 로그 JSON 13/13 필드와 main JSON 일치. [저장 커밋 e272ee3](https://github.com/changwookseo/eth-cvd-monitor/commit/e272ee351ed5cad0d3699838e545f1704c330c7d) JSON blob과 본문 main 동일. 단발 신규 API 수집/원격 저장 증거 확보; 별도 원시 응답 검증은 아님.
+- GitHub 공식 Status(https://www.githubstatus.com/) Actions 정상, 12/27 UTC 장애 보고 없음. 공식 schedule 문서 재조회. 독립 OKX 원시 HTTP 조회 웹 접근 불가 및 urllib DNS 오류(Temporary failure in name resolution) 재현. 신규 dispatch/외부 Cron 이력 접근/Secret 쓰기 도구 없음. 예약 누락 원인 미확정; 신규 코드 결함 근거 없어 임의 수정 및 수동 재실행 보류.
+- main tree 54개 비절단, artifacts 64건 중 ESI2/report 명칭 산출물 없음. 호출 규칙 단일 거래소 및 신선도 제한 재확인; 실제 완성 보고서 실측 반영 미검증.
+- **신규 단발 OI 수집/저장 확인, OI 전체 게이트 미통과; 펀딩비·선물 CVD 복구 미진입; 전체 복구 미완료, 완료 알림 금지.** CRONJOB_API_KEY 미등록은 이전 체크포인트 기준(직접 재확인 아님); 우회·노출·등록 없음. 상태 문서 외 기존 수집기·현물 CVD·기술지표·보고서 정본·7지표 가중치·180일 백데이터 변경 없음.
+
+
 ## 자동 복구 점검 — 2026-12-28 05:50 KST
 - 최신 04:50 원격 체크포인트 우선 확인. main 수집기 6661e379, 워크플로 ecf803ff, 호출 규칙 ef73b0cf, JSON blob 64bbd832caf1da94a03b1e26835f191617db6e29 유지. OKX ETH-USDT-SWAP 단일 거래소 마지막 OI 724032.312000001 ETH, 관측 01:25:39.458 KST, 수집 01:25:39.534438 KST. 05:50:04 KST 기준 경과 15864.542초(4시간 24분 24.542초), 300초 신선도 FAIL, 현재값 사용 금지. Binance/전체 시장 OI 아님.
 - workflow #398939455 active. main schedule 최신 100건(전체 932건, 최저 12/22 18:21:01 UTC), workflow_run 및 workflow_dispatch 각 최신 100건, 전체 최신 100건, OI JSON 저장 커밋 5건 직접 재조회. 최근 24시간(12/27 05:50:04~12/28 05:50:04 KST) 독립 OI 4/288회(1.39%, 전체 schedule 21건), 보조 OI 0건, 신규 OI 실행/저장 없음. 신규 Schedule Test #52164694976(05:09:33 KST) success는 예약 서비스 일부 동작 증거이며 OI 갱신 증거 아님. 최근 독립 OI 실행 간격 7시간 6분 58초, 인접 2회 및 5분 연속 갱신 FAIL.
