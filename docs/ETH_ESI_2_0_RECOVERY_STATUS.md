@@ -5597,3 +5597,14 @@
 - OKX funding JSON은 존재하나 마지막 관측시각 `2026-12-30T07:02:11.826Z`로 오래되어 현재값으로 사용 불가. OI 게이트가 미통과이므로 펀딩비 수집 복구 단계로 승격하지 않음. 선물 CVD candidate도 provisional 상태로 두며 실행·승격하지 않음.
 - **OI 전체 게이트 미통과; 펀딩비·선물 CVD 미진입; 전체 복구 미완료; 완료 알림 금지.** Binance Cron importer `CRONJOB_API_KEY` Secret은 이전 체크포인트상 미등록이며 이번에도 우회·노출·등록하지 않음. 현재 연결 도구로 Secret 쓰기/직접 상태 검증 불가.
 - 이번 회차에는 상태 문서만 갱신. OI 수집 코드·workflow·JSON, 현물 CVD·기술지표·보고서 정본·7지표 가중치·180일 백데이터는 변경하지 않음.
+
+
+## 자동 복구 점검 — 2026-12-31 00:50 KST
+- 최신 2026-12-30 23:50 KST 체크포인트를 먼저 읽은 뒤 main의 `eth_oi_okx_live.py`, `.github/workflows/eth-oi-okx.yml`, `eth_oi_okx_latest.json`, 보고서 호출규칙을 재조회. 수집기·workflow 내용은 체크포인트의 blob과 동일하며 workflow ID `398939455`는 `active`, cron은 `2-59/5 * * * *`로 유지. 설정/활성 상태만으로 실행 성공을 추정하지 않음.
+- 이번 회차 GitHub Actions 전체 schedule 목록을 새로 조회하고 workflow ID `398939455`로 필터링. 최근 24시간(2026-12-29 15:50Z~2026-12-30 15:50Z) 독립 OI schedule 성공 4건/288개 기대 슬롯(1.39%): [#52575148184](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/52575148184) 2026-12-29 17:29:13Z, [#52630851649](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/52630851649) 22:49:12Z, [#52668769905](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/52668769905) 2026-12-30 03:10:37Z, [#52734806209](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/52734806209) 10:52:39Z. 간격 약 5시간 20분, 4시간 21분, 7시간 42분이며 마지막 실행 후 이번 기준시각까지 약 4시간 57분. 5분 cadence 연속성 FAIL; 이전 23:50 체크포인트의 4/288 결과와 변화 없음.
+- 최신 독립 schedule run [#52734806209](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/52734806209) 상세와 job #163213087284의 9개 주요 단계 및 원문 로그를 조회. collector가 출력한 OKX 응답 파싱 결과: ETH-USDT-SWAP OI `700700.2060000013 ETH`, 거래소 관측 `2026-12-30T10:52:51.216Z` (19:52:51.216 KST), 수집 `10:52:51.299769Z` (19:52:51.299769 KST), USD 환산 `1105599820.037102`. API 수집, freshness/output validation, commit 단계 모두 success. 같은 값/관측·수집시각이 main JSON과 일치하며 [#75fc91c](https://github.com/changwookseo/eth-cvd-monitor/commit/75fc91c50ce039d3e0021a8da91adb3e65dc1f6e) 커밋이 github-actions[bot]에 의해 10:52:52Z 생성되고 JSON 단일 파일만 변경한 점까지 로그에서 확인. 이로써 해당 단일 schedule 실행→수집 결과→JSON 저장 연결은 증명됨.
+- 2026-12-31 00:50:06 KST 기준 저장 관측값 나이는 약 4시간 57분 15초로 300초 신선도 FAIL. 최신 실측으로 사용 금지. 수치는 OKX ETH-USDT-SWAP 단일 거래소 OI이며 Binance OI 또는 전체 시장 OI가 아님.
+- OKX 원시 HTTP 응답 본문을 별도 경로로 독립 확보/대조하지 못함. 이번 외부 API URL 직접 열기도 접근 불가로 실패. collector stdout의 파싱된 응답 필드와 JSON 일치는 확인했으나 raw-body 독립 검증은 미완료.
+- 보고서 호출규칙은 `status=VERIFIED` 및 300초 신선도 통과 시에만 OKX ETH-USDT-SWAP 단일 거래소 OI로 표기하도록 유지. 실제 생성된 완성 ESI 2.0 보고서가 최신 실측 OI를 반영했다는 산출물/실행 증거는 확인되지 않음. 보고서 실측 반영 게이트 FAIL.
+- Binance Cron importer `CRONJOB_API_KEY` Secret은 이전 체크포인트상 미등록. 현재 GitHub 연결 도구로 Secret 읽기/쓰기 지원이 확인되지 않아 상태 재검증 또는 등록 불가; 우회·노출·변경 없음.
+- OI 전체 게이트는 5분 연속 예약 실행, 현재 신선도, raw response 독립 대조, 보고서 실측 반영이 미통과. 펀딩비·선물 CVD 복구 단계는 미진입. 이번 회차 상태 문서 외 OI 수집기/workflow/JSON, 현물 CVD, 기술지표, 보고서 정본, 7지표 가중치, 180일 백데이터 변경 없음. **OI 전체 게이트 미통과; 펀딩비·선물 CVD 미진입; 전체 복구 미완료; 완료 알림 금지.**
