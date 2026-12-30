@@ -1,5 +1,18 @@
 
 
+## 자동 복구 점검 — 2026-12-30 23:50 KST
+- 최신 22:50 KST 체크포인트를 먼저 읽은 뒤 main의 수집기, workflow, JSON, 보고서 호출규칙을 재조회. 수집기 blob `6661e379f516b2457ab112a5dee3f4a6a1a41c78`, workflow blob `ecf803ff58f48ccf0f25d0615c19d30f6cd77e69`, workflow ID `398939455` active, cron `2-59/5 * * * *` 유지. 설정/활성은 실행 연속성 증거와 구분함.
+- GitHub Actions 전체 schedule runs API를 이번 회차에 직접 조회. 최근 24시간 내 해당 workflow의 독립 `event=schedule` 실행 4건이 모두 success: [#52734806209](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/52734806209) (2026-12-30 19:52:39 KST), [#52668769905](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/52668769905) (12:10:37 KST), [#52630851649](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/52630851649) (12/30 07:49:12 KST), [#52575148184](https://github.com/changwookseo/eth-cvd-monitor/actions/runs/52575148184) (12/30 02:29:13 KST). 실행 간격은 약 7시간 42분, 4시간 21분, 5시간 20분으로 5분 예약 연속 성공은 명백히 FAIL. 24시간 288개 기대 슬롯 대비 확인된 성공 4건(1.39%); 5분 cadence 복구 미완료.
+- 최신 schedule run #52734806209 job #163213087284를 조회. 9개 주요 단계(체크아웃, Python 설정, 수집, freshness/output validation, commit) 성공. job 로그의 collector JSON 출력: OKX ETH-USDT-SWAP OI `700700.2060000013 ETH`, 거래소 관측 `2026-12-30T10:52:51.216Z` (19:52:51.216 KST), 수집 `10:52:51.299769Z` (19:52:51.299769 KST), `oiUsd=1105599820.037102`. 로그에 출력된 파싱 결과와 main JSON 내용 일치. 원시 HTTP 응답 본문 자체를 별도 확보한 것은 아니므로 독립 raw-response 대조는 여전히 미검증.
+- job 로그는 main에 새로 저장한 것도 확인: [75fc91c](https://github.com/changwookseo/eth-cvd-monitor/commit/75fc91c50ce039d3e0021a8da91adb3e65dc1f6e), 10:52:52Z (19:52:52 KST), 작성자 github-actions[bot], 변경 파일은 `eth_oi_okx_latest.json` 단일 파일. 따라서 이번에는 독립 schedule 실행 1건 + 실제 API 수집/검증 + JSON commit 저장의 연결을 증명함.
+- 23:50:08 KST 기준 JSON 관측값 나이는 약 3시간 57분 17초로 300초 제한 초과. 현 시점 최신 실측으로 사용 금지. 수치는 OKX ETH-USDT-SWAP 단일 거래소 OI이며 Binance OI나 전체 시장 OI가 아님.
+- 보고서 호출규칙 `docs/ETH_ESI_2_0_REPORT_CALL_RULES.md`는 OKX 단일 거래소 OI를 300초 신선도 통과 시에만 표기하도록 유지. main tree에서 보고서 관련 파일은 정본/호출규칙/검증계약 등 문서이며, 실제 생성된 최신 보고서가 이번 OI 실측을 반영했다는 독립 산출물·실행 증거는 확인되지 않음. 보고서 실측 반영 게이트 FAIL.
+- OKX 공식 문서의 public open-interest endpoint 계약은 재확인했으나 별도 외부 원시 HTTP body 요청은 웹 접근 오류로 실패. collector stdout은 파싱된 payload의 필드를 보여 주는 실행 증거이지 원시 HTTP body의 독립 교차검증이 아님.
+- Binance Cron importer `CRONJOB_API_KEY` Secret은 이전 체크포인트상 미등록. 이번에도 secret 쓰기/조회 도구가 제공되지 않아 상태 재확인·등록 불가; 우회·노출·수정 없음.
+- OI 전체 게이트는 독립 schedule 연속성, 현재 신선도, raw response 독립 대조, 보고서 실측 반영이 미통과. 펀딩비 JSON의 과거값을 현재값으로 사용하지 않으며 펀딩비·선물 CVD 복구 단계는 미진입.
+- 이번 회차 상태 문서만 갱신. OI 수집기/workflow/JSON, 현물 CVD, 기술지표, 보고서 정본, 7지표 가중치, 180일 백데이터 변경 없음. **OI 전체 게이트 미통과; 펀딩비·선물 CVD 미진입; 전체 복구 미완료; 완료 알림 금지.**
+
+
 ## 자동 복구 점검 — 2026-12-30 22:50 KST
 - 최신 21:50 KST 체크포인트를 먼저 읽고 main의 `eth_oi_okx_live.py`, `.github/workflows/eth-oi-okx.yml`, `eth_oi_okx_latest.json`, 보고서 호출규칙을 재조회. 수집기 blob `6661e379f516b2457ab112a5dee3f4a6a1a41c78`, workflow blob `ecf803ff58f48ccf0f25d0615c19d30f6cd77e69`, workflow ID `398939455` active, cron `2-59/5 * * * *` 유지. 구성/활성 상태는 실제 예약 실행 성공과 구분함.
 - main JSON은 여전히 **OKX ETH-USDT-SWAP 단일 거래소 OI 700700.2060000013 ETH**, 관측 `2026-12-30T10:52:51.216000+00:00` (19:52:51.216 KST), 수집 `10:52:51.299769Z`. 22:50 KST 기준 약 2시간 57분 경과로 300초 신선도 FAIL; 최신값으로 사용 금지. Binance OI 또는 전체 시장 OI가 아님. JSON blob `242f26b5eb5ac73541a90fcceae225cbacc35488` 확인.
