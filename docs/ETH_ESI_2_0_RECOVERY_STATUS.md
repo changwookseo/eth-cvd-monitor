@@ -5556,3 +5556,11 @@
 - OKX 공식 API 문서는 `GET /api/v5/public/open-interest` 및 `instType`, 선택적 `instId`와 응답 필드 `oi`, `oiCcy`, `oiUsd`, `ts`를 명시함. 다만 이번 회차에서 OKX 원시 API 실시간 HTTP 본문을 직접 확보하지 못했으므로 JSON의 과거 내부 VERIFIED 상태를 독립 원시 응답 검증으로 간주하지 않음. 최신 실행 stdout↔저장 JSON 대조 및 완성 ESI 2.0 보고서의 실측 OI 반영도 미검증.
 - GitHub 공식 문서는 schedule 이벤트가 부하 시 지연되거나 일부 큐 작업이 누락될 수 있고, schedule이 계속 멈춘 경우 associated actor 상태가 원인일 수 있다고 설명함. 이는 가능한 일반 원인일 뿐 이 저장소의 누락 원인으로 확정하지 않음.
 - **OI 전체 게이트 미통과; 펀딩비·선물 CVD 미진입; 전체 복구 미완료; 완료 알림 금지.** Binance Cron importer `CRONJOB_API_KEY` Secret은 이전 체크포인트상 미등록이며 이번에도 우회·노출·등록하지 않음. 상태 문서 외 기존 코드·현물 CVD·기술지표·보고서 정본·7지표 가중치·180일 백데이터 변경 없음.
+
+## 자동 복구 점검 — 2026-12-30 20:50 KST
+- 최신 19:50 KST 체크포인트를 먼저 읽고 main의 수집기·workflow·JSON을 재조회. 수집기 blob `6661e379f516b2457ab112a5dee3f4a6a1a41c78`, workflow blob `ecf803ff58f48ccf0f25d0615c19d30f6cd77e69`, workflow ID `398939455` 및 active 상태, cron `2-59/5 * * * *` 확인. 구성은 확인했으나 이것만으로 예약 실행 성공을 의미하지 않음.
+- main `eth_oi_okx_latest.json`이 이전 체크포인트 이후 갱신됨. **OKX ETH-USDT-SWAP 단일 거래소 OI 700700.2060000013 ETH**, 관측 `2026-12-30T10:52:51.216Z` (19:52:51.216 KST), 수집 `10:52:51.299769Z` (19:52:51.299769 KST), 관측-수집 차이 0.083769초. USD 환산 1,105,599,820.037102. 기준 20:50:05 KST 데이터 나이 약 57분 13.8초로 300초 신선도 FAIL; 최신 실측값으로 사용 금지. Binance OI 또는 전체 시장 OI가 아님.
+- 갱신 커밋 [75fc91c](https://github.com/changwookseo/eth-cvd-monitor/commit/75fc91c50ce039d3e0021a8da91adb3e65dc1f6e)을 직접 조회. 작성자는 `github-actions[bot]`, diff는 OI JSON의 관측시각·수집시각·수량·USD 필드만 변경. 커밋 SHA와 main JSON blob을 확인. 다만 해당 commit에 대한 독립 `schedule` workflow-run 조회 결과는 0건이며, 저장소 전체 최근 schedule 실행 목록/최신 job 로그를 제공하는 연결 도구도 이번 실행에서 확인되지 않음. 따라서 자동 예약 실행인지, 연속 schedule 성공인지 확정하지 않음. 확인된 것은 GitHub Actions bot에 의한 JSON 저장 커밋 1건뿐.
+- OKX public API URL 및 collector의 응답 검증 로직은 확인했으나 이번 실행에서 원시 HTTP 응답 본문을 별도 경로로 직접 대조하지 못함. 최신 run stdout↔JSON 직접 대조도 미검증. 보고서 호출규칙은 OKX OI를 단일 거래소 보조 원천으로만 표기하고 300초 신선도 통과 시 사용하도록 명시. main tree에서 보고서 정본/호출규칙은 보존되어 있으나 최신 완성 보고서의 실측 OI 반영 증거는 확인되지 않음.
+- **OI 전체 게이트 미통과; 펀딩비·선물 CVD 복구 단계 미진입.** 기존 저장소에 펀딩비/선물 CVD 관련 파일 및 별도 업데이트 커밋이 존재하더라도, 순차 게이트 조건상 이번 회차에서 실행·승격하지 않음. Binance Cron importer `CRONJOB_API_KEY` Secret은 이전 체크포인트상 미등록; Secret 읽기/쓰기 접근 불가로 현재 등록 상태는 독립 재확인하지 못했으며, 우회·노출·등록 없음.
+- 상태 문서 외 기존 수집 코드, 현물 CVD, 기술지표, 보고서 정본, 7지표 가중치 및 180일 백데이터는 변경하지 않음. 전체 복구 미완료, 완료 알림 금지.
