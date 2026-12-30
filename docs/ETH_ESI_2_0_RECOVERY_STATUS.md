@@ -5564,3 +5564,13 @@
 - OKX public API URL 및 collector의 응답 검증 로직은 확인했으나 이번 실행에서 원시 HTTP 응답 본문을 별도 경로로 직접 대조하지 못함. 최신 run stdout↔JSON 직접 대조도 미검증. 보고서 호출규칙은 OKX OI를 단일 거래소 보조 원천으로만 표기하고 300초 신선도 통과 시 사용하도록 명시. main tree에서 보고서 정본/호출규칙은 보존되어 있으나 최신 완성 보고서의 실측 OI 반영 증거는 확인되지 않음.
 - **OI 전체 게이트 미통과; 펀딩비·선물 CVD 복구 단계 미진입.** 기존 저장소에 펀딩비/선물 CVD 관련 파일 및 별도 업데이트 커밋이 존재하더라도, 순차 게이트 조건상 이번 회차에서 실행·승격하지 않음. Binance Cron importer `CRONJOB_API_KEY` Secret은 이전 체크포인트상 미등록; Secret 읽기/쓰기 접근 불가로 현재 등록 상태는 독립 재확인하지 못했으며, 우회·노출·등록 없음.
 - 상태 문서 외 기존 수집 코드, 현물 CVD, 기술지표, 보고서 정본, 7지표 가중치 및 180일 백데이터는 변경하지 않음. 전체 복구 미완료, 완료 알림 금지.
+
+
+## 자동 복구 점검 — 2026-12-30 21:50 KST
+- 20:50 KST 체크포인트를 먼저 읽고 main의 OI 수집기·workflow·JSON·보고서 호출규칙을 재조회. 수집기 blob `6661e379f516b2457ab112a5dee3f4a6a1a41c78`, workflow blob `ecf803ff58f48ccf0f25d0615c19d30f6cd77e69`, workflow ID `398939455`, cron `2-59/5 * * * *` 및 기존 원자적 JSON 저장 로직 유지. 구성 확인은 실제 예약 실행 증거와 구분함.
+- main `eth_oi_okx_latest.json`은 여전히 **OKX ETH-USDT-SWAP 단일 거래소 OI 700700.2060000013 ETH**, 관측 `2026-12-30T10:52:51.216Z` (19:52:51.216 KST), 수집 `10:52:51.299769Z` (19:52:51.299769 KST). 21:50:05 KST 기준 약 1시간 57분 14초 경과, 300초 신선도 FAIL; 현재 실측값으로 사용 금지. Binance OI 또는 전체 시장 OI가 아님.
+- 마지막 OI 데이터 커밋 [75fc91c](https://github.com/changwookseo/eth-cvd-monitor/commit/75fc91c50ce039d3e0021a8da91adb3e65dc1f6e)을 재조회. diff는 JSON의 관측시각·수집시각·OI·USD 필드만 변경했고 작성자는 `github-actions[bot]`. 해당 commit SHA와 main JSON blob 일치. 다만 `event=schedule`로 해당 commit에 연결된 workflow-run 조회 결과는 0건. 따라서 이 저장 커밋을 독립 schedule 실행으로 단정하지 않으며, 연속 schedule 성공 미입증. 저장소 전체 최신 Actions run 목록을 제공하는 GitHub 연결 도구가 없어 20:50 이후 전체 예약 실행 이력도 독립 집계 불가.
+- 별도 원시 OKX HTTP 응답 본문, 최신 실행 stdout↔JSON 대조, 완성 ETH ESI 2.0 보고서의 최신 OI 실측 반영은 이번 회차에도 확보되지 않음. 공식 OKX 문서의 `GET /api/v5/public/open-interest` 계약은 재확인했으나, 문서 확인은 실제 응답 검증이 아님. 보고서 호출규칙의 300초 신선도 및 OKX 단일 거래소 표기 제한은 유지.
+- OKX funding JSON은 존재하나 마지막 관측시각 `2026-12-30T07:02:11.826Z`로 오래되어 현재값으로 사용 불가. OI 게이트가 미통과이므로 펀딩비 수집 복구 단계로 승격하지 않음. 선물 CVD candidate도 provisional 상태로 두며 실행·승격하지 않음.
+- **OI 전체 게이트 미통과; 펀딩비·선물 CVD 미진입; 전체 복구 미완료; 완료 알림 금지.** Binance Cron importer `CRONJOB_API_KEY` Secret은 이전 체크포인트상 미등록이며 이번에도 우회·노출·등록하지 않음. 현재 연결 도구로 Secret 쓰기/직접 상태 검증 불가.
+- 이번 회차에는 상태 문서만 갱신. OI 수집 코드·workflow·JSON, 현물 CVD·기술지표·보고서 정본·7지표 가중치·180일 백데이터는 변경하지 않음.
