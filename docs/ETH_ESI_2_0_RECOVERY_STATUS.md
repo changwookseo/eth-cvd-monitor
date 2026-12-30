@@ -5632,3 +5632,13 @@
 - 펀딩비 및 선물 CVD workflow의 과거 schedule 성공은 OI 전체 게이트를 통과시키지 않음. OI 전체 게이트가 미통과이므로 펀딩비·선물 CVD 단계는 미진입/미승격. 과거 펀딩 JSON을 현재값으로 사용하지 않음.
 - Binance Cron importer `CRONJOB_API_KEY` Secret은 이전 체크포인트상 미등록. 현재 GitHub 연결 도구에서 Secret 읽기/쓰기 지원을 확인하지 못했으며 이번에도 우회·노출·등록·변경 없음.
 - 이번 회차 상태 문서만 갱신. OI 수집기/workflow/JSON, 현물 CVD, 기술지표, 보고서 정본, 7지표 가중치, 180일 백데이터 변경 없음. **OI 전체 게이트 미통과; 펀딩비·선물 CVD 미진입; 전체 복구 미완료; 완료 알림 금지.**
+
+
+## 자동 복구 점검 — 2026-12-31 03:50 KST
+- 최신 체크포인트(02:50 KST)를 먼저 읽은 뒤 main의 OI 수집기, workflow, JSON, 보고서 호출규칙을 재조회. 수집기 blob `6661e379f516b2457ab112a5dee3f4a6a1a41c78`, workflow blob `ecf803ff58f48ccf0f25d0615c19d30f6cd77e69`로 기존과 동일. workflow 설정은 `schedule: 2-59/5 * * * *`, 구성 확인만으로 예약 실행 성공을 추정하지 않음.
+- main JSON은 새 값으로 갱신됨. **OKX ETH-USDT-SWAP 단일 거래소 OI 678342.7250000011 ETH**, 관측 `2026-12-30T18:18:35.903000+00:00` (2026-12-31 03:18:35.903 KST), 수집 `2026-12-30T18:18:35.985275+00:00` (03:18:35.985 KST), `oi_contracts=6783427.250000012`, `oi_usd=1053405201.0797518`, status VERIFIED. 03:50:07 KST 기준 관측값 나이 약 31분 31초로 300초 제한 초과; 최신 실시간값으로 사용 금지. Binance OI 또는 전체 시장 OI가 아님.
+- JSON 변경 커밋 [df3a0b6](https://github.com/changwookseo/eth-cvd-monitor/commit/df3a0b6868c7c50457ef6f306d0d5bec90228d60), 생성시각 2026-12-30 18:18:36Z (2026-12-31 03:18:36 KST), 메시지 `Update verified OKX ETH OI`. 해당 commit SHA에 대해 GitHub 연결 도구로 `event=schedule` 및 `event=push` 실행을 각각 조회했으나 둘 다 연결된 run 0건. 따라서 JSON 신규 저장은 확인되지만 이를 독립 예약 실행으로 단정할 수 없음. 저장소 전체 최신 schedule run 목록 조회 기능은 현재 연결 도구 목록에서 제공되지 않아 03:50 기준 rolling 24h 성공률/연속 실행 횟수를 새로 집계할 수 없음.
+- 수집기 소스는 OKX public open-interest endpoint에 요청하고 code=0, 단일 ETH-USDT-SWAP row, oi/oiCcy/oiUsd, 거래소 ts, 300초 freshness를 검증한 뒤 임시파일에서 원자적 replace로 JSON 저장하도록 유지. 이번 회차에서 원시 HTTP response body 또는 최신 Actions job stdout을 별도로 확보하지 못함. JSON의 VERIFIED 표시는 파일 내부 상태이며 이번 회차의 독립 raw-response 검증을 뜻하지 않음.
+- 보고서 호출규칙은 status=VERIFIED 및 관측시각 300초 신선도 통과 시에만 OKX ETH-USDT-SWAP 단일 거래소 OI를 표기하도록 유지. 현재 JSON은 300초를 초과하고, 완성 ESI 2.0 보고서에 해당 신규값이 실측 반영된 산출물/실행 증거도 확인하지 못함. 보고서 반영 게이트 FAIL.
+- OI 전체 게이트는 연속 schedule 성공, 현재 신선도, raw response 독립 대조, 보고서 실측 반영이 여전히 미통과. 펀딩비 및 선물 CVD로 진입하지 않음. Binance Cron importer의 `CRONJOB_API_KEY` Secret은 이전 체크포인트상 미등록; 이번에도 Secret 우회·노출·수정 없음.
+- 이번 회차는 상태 문서만 갱신. OI 수집기/workflow/JSON, 현물 CVD, 기술지표, 보고서 정본, 7지표 가중치, 180일 백데이터 변경 없음. **OI 전체 게이트 미통과; 펀딩비·선물 CVD 미진입; 전체 복구 미완료; 완료 알림 금지.**
