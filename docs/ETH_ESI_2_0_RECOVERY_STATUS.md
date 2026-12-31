@@ -1,3 +1,6 @@
+## 2027-01-01 02:50 KST 추가 조회
+- 전체 event 기준 최근 100개 Actions run도 별도로 조회했다: `GET /repos/changwookseo/eth-cvd-monitor/actions/runs?branch=main&per_page=100`. 최신 100건 중 OI Workflow ID `398939455`는 22건이며, 최신은 #52951205578 event=push (2026-12-31T10:50:43Z, 19:50:43 KST), 다음은 #52904842358 event=schedule (04:56:17Z, 13:56:17 KST)이다. 따라서 최근 100개 전체 이벤트 기준에서도 19:50 KST 이후 OI run은 확인되지 않는다. 이는 02:50 KST checkpoint의 run-list 검증을 보강한다.
+
 ## 자동 복구 점검 — 2027-01-01 02:50 KST
 - main 최신 상태 문서를 먼저 읽었다. 이번 실행 시작 시 main HEAD는 `b2284a5bb4e0b612f23917fabefe9a7beab67065`, 상태 문서 Blob SHA는 `33bb0098ab6e0adbf33eaff297b15b96e83808f1`였다. 최상단 이전 체크포인트는 2027-01-01 01:50 KST다.
 - 이번 실행에서는 이전에 실패했던 Workflow ID별 URL 대신 GitHub REST의 전체 schedule run 목록 `GET /repos/changwookseo/eth-cvd-monitor/actions/runs?branch=main&event=schedule&per_page=100`을 성공적으로 조회했다. API의 전체 schedule run 수는 993이며 최신 100건 중 OI Workflow ID `398939455` 실행은 21건이다. 최신 OI schedule 실행은 #52904842358, `2026-12-31T04:56:17Z` (2026-12-31 13:56:17 KST), success. 다음은 #52865384850 `2026-12-30T23:51:01Z` (12/31 08:51:01 KST), success, 그 다음은 #52811439654 `2026-12-30T18:18:26Z` (12/31 03:18:26 KST), success. 최신 100건에서 2026-12-31 13:56:17 KST 이후 OI schedule 실행은 없다. 따라서 5분 연속 예약 실행은 미통과이며, 이전 checkpoint의 connector 400 제한은 이번 run에서 해소되어 전체 schedule 목록을 직접 조회했다.
