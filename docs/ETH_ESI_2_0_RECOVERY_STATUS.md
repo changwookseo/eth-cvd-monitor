@@ -1,3 +1,14 @@
+## 자동 복구 점검 — 2026-12-31 22:50 KST
+- 최신 체크포인트를 먼저 읽고 main 파일을 재조회했다. 기존 문서 blob SHA `69e9ddc17bb647bf9bad7922aa440f299f264711`. OI workflow blob `8212e280314912c6b4643458d44cf527403a8d30`, collector blob `6661e379f516b2457ab112a5dee3f4a6a1a41c78`, OI JSON blob `fd04cb582f53c441b175c7ab256bd79f30f54289`로 직전 체크포인트와 동일하다. Workflow ID `398939455`, cron `3-58/5 * * * *`; schedule 설정은 5분 간격이다.
+- 이번 GitHub 연결에서 workflow ID별 전체 run list REST 조회를 시도했으나 connector가 URL을 허용하지 않아 400으로 실패했다. 따라서 이번 회차의 신규 schedule 실행, 최신 연속 cadence 및 전체 실행 수를 새로 검증하지 못했다. 직전 체크포인트에 기록된 13:56 KST schedule 성공과 19:50 KST push 성공을 이번 회차의 신규 증거로 재사용하지 않는다. 과거 성공은 5분 연속 실행의 증거가 아니다.
+- main OI JSON은 OKX ETH-USDT-SWAP 단일 거래소 OI `703914.8670000017 ETH`, 계약 `7039148.670000018`, USD `1150386949.692093`; 관측 `2026-12-31T10:50:55.821Z` (19:50:55.821 KST), 수집 `10:50:55.901780Z`. 22:50 KST 기준 관측 나이 약 2시간 59분으로 300초 freshness FAIL. Binance OI 또는 전체 시장 OI로 표기하지 않는다.
+- collector 소스는 OKX public OI endpoint를 호출하고 응답의 `oi`, `oiCcy`, `oiUsd`, `ts`를 검사한 뒤 VERIFIED JSON을 원자적으로 저장한다. 이번 회차에는 새 원시 HTTP 응답 본문 또는 새 Job 로그를 확보하지 못했다. 코드 구조 확인을 새 API 수집 성공으로 과장하지 않는다.
+- funding JSON blob `1fb7fa6129b3414fbf00cfa1efe73119352d8b59`: OKX ETH-USDT-SWAP 현재 기간 예상 펀딩비 `+0.00739008975102%`, 관측 `2026-12-31T08:37:04.838Z` (17:37:04.838 KST); 22:50 기준 300초 freshness FAIL. OI 선행 게이트 미통과이므로 펀딩비 복구 단계로 넘어가지 않았다.
+- 선물 CVD candidate blob `596db66042bffa25d805f95eadd6b7d7c68ef419`는 `PROVISIONAL_NOT_REPORT_VERIFIED`, `report_eligible=false`; 관측 `2026-12-31T08:35:00Z` (17:35 KST). 최종 `eth_futures_cvd_okx_latest.json` 조회는 404 NOT_FOUND. 선물 CVD 복구/보고서 승격하지 않았다.
+- canonical report blob `00f6c12fec65a88cfcdc03e7a7d786d9570478d0` 및 call rules blob `ef73b0cf2af72ab9f0f0930947df3c2da8254185` 유지. 가중치 `20/15/18/20/12/10/5` 보존. 보고서의 최신 OI 실측 반영 실행/산출물 증거 없음. 현물 CVD·기술지표·정본·180일 백데이터 변경 없음.
+- Binance Cron importer `CRONJOB_API_KEY`는 미등록 상태라는 기존 체크포인트를 유지한다. Secret 쓰기 미지원 경계를 준수하고 우회·노출·등록·수정하지 않았다.
+- 이번 회차에는 데이터/수집기/Workflow/정본을 수정하지 않았다. 상태 문서에만 이번 조회 결과와 connector run-list 400 실패를 기록한다. **OI 전체 게이트 미통과: 5분 연속 schedule 미검증, 현재 JSON 300초 freshness FAIL, 신규 raw API response/Job log 미확보, 보고서 실측 반영 미검증.** 펀딩비와 선물 CVD 승격 보류. 전체 복구 미완료, 완료 알림 금지.
+
 ## 자동 복구 점검 — 2026-12-31 21:50 KST
 - 최신 체크포인트 20:50 KST를 먼저 읽고 main의 OI collector, workflow, JSON, funding/CVD 파일, canonical report 및 call rules를 재조회했다. 직전 상태 문서 blob SHA는 `df644f5ad72c34709fb4aee25d82c793bda7a765`. main 최신 커밋은 `dc288144975a4d9ef9003a51eac9ccacd5de15b6` (20:50 KST 상태 문서)이며, 이 실행에서 수집기/Workflow/데이터 정본에는 변경을 가하지 않는다.
 - OI workflow `.github/workflows/eth-oi-okx.yml` blob `8212e280314912c6b4643458d44cf527403a8d30`, workflow ID `398939455`, state=active, cron=`3-58/5 * * * *`. collector `eth_oi_okx_live.py` blob `6661e379f516b2457ab112a5dee3f4a6a1a41c78` unchanged. Schedule는 5분 간격으로 설정되어 있으나 실제 실행 cadence는 별도 검증 대상이다.
