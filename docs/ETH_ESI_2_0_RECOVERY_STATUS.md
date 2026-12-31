@@ -1,3 +1,14 @@
+## 자동 복구 점검 — 2026-12-31 09:50 KST
+- 먼저 직전 main 체크포인트(2026-12-31 08:50 KST 기록)를 읽고, 최신 main 커밋 목록과 OI 수집기·workflow·JSON·보고서 호출규칙·정본·검증계약을 재조회했다. 수집기 blob `6661e379f516b2457ab112a5dee3f4a6a1a41c78`, workflow blob `ecf803ff58f48ccf0f25d0615c19d30f6cd77e69`, workflow ID `398939455`, cron `2-59/5 * * * *` 유지. 코드와 예약 설정은 바뀌지 않았다.
+- main JSON은 새 값으로 갱신되어 있다. 최신 저장 커밋 [e744058](https://github.com/changwookseo/eth-cvd-monitor/commit/e74405807e0a5a4e3bd12f26fb356fcb0aff2ef0), 작성자 `github-actions[bot]`, 변경 파일은 `eth_oi_okx_latest.json` 단일 파일. JSON의 OKX ETH-USDT-SWAP OI는 `661340.3960000012 ETH`, 계약 `6613403.960000012`, `oiUsd=1053925281.8735219`; 거래소 관측 `2026-12-30T23:51:20.137Z` (2026-12-31 08:51:20.137 KST), 수집 `23:51:20.194725Z` (08:51:20.194725 KST). 이전 JSON(678342.725 ETH) 대비 새 관측 및 저장은 확인됨. 단, 이 값은 **OKX ETH-USDT-SWAP 단일 거래소 OI**이며 Binance OI 또는 전체 시장 OI가 아니다.
+- 커밋 e744058에 대해 GitHub 커넥터의 commit-scoped workflow run 조회를 `event=schedule` 및 `event=push`로 각각 실행했으나 모두 빈 목록. 따라서 bot commit과 API/JSON 갱신은 확인되지만 해당 저장을 독립 schedule 실행과 연결하는 run/job 원문 로그는 이번 회차 확보하지 못했다. 최근 24시간 전체 workflow run 목록 조회 기능도 현재 사용 가능한 GitHub 도구 목록에 없어 5분 cadence 성공률을 새로 집계하지 않았다. 예약 설정/이전 과거 성공 기록을 연속 실행 증거로 확대 해석하지 않는다.
+- 2026-12-31 09:50:05 KST 기준 JSON 관측값 나이는 약 58분 45초로 300초 초과. 현재 신선도 FAIL이며 최신 실시간 보고서 값으로 사용 금지. OI workflow의 이전 실제 schedule 실행·job 로그 증거는 직전 체크포인트에 기록된 #52811439654뿐이며, 이번에는 그 이후 연속 예약 성공을 입증하지 못했다.
+- collector 코드상 OKX public open-interest endpoint 호출, `code=0`, ETH-USDT-SWAP 단일 행, `oi`/`oiCcy`/`oiUsd`/`ts`, 300초 검사, 원자적 JSON replace를 재확인했다. 하지만 이번 회차 원시 HTTP response body 및 신규 실행 stdout/job log를 확보하지 못했으므로 새 JSON의 API payload 독립 대조는 미검증.
+- `eth_funding_okx_latest.json`은 존재하지만 관측 `2026-12-30T21:12:04.894Z` (12/31 06:12:04.894 KST), 예상 펀딩비 `+0.00609137368811%`; 09:50 기준 약 3시간 38분 경과로 현재값 사용 금지. OKX ETH-USDT-SWAP 현재 기간 예상치이며 Binance/전체 시장 펀딩비가 아님. `eth_futures_cvd_okx_latest.json`는 main에서 404. OI 게이트 미통과이므로 펀딩비·선물 CVD 복구 단계 미진입.
+- 보고서 호출규칙·정본·검증계약은 재조회했고 7지표 가중치 20/15/18/20/12/10/5 유지. 실제 완성 보고서가 새 OI JSON을 실측 반영했다는 산출물/실행 증거는 확인되지 않아 보고서 반영 게이트 FAIL.
+- Binance Cron importer `CRONJOB_API_KEY`는 이전 체크포인트상 미등록. 이번에도 Secret 쓰기/조회 기능이 제공되지 않아 등록·상태 재확인 불가; 우회·노출·수정 없음.
+- 이번 회차는 이 상태 문서만 갱신한다. OI 수집기/workflow/JSON 외의 파일, 현물 CVD, 기술지표, 보고서 정본, 7지표 가중치, 180일 백데이터는 변경하지 않았다. **OI 전체 게이트 미통과; 펀딩비·선물 CVD 미진입; 전체 복구 미완료; 완료 알림 금지.**
+
 
 
 ## 자동 복구 점검 — 2026-12-30 23:50 KST
