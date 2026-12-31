@@ -5710,3 +5710,15 @@
 - 보고서 호출규칙·정본·검증계약을 재조회. 정본의 7지표 가중치 20/15/18/20/12/10/5와 기존 보고서 계약 유지. 최신 완성 보고서가 이번 OI 실측을 반영한 증거 없음. OI 전체 게이트(5분 연속 예약 실행, 300초 최신성, 원시 응답 독립 대조, JSON 및 보고서 실측 반영) 미통과이므로 펀딩비·선물 CVD로 진행하지 않음.
 - Binance Cron importer `CRONJOB_API_KEY`는 이전 체크포인트상 미등록. Secret 쓰기/조회는 이번 연결에서도 제공되지 않음; 우회·노출·임의 등록 없음.
 - 이번 회차는 이 상태 문서만 갱신. OI 수집기/workflow/JSON, 현물 CVD, 기술지표, 보고서 정본, 7지표 가중치, 180일 백데이터 변경 없음. **OI 전체 게이트 미통과; 펀딩비·선물 CVD 미진입; 전체 복구 미완료; 완료 알림 금지.**
+
+
+## 자동 복구 점검 — 2026-12-31 10:50 KST
+- main의 최신 체크포인트를 먼저 읽고, 현재 main head `2ba1acc0637d0bb68228cac7f481f64f74524afa` 및 OI 수집기·workflow·JSON·보고서 계약을 재조회했다. 상태 문서 blob은 `e511cdb88524ce39a4f06426ea16f4a1bd954c72`, collector blob `6661e379f516b2457ab112a5dee3f4a6a1a41c78`, workflow blob `ecf803ff58f48ccf0f25d0615c19d30f6cd77e69`; workflow ID `398939455`는 active, cron `2-59/5 * * * *` 유지. 코드와 예약 설정이 유지된 사실은 실제 실행 연속성의 증거가 아니다.
+- main OI JSON blob `44fbe8965e1869c25817ffc688a20ded77bff710`은 여전히 OKX ETH-USDT-SWAP 단일 거래소 OI `661340.3960000012 ETH`, 계약 `6613403.960000012`, USD `1053925281.8735219`. 거래소 관측 `2026-12-30T23:51:20.137Z` (2026-12-31 08:51:20.137 KST), 수집 `2026-12-30T23:51:20.194725Z`. 2026-12-31 10:50 KST 기준 약 25시간 59분 경과로 300초 freshness FAIL. Binance OI 또는 전체 시장 OI가 아님; 최신 실시간값으로 보고서에 쓰지 않는다.
+- OI 파일 경로별 커밋 이력을 다시 조회했으며 마지막 JSON 커밋은 [e744058](https://github.com/changwookseo/eth-cvd-monitor/commit/e74405807e0a5a4e3bd12f26fb356fcb0aff2ef0), 2026-12-30 23:51:20Z의 github-actions[bot] 커밋이다. 해당 커밋의 commit-scoped workflow 조회를 `event=schedule` 및 `event=push`로 재실행했으나 모두 빈 목록. 최신 main head `2ba1acc...`에 대한 schedule/push 조회도 빈 목록. workflow ID별 전체 최근 runs endpoint는 GitHub fetch 도구에서 허용되지 않아 rolling 24h run 집계를 확보하지 못했다. 따라서 새 OI schedule/job 원문 로그와 연속 예약 실행은 미검증이며, 마지막 JSON 저장이 독립 OI schedule 실행에서 발생했다고 단정하지 않는다.
+- OI 수집 코드의 OKX public open-interest endpoint, `code=0` 검증, ETH-USDT-SWAP 단일 행, `oi`/`oiCcy`/`oiUsd`/`ts`, 300초 freshness, 원자적 JSON replace를 확인했다. 이번 회차 원시 HTTP response body 및 새 실행 stdout/job log는 확보하지 못했다. OKX API endpoint 직접 웹 조회도 도구 접근 오류로 실패했다. 저장 JSON의 `status=VERIFIED` 필드만으로 이번 시점 API 수집 성공을 주장하지 않는다.
+- 펀딩 JSON은 main에서 새로 갱신된 값을 확인했다: OKX ETH-USDT-SWAP 단일 거래소 `funding_rate_pct=0.00814209232882%`, 관측 `2026-12-31T01:42:15.821Z` (10:42:15.821 KST), 수집 `01:43:16.292028Z` (10:43:16.292028 KST), `status=VERIFIED`, `rate_type=indicative_current_period_not_realized`, 다음 정산 `2026-12-31T16:00:00Z`. 현재 기간의 변동 가능한 예상값이며 직전 정산값과 구분한다. 이 파일은 신선한 신규 funding snapshot이지만 OI 전체 게이트가 미통과이므로 펀딩비 복구 단계로 승격하거나 OI 선행조건을 우회하지 않는다. Binance/전체 시장 펀딩비가 아님.
+- `eth_futures_cvd_okx_latest.json`은 main에서 404 NOT_FOUND. 선물 CVD 수집·JSON 저장·보고서 반영 증거 없음. OI 전체 게이트 미통과이므로 선물 CVD 단계 미진입.
+- 보고서 호출규칙·정본·검증계약을 재조회했다. 고정 7지표 가중치 `20/15/18/20/12/10/5` 유지. 완성 ESI 보고서에서 최신 OI 실측이 반영된 산출물/실행 증거는 확인되지 않았다. OI 전체 게이트(연속 예약 실행, 300초 최신성, 원시 응답 독립 대조, JSON 저장 및 보고서 실측 반영) 미통과.
+- Binance Cron importer `CRONJOB_API_KEY`는 이전 체크포인트상 미등록. 현재 GitHub 연결은 Secret 쓰기/조회 기능을 제공하지 않으므로 등록·우회·노출·수정하지 않았다.
+- 이번 회차는 이 상태 문서만 갱신한다. OI 수집기/workflow/JSON, funding JSON, 현물 CVD, 기술지표, 보고서 정본, 7지표 가중치, 180일 백데이터는 변경하지 않았다. **OI 전체 게이트 미통과; 펀딩비·선물 CVD 단계 미승격; 전체 복구 미완료; 완료 알림 금지.**
