@@ -1,3 +1,15 @@
+## 자동 복구 점검 — 2027-01-02 14:50 KST
+- 이번 실행은 main의 최신 체크포인트(13:50 KST, 문서 Blob SHA `b2ba7237a055ecf62a51e77e61deeab23d518619`)를 먼저 읽었다. OI collector SHA `6661e379f516b2457ab112a5dee3f4a6a1a41c78`, workflow SHA `8212e280314912c6b4643458d44cf527403a8d30`, Workflow ID `398939455`, active, cron `3-58/5 * * * *`를 main에서 재확인했다. 코드/설정 변경 없음.
+- main OI JSON SHA `bb1db3aac9ad484dfa9d8e6efe4d4c2b2124206e`: exchange=OKX, symbol=ETH-USDT-SWAP, OI `663361.4500000015 ETH`, contracts `6633614.500000015`, USD `1026684516.1650023`, observed `2027-01-02T01:55:25.132Z` (10:55:25.132 KST), fetched `01:55:25.218662Z`. 14:50:05 KST 기준 관측 나이 약 3시간 54분 40초로 300초 freshness FAIL. scope는 OKX ETH-USDT perpetual swap only; Binance OI 또는 전체 시장 OI가 아니다.
+- 기존 OI 예약 실행 #53232394536 / Job #164848267601을 다시 조회했다. Workflow ID 398939455의 collect Job 및 API fetch, output freshness, JSON commit 단계는 success로 반환됐다. 저장 커밋 `3dae17448c1c3fc2a57548b749638df44351a4f5`. 이는 10:55 KST의 과거 단일 schedule 성공 증거다. 이 실행 로그를 다시 가져오더라도 현재 신규 API 응답이나 연속 실행 증거가 되지 않는다. 13:50 체크포인트 이후 신규 OI JSON SHA/저장 커밋은 확인되지 않았고, 5분 연속 갱신은 FAIL.
+- Funding JSON SHA `b1c1946ac9e20eebb46ae89e4077074e6fedd54c`: OKX ETH-USDT-SWAP indicative current-period funding `+0.0009817098035800002%`, observed `2027-01-02T00:01:15.735Z` (09:01:15.735 KST), fetched `00:01:48.936354Z`. 14:50:05 KST 기준 나이 약 5시간 48분 49초로 300초 freshness FAIL. OI full gate FAIL이므로 funding 단계로 진행/승격하지 않았다. 예상 현재기간 값이며 실현 정산값이 아니다.
+- Futures CVD candidate JSON은 13:50 체크포인트보다 갱신됐다. 현재 SHA `b3a3c3e6e499611eebadb0bf7a8123e634d15bc0`, observed `2027-01-02T05:45:00Z` (14:45 KST), fetched `05:49:50.592243Z`. 상태는 여전히 `PROVISIONAL_NOT_REPORT_VERIFIED`, `report_eligible=false`; 5m +5880.031 ETH, 15m +2031.245 ETH, 1h -53277.395 ETH, 4h +4635.506 ETH, 24h -49402.913 ETH. 24h ticker 비교 비율 0.9351 및 마지막 완료 시간대 일관성 검사는 candidate JSON에 있으나, ETH tape cross-check와 finality/report eligibility는 미완료다. OI gate FAIL이므로 후보 승격하지 않았다.
+- Canonical report SHA `00f6c12fec65a88cfcdc03e7a7d786d9570478d0` 유지, 7 weights `20/15/18/20/12/10/5` 유지. 최신 OI 실측을 완성 보고서가 실제 소비했다는 실행/산출물 증거 없음. 현물 CVD, 기술지표, canonical report 및 180일 백데이터는 수정하지 않았다.
+- Binance Cron importer `CRONJOB_API_KEY`는 이전 체크포인트대로 미등록 유지. Secret 우회·노출·조회·등록·수정 없음.
+- 이번 회차는 collector, workflow, OI/funding/CVD JSON 및 canonical report를 수정하지 않았다. 상태 문서만 갱신한다. **OI full gate FAIL:** OI age 약 3h54m40s, 신규 API response/JSON refresh 없음, 5분 cadence 미검증/미통과, report measured-input proof 없음. Funding 및 futures CVD는 순서 게이트에 따라 보류. 전체 복구 미완료, 완료 알림 금지.
+
+---
+
 ## 자동 복구 점검 — 2027-01-02 13:50 KST
 - 이번 실행은 main의 최신 체크포인트를 먼저 읽었다. 시작 상태 문서 Blob SHA `c3730fca60ecbb5ba32792d560efd2408b054793`; 직전 체크포인트는 12:50 KST, 기록된 main HEAD `5fa9a3b1b12aabdb2196d6f27f4b8b3f8b7c6df0`.
 - OI collector `eth_oi_okx_live.py` SHA `6661e379f516b2457ab112a5dee3f4a6a1a41c78`, workflow `.github/workflows/eth-oi-okx.yml` SHA `8212e280314912c6b4643458d44cf527403a8d30` 및 Workflow ID `398939455`(state=active) 재확인. cron은 `3-58/5 * * * *`. 수집 코드는 OKX public OI API에서 code=0, 정확히 하나의 ETH-USDT-SWAP row, 양수 oi/oiCcy/oiUsd, 300초 freshness를 확인하고 임시 파일 후 os.replace로 저장한다. workflow는 5분 스케줄과 JSON commit을 구현한다. 설정/코드 확인은 실제 반복 실행 증거가 아니다.
